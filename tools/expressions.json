@@ -1,0 +1,19 @@
+{
+ "_help": "Fixed face per clip, as atlas cell indices counted left to right, top to bottom (eyes count L/R pairs). Keys: eyes, brows, mouth, or eye_l/eye_r for a wink. Re-run convert.py anim after editing.",
+ "anm_min_eve_type00_dance01_loop": {"eyes": 9, "brows": 1, "mouth": 2},
+ "anm_min_eve_type00_dance05_loop": {"eyes": 0, "brows": 0, "mouth": 1},
+ "anm_min_eve_type00_dance09_loop": {"eyes": 9, "brows": 1, "mouth": 2},
+ "anm_min_eve_type00_dance11_loop": {"eyes": 0, "brows": 0, "mouth": 1},
+ "anm_min_eve_type00_dance13_loop": {"eyes": 0, "brows": 0, "mouth": 1},
+ "anm_min_eve_type00_dance14_loop": {"eyes": 0, "brows": 0, "mouth": 2},
+ "anm_min_eve_type00_dance15_loop": {"eyes": 3, "brows": 0, "mouth": 1},
+ "anm_min_eve_type00_music01_loop": {"eyes": 9, "brows": 1, "mouth": 2},
+ "anm_min_eve_type00_music02_loop": {"eyes": 0, "brows": 0, "mouth": 1},
+ "anm_min_eve_type00_music03_loop": {"eyes": 2, "brows": 5, "mouth": 5},
+ "anm_min_eve_type00_music04_loop": {"eyes": 0, "brows": 0, "mouth": 1},
+ "anm_min_eve_type00_music05_loop": {"eyes": 9, "brows": 1, "mouth": 2},
+ "anm_min_eve_type00_music06_loop": {"eyes": 0, "brows": 0, "mouth": 1},
+ "anm_min_eve_type00_music07_loop": {"eyes": 9, "brows": 1, "mouth": 1},
+ "anm_min_eve_type00_music08_loop": {"eyes": 0, "brows": 0, "mouth": 1},
+ "anm_min_eve_type00_music09_loop": {"eyes": 9, "brows": 1, "mouth": 1}
+}

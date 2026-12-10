@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roll sound preview · UMA3D</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, sans-serif;
+      background: #13111a;
+      color: #f6f1fb;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(68rem, 100%); margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+    header { margin-bottom: 1.5rem; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.04em; margin: 0 0 .4rem; }
+    p { margin: 0; color: #c5bbd0; line-height: 1.55; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: .7rem 1.25rem; align-items: center; margin-top: 1rem; }
+    .toolbar label { display: flex; align-items: center; gap: .55rem; }
+    .toolbar input { width: clamp(5rem, 21vw, 8rem); accent-color: #efaadb; }
+    output { min-width: 3ch; color: #c5bbd0; font-variant-numeric: tabular-nums; }
+    #status { min-height: 1.55em; }
+    .tables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+    section { --accent: #f0b5dd; --active: #56334f; padding: .8rem; border-radius: 1rem; background: #201a2b; }
+    section:last-child { --accent: #c2c7ff; --active: #383b66; }
+    h2 { color: var(--accent); font-size: 1.2rem; margin: .2rem .45rem .6rem; }
+    table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+    th, td { padding: .3rem .2rem; text-align: center; }
+    th:first-child { text-align: left; width: 31%; padding-left: .45rem; }
+    thead th { font-size: .78rem; font-weight: 600; line-height: 1.15; color: #dfd5e9; }
+    tbody tr { border-top: 1px solid #393043; }
+    tbody th { font-size: .88rem; font-weight: 580; white-space: nowrap; }
+    button {
+      min-height: 2.75rem;
+      border: 1px solid #4b3e59;
+      border-radius: .55rem;
+      background: #2e2539;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+    button:hover { background: #42334f; }
+    button:focus-visible, input:focus-visible { outline: 2px solid #efaadb; outline-offset: 2px; }
+    button[aria-pressed="true"] { background: var(--active); border-color: var(--accent); }
+    button:disabled { opacity: .55; cursor: default; }
+    .play { width: 100%; max-width: 5.5rem; }
+    .play span { display: inline-block; width: .65rem; height: .75rem; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+    .play[aria-pressed="true"] span { width: .65rem; height: .65rem; clip-path: none; border-radius: .08rem; }
+    #stop { padding: 0 .85rem; }
+    @media (max-width: 46rem) { .tables { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Roll sound preview</h1>
+      <p>Compare the current sounds with two new sets. For high rolls, Keys &amp; Glass brings bells and brass. Arcade goes for a synth jackpot.</p>
+      <div class="toolbar">
+        <label for="volume">Volume <input type="range" id="volume" min="0" max="100" value="65"><output id="volume-value" for="volume">65%</output></label>
+        <button type="button" id="stop" disabled>Stop</button>
+        <p id="status" role="status">Choose a sound.</p>
+      </div>
+    </header>
+    <div class="tables" id="tables"></div>
+  </main>
+  <script>
+    "use strict";
+
+    const fanfareChords = {
+      D: [38, 57, 62, 66], G: [43, 59, 62, 67], A: [45, 57, 61, 64], Bm: [47, 59, 62, 66],
+      Dfinal: [38, 50, 57, 62, 66, 74], B: [47, 59, 63, 66], Efinal: [40, 52, 59, 64, 68, 76],
+    };
+    // High rolls use [beat, MIDI pitch or chord name, beats held].
+    const high = [
+      ["15%", "decent", {
+        melody: [[0, 69, .44], [.44, 74, 1.35]],
+        chords: [[.44, "D", 1.25]],
+      }],
+      ["10%", "nice", {
+        melody: [[0, 66, .32], [.33, 69, .4], [.76, 74, .42], [1.25, 78, 1.45]],
+        chords: [[0, "A", .75], [1.25, "D", 1.45]],
+      }],
+      ["5%", "good", {
+        melody: [[0, 69, .44], [.5, 74, .43], [1, 78, .44], [1.5, 81, 1.04], [2.75, 86, 2.18]],
+        chords: [[0, "D", 1], [1, "G", 1], [2, "A", .69], [2.75, "Dfinal", 2.25]],
+        drums: [0, 1.5, 2.75],
+      }],
+      ["2.5%", "great", {
+        melody: [[0, 69, .42], [.5, 74, .42], [1, 78, .74], [1.8, 81, .38], [2.25, 83, .39], [2.75, 85, .55], [3.5, 86, 2.35]],
+        chords: [[0, "D", 1], [1, "G", 1.5], [2.5, "A", .91], [3.5, "Dfinal", 2.4]],
+        drums: [0, 1, 2.5, 3.5],
+      }],
+      ["1%", "epic", {
+        melody: [[0, 69, .42], [.5, 74, .42], [1, 78, .75], [2, 81, .44], [2.5, 83, .87], [3.5, 81, .42], [4, 78, .44], [4.5, 81, .43], [5, 85, .85], [6.25, 86, 2.55]],
+        chords: [[0, "D", 1.85], [2, "G", 1.85], [4, "Bm", .90], [5, "A", 1.16], [6.25, "Dfinal", 2.6]],
+        drums: [0, 1.5, 2, 3.5, 4, 5, 5.75, 6.25],
+      }],
+      ["0.5%", "legendary", {
+        melody: [[0, 69, .4], [.5, 74, .42], [1, 78, .8], [2, 81, .41], [2.5, 83, 1.13], [4, 86, .45], [4.5, 81, .45], [5, 78, .78], [6, 81, .42], [6.5, 85, .42], [7, 88, .95], [8.25, 90, 2.6]],
+        chords: [[0, "D", 1.85], [2, "G", 1.85], [4, "Bm", 1.85], [6, "A", 2.1], [8.25, "Dfinal", 2.65]],
+        drums: [0, 1.5, 2, 3.5, 4, 5.5, 6, 7, 7.75, 8.25],
+      }],
+      ["0.1%", "mythic", {
+        melody: [[0, 69, .41], [.5, 74, .42], [1, 78, .78], [2, 81, .42], [2.5, 83, .88], [3.5, 86, .42], [4, 90, 1.7], [6, 86, .42], [6.5, 83, .45], [7, 81, .84], [8, 85, .41], [8.5, 88, .41], [9, 93, .9], [10.25, 90, 2.9]],
+        chords: [[0, "D", 1.85], [2, "G", 1.85], [4, "D", 1.8], [6, "Bm", 1], [7.1, "G", .85], [8, "A", 2.1], [10.25, "Dfinal", 2.95]],
+        drums: [0, 1.5, 2, 3.5, 4, 5.5, 6, 7.5, 8, 9, 9.75, 10.25],
+      }],
+      ["0.01%", "godlike", {
+        melody: [[0, 69, .42], [.5, 74, .42], [1, 78, .78], [2, 81, .42], [2.5, 83, .84], [3.5, 86, .42], [4, 90, 1.65], [6, 86, .44], [6.5, 81, .44], [7, 83, .8], [8, 85, .44], [8.5, 88, .44], [9, 90, .83], [10, 87, .44], [10.5, 90, .44], [11, 95, 1.02], [12.25, 80, .47], [12.75, 83, .47], [13.25, 88, 3.15]],
+        chords: [[0, "D", 1.85], [2, "G", 1.85], [4, "D", 1.85], [6, "Bm", 1.85], [8, "A", 1.85], [10, "B", 2.1], [12.25, "Efinal", 4.2]],
+        drums: [0, 1.5, 2, 3.5, 4, 5.5, 6, 7.5, 8, 9.5, 10, 11, 11.75, 12.25, 13.25],
+      }],
+    ];
+    // Low rolls use [seconds, MIDI pitch or chord, seconds held, strength].
+    const low = [
+      ["20%", "bad", [[0, 55, .2, .75]]],
+      ["15%", "awful", [[0, 58, .14, .67], [.11, 53, .23, .83]]],
+      ["10%", "cursed", [[0, 60, .13, .72], [.11, 56, .16, .8], [.23, 53, .29, .92]]],
+      ["5%", "dreadful", [[0, 62, .15, .78], [.12, 57, .17, .85], [.27, [46, 53], .37, .93]]],
+      ["2%", "disaster", [[0, 60, .14, .84], [.115, 56, .16, .8], [.24, 51, .22, .89], [.44, [42, 49, 54], .46, .97]]],
+      ["1%", "catastrophe", [[0, [50, 62], .17, .85], [.13, [46, 58], .18, .92], [.28, 53, .19, .83], [.44, [36, 43, 49], .62, 1]]],
+      ["0.1%", "doomed", [[0, [43, 58], .21, .92], [.16, [41, 53], .24, .87], [.36, 49, .24, .85], [.58, [36, 42, 48], .33, .97], [.88, [33, 40, 46], .85, 1]]],
+    ];
+    const sets = { current: "Current", keys: "Keys & Glass", arcade: "Arcade" };
+    const currentLengths = { decent: 1.2, nice: 1.3, good: 1.4, great: 1.6, epic: 2.1, legendary: 3.2, mythic: 4.5, godlike: 5.8,
+      bad: .65, awful: .95, cursed: 3.1, dreadful: 4.6, disaster: 5.5, catastrophe: 6.5, doomed: 8.9 };
+
+    // Current reference sounds copied from site/fx.js for this offline preview.
+    function scheduleCurrent(ctx, out, tier) {
+      const rand = (min, max) => min + (max - min) * Math.random();
+      function note(freq, at, length, { type = "triangle", level = 0.3, attack = 0.01, glide, vibrato, cutoff } = {}) {
+        const t = ctx.currentTime + at, osc = ctx.createOscillator(), env = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t);
+        if (glide) osc.frequency.exponentialRampToValueAtTime(glide, t + length);
+        if (vibrato) {
+          const lfo = ctx.createOscillator(), depth = ctx.createGain();
+          lfo.frequency.value = vibrato.rate;
+          depth.gain.setValueAtTime(0, t);
+          depth.gain.linearRampToValueAtTime(freq * vibrato.depth, t + length * 0.4);
+          lfo.connect(depth).connect(osc.frequency);
+          lfo.start(t);
+          lfo.stop(t + length);
+        }
+        env.gain.setValueAtTime(0.0001, t);
+        env.gain.exponentialRampToValueAtTime(level, t + attack);
+        env.gain.setValueAtTime(level, t + Math.max(attack, length * 0.6));
+        env.gain.exponentialRampToValueAtTime(0.0001, t + length);
+        let node = osc.connect(env);
+        if (cutoff) {
+          const f = ctx.createBiquadFilter();
+          f.type = "lowpass";
+          f.frequency.value = cutoff;
+          node = env.connect(f);
+        }
+        node.connect(out);
+        osc.start(t);
+        osc.stop(t + length + 0.05);
+      }
+      const chime = (freq, at, level = 0.22) => { note(freq, at, 1.1, { type: "sine", level }); note(freq * 2.76, at, 0.4, { type: "sine", level: level * 0.25 }); };
+      const brass = (freq, at, length, level = 0.16) => {
+        note(freq, at, length, { type: "sawtooth", level, attack: 0.03, cutoff: 2400 });
+        note(freq * 1.004, at, length, { type: "sawtooth", level: level * 0.6, attack: 0.03, cutoff: 1800 });
+      };
+      let noise, rumbleNoise;
+      function pop(t) {
+        noise ??= (() => {
+          const b = ctx.createBuffer(1, ctx.sampleRate * 0.4, ctx.sampleRate), d = b.getChannelData(0);
+          for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3;
+          return b;
+        })();
+        const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+        src.buffer = noise;
+        f.type = "bandpass";
+        f.frequency.value = rand(900, 2200);
+        g.gain.value = 0.5;
+        src.connect(f).connect(g).connect(out);
+        src.start(t);
+      }
+      // Thunder: a sharp crack, then brown noise rolling away under a low-pass.
+      function thunder(at, level = 0.6, seconds = 2.6) {
+        rumbleNoise ??= (() => {
+          const b = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate), d = b.getChannelData(0);
+          let last = 0;
+          for (let i = 0; i < d.length; i++) d[i] = last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02;
+          for (let i = 0; i < d.length; i++) d[i] *= 3.5;
+          return b;
+        })();
+        const t = ctx.currentTime + at;
+        const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+        src.buffer = rumbleNoise;
+        f.type = "lowpass";
+        f.frequency.setValueAtTime(900, t);
+        f.frequency.exponentialRampToValueAtTime(140, t + seconds);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(level, t + 0.04);
+        g.gain.setValueAtTime(level * 0.8, t + 0.35);
+        g.gain.linearRampToValueAtTime(level, t + 0.6);   // a second roll
+        g.gain.exponentialRampToValueAtTime(0.0001, t + seconds);
+        src.connect(f).connect(g).connect(out);
+        src.start(t, rand(0, 0.5));
+        src.stop(t + seconds + 0.05);
+        pop(t); // the crack
+      }
+      const C5 = 523.25, E5 = 659.25, G5 = 783.99, C6 = 1046.5;
+      const fanfare = (at, k = 1) => {
+        [[392 * k, 0], [C5 * k, 0.15], [E5 * k, 0.3]].forEach(([f, t]) => brass(f, at + t, 0.16));
+        brass(G5 * k, at + 0.45, 0.9);
+        [C5 * k, E5 * k, G5 * k].forEach(f => brass(f, at + 0.45, 0.9, 0.1));
+      };
+      const glitter = (at, n = 8, from = C6) => { for (let i = 0; i < n; i++) chime(from * 2 ** (i * 2 / 12), at + i * 0.05, 0.1); };
+      // The sad trombone: falling womps, the last one long and wobbling. k pitches it, step slows it.
+      const womp = (at = 0, k = 1, step = 0.45, last = 1.6) => {
+        [233, 220, 207.7].forEach((f, i) => note(f * k, at + i * step, step * 0.9, { type: "sawtooth", level: 0.22, glide: f * k * 0.96, cutoff: 900 }));
+        note(196 * k, at + 3 * step, last, { type: "sawtooth", level: 0.24, glide: 185 * k, cutoff: 900, vibrato: { rate: 5.5, depth: 0.03 } });
+      };
+      const drone = (freq, at, length, level = 0.1) => {
+        note(freq, at, length, { type: "sawtooth", level, attack: 0.5, cutoff: 420 });
+        note(freq * 1.5, at, length, { type: "sawtooth", level: level * 0.5, attack: 0.7, cutoff: 380 });
+      };
+      // A funeral march in B flat minor (Chopin, long out of copyright), low and heavy.
+      const dirge = at => {
+        const Bb = 233.08, A = 220, C = 261.63, Db = 277.18, beat = 0.62;
+        [[Bb, 0, 0.9], [Bb, 1, 0.7], [Bb, 1.75, 0.22], [Bb, 2, 1.8],
+         [Db, 4, 0.7], [C, 4.75, 0.22], [C, 5, 0.7], [Bb, 5.75, 0.22], [Bb, 6, 0.7], [A, 6.75, 0.22], [Bb, 7, 2.2]]
+          .forEach(([f, b, len]) => {
+            note(f, at + b * beat, len * beat, { type: "sawtooth", level: 0.2, attack: 0.02, cutoff: 1100 });
+            note(f / 2, at + b * beat, len * beat, { type: "triangle", level: 0.22, attack: 0.02 });
+          });
+        drone(58.27, at, 9 * beat, 0.14); // Bb1 under it all
+      };
+      const SOUNDS = {
+        decent: () => chime(1318.5, 0, 0.16),
+        nice: () => [C6, 1318.5].forEach((f, i) => chime(f, i * 0.1, 0.19)),
+        good: () => [C6, 1318.5, 1568].forEach((f, i) => chime(f, i * 0.1)),
+        great: () => { [C5, E5, G5, C6].forEach((f, i) => note(f, i * 0.08, 0.35, { level: 0.3 })); chime(2093, 0.4); },
+        epic: () => { fanfare(0); glitter(0.5); },
+        legendary: () => { fanfare(0); glitter(0.45, 10); brass(130.8, 0.45, 1.4, 0.18); brass(G5, 1.45, 0.14); brass(C6, 1.6, 1.1); glitter(1.6, 8, 1568); },
+        mythic: () => {
+          fanfare(0); glitter(0.45, 10); brass(130.8, 0.45, 1.4, 0.18);
+          fanfare(1.45, 2 ** (2 / 12)); glitter(1.9, 12, 1175); brass(146.8, 1.9, 1.8, 0.18);
+          [C5, E5, G5, C6].forEach(f => note(f * 2 ** (2 / 12), 1.9, 2.4, { type: "sine", level: 0.06, attack: 0.6 }));
+        },
+        godlike: () => { SOUNDS.mythic(); fanfare(3.3, 2 ** (4 / 12)); glitter(3.75, 16, 1319); },
+        bad: () => note(196, 0, 0.55, { type: "sawtooth", level: 0.22, glide: 140, cutoff: 700 }),
+        awful: () => [[233, 0], [220, 0.45]].forEach(([f, t]) => note(f, t, 0.38, { type: "sawtooth", level: 0.22, glide: f * 0.94, cutoff: 900 })),
+        cursed: () => womp(),
+        dreadful: () => { womp(); thunder(1.9, 0.55); },
+        disaster: () => { thunder(0, 0.4, 1.8); womp(0.5, 0.94); drone(73.4, 0.5, 3.2); thunder(2.4, 0.65, 3); },
+        catastrophe: () => { thunder(0, 0.6, 2.4); womp(0.4, 0.89, 0.6, 2.4); drone(65.4, 0.3, 4.6, 0.13); thunder(1.9, 0.5); thunder(3.2, 0.75, 3.2); },
+        doomed: () => { thunder(0, 0.75, 3.2); dirge(0.6); thunder(1.85, 0.6); thunder(3.1, 0.8, 3.4); thunder(5.4, 0.7, 3.4); },
+      };
+      SOUNDS[tier]();
+    }
+
+    const hz = midi => 440 * 2 ** ((midi - 69) / 12);
+
+    function tone(ctx, out, frequency, time, length, level, { type = "sine", attack = .008, glide = 1, cutoff, body = .30, hold = .34 } = {}) {
+      const oscillator = ctx.createOscillator();
+      const envelope = ctx.createGain();
+      if (typeof type === "string") oscillator.type = type;
+      else oscillator.setPeriodicWave(type);
+      oscillator.frequency.setValueAtTime(frequency, time);
+      if (glide !== 1) oscillator.frequency.exponentialRampToValueAtTime(frequency * glide, time + length * .65);
+      envelope.gain.setValueAtTime(.0001, time);
+      envelope.gain.exponentialRampToValueAtTime(level, time + attack);
+      envelope.gain.exponentialRampToValueAtTime(Math.max(.0001, level * body), time + Math.max(attack + .002, length * hold));
+      envelope.gain.exponentialRampToValueAtTime(.0001, time + length);
+      oscillator.connect(envelope);
+      if (cutoff) {
+        const filter = ctx.createBiquadFilter();
+        filter.frequency.value = cutoff;
+        envelope.connect(filter).connect(out);
+      } else {
+        envelope.connect(out);
+      }
+      oscillator.start(time);
+      oscillator.stop(time + length);
+    }
+
+    function mallet(ctx, out, pitch, time, length, level, bright) {
+      const f = hz(pitch);
+      // Fast-decaying upper modes give the strike definition and leave a soft fundamental.
+      tone(ctx, out, f, time, length, level, { attack: .012 });
+      tone(ctx, out, f * 2.003, time, length * .58, level * .30);
+      if (pitch < 86) tone(ctx, out, f * (bright ? 3.982 : 3.02), time, length * .33, level * (bright ? .20 : .12), { attack: .004 });
+    }
+
+    function impact(ctx, out, time, strength, bright) {
+      const length = bright ? .15 : .30;
+      tone(ctx, out, bright ? 151 : 143, time, length, .22 * strength, { attack: .004, glide: bright ? .58 : .41 });
+      const noise = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * .085), ctx.sampleRate);
+      const samples = noise.getChannelData(0);
+      let seed = 31;
+      for (let i = 0; i < samples.length; i++) {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        samples[i] = (seed / 2 ** 31 - 1) * Math.sin(Math.PI * i / samples.length) * Math.exp(-8 * i / samples.length);
+      }
+      const source = ctx.createBufferSource();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+      source.buffer = noise;
+      filter.type = "bandpass";
+      filter.frequency.value = bright ? 1400 : 680;
+      gain.gain.value = .51 * strength;
+      source.connect(filter).connect(gain).connect(out);
+      source.start(time);
+    }
+
+    function crash(ctx, out, time, length, strength) {
+      const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * length), ctx.sampleRate);
+      const samples = buffer.getChannelData(0);
+      let seed = 7829;
+      for (let i = 0; i < samples.length; i++) {
+        const decay = i / samples.length;
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        samples[i] = (seed / 2 ** 31 - 1) * Math.min(1, decay * 70) * (1 - decay) ** 4;
+      }
+      const source = ctx.createBufferSource();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+      source.buffer = buffer;
+      filter.type = "bandpass";
+      filter.frequency.value = 5100;
+      filter.Q.value = .72;
+      gain.gain.value = strength;
+      source.connect(filter).connect(gain).connect(out);
+      source.start(time);
+    }
+
+    const fanfareBeat = arcade => arcade ? .34 : .385;
+
+    function scheduleFanfare(ctx, out, { melody, chords, drums = [] }, rank, arcade) {
+      const beatSeconds = fanfareBeat(arcade);
+      const timeAt = beat => .025 + beat * beatSeconds;
+      const transpose = arcade ? 2 : 0;
+      const brass = ctx.createPeriodicWave([0, 0, 0, 0, 0, 0, 0], arcade
+        ? [0, 1, .44, .64, .18, .3, .11]
+        : [0, 1, .61, .33, .19, .12, .07]);
+      const [finalBeat, finalPitch] = melody.at(-1);
+      const full = rank >= 2;
+
+      for (const [beat, pitch, duration] of melody) {
+        const time = timeAt(beat);
+        const length = duration * beatSeconds;
+        const frequency = hz(pitch + transpose);
+        const final = beat === finalBeat;
+        const level = final ? .185 : .145;
+        tone(ctx, out, frequency, time, length, level, { type: brass, cutoff: arcade ? 5200 : 3300, attack: arcade ? .006 : .019, body: .67, hold: .56 });
+        if (arcade) {
+          tone(ctx, out, frequency / 2, time, length * .92, .075, { type: "triangle", body: .62, hold: .50 });
+        } else {
+          mallet(ctx, out, pitch, time, length * 1.08, .077, true);
+        }
+        if (final && full) {
+          tone(ctx, out, frequency / 2, time, length, .104, { type: brass, cutoff: 2400, body: .72, hold: .63 });
+        }
+      }
+
+      for (const [beat, name, duration] of chords) {
+        const time = timeAt(beat);
+        const length = duration * beatSeconds;
+        const [bass, ...pitches] = fanfareChords[name];
+        tone(ctx, out, hz(bass + transpose), time, length, full ? .145 : .075, {
+          type: "triangle", cutoff: arcade ? 950 : 680, attack: .012, body: .65, hold: .59,
+        });
+        for (const [index, pitch] of pitches.entries()) {
+          tone(ctx, out, hz(pitch + transpose), time + index * .008, length, full ? .052 : .031, {
+            type: brass, cutoff: arcade ? 2950 : 2050, attack: .022, body: .66, hold: .62,
+          });
+        }
+      }
+
+      for (const beat of drums) {
+        const time = timeAt(beat);
+        const final = beat === finalBeat;
+        const strength = final ? .83 + rank * .05 : .25 + rank * .045;
+        impact(ctx, out, time, strength, true);
+        if (arcade && !final) crash(ctx, out, time + beatSeconds * .26, .13, .16);
+        if (final) crash(ctx, out, time, .46 + rank * .045, arcade ? .37 : .29);
+      }
+
+      if (full) {
+        const root = fanfareChords[chords.at(-1)[1]][0] + 36 + transpose;
+        const intervals = arcade ? [7, 12, 16, 19, 24] : [4, 7, 12, 16];
+        for (const [index, interval] of intervals.entries()) {
+          const time = timeAt(finalBeat + .32 + index * .26);
+          if (arcade) {
+            tone(ctx, out, hz(root + interval), time, .20, .087, { type: brass, cutoff: 6400 });
+          } else {
+            mallet(ctx, out, root + interval, time, .48, .11, true);
+          }
+        }
+        tone(ctx, out, hz(finalPitch + transpose - 12), timeAt(finalBeat + .3), .45, .041, { attack: .045, body: .70 });
+      }
+    }
+
+    function scheduleLow(ctx, out, cue, rank, arcade) {
+      const start = .015;
+      const speed = arcade ? .84 : 1;
+      const lastTime = start + cue.at(-1)[0] * speed;
+      // A rounded pulse wave, with a little second harmonic and no hard edges.
+      const pulse = arcade && ctx.createPeriodicWave([0, 0, 0, 0, 0, 0], [0, 1, .46, .24, .12, .06]);
+
+      for (const [offset, pitches, span, strength] of cue) {
+        const time = start + offset * speed;
+        const notes = Array.isArray(pitches) ? pitches : [pitches];
+        for (const [voice, pitch] of notes.entries()) {
+          const level = (.23 * strength) / Math.sqrt(notes.length);
+          if (arcade) {
+            tone(ctx, out, hz(pitch - 2), time + voice * .013, span * .81, level, {
+              type: pitch < 54 ? "triangle" : pulse,
+              cutoff: 1800,
+              glide: .965,
+            });
+          } else {
+            mallet(ctx, out, pitch, time + voice * .016, span, level, false);
+          }
+        }
+      }
+
+      if (rank >= 3) {
+        const strength = [.21, .46, .88, 1.16][rank - 3];
+        impact(ctx, out, lastTime, strength, arcade);
+        if (rank >= 5) {
+          const bass = rank === 6 ? 61 : 78;
+          tone(ctx, out, bass, lastTime, rank === 6 ? .75 : .49, .26, { type: "triangle", attack: .018, glide: arcade ? .62 : .82, cutoff: 780 });
+        }
+      }
+    }
+
+    async function renderCue(set, tier, cue, isHigh, rank) {
+      const current = set === "current";
+      const arcade = set === "arcade";
+      let duration;
+      if (current) duration = currentLengths[tier];
+      else if (isHigh) duration = Math.max(...[...cue.melody, ...cue.chords].map(([beat, , length]) => beat + length)) * fanfareBeat(arcade) + .20;
+      else duration = cue.at(-1)[0] + cue.at(-1)[2] + .4;
+      const sampleRate = 44100;
+      const offline = new OfflineAudioContext(1, Math.ceil(duration * sampleRate), sampleRate);
+      if (current) scheduleCurrent(offline, offline.destination, tier);
+      else if (isHigh) scheduleFanfare(offline, offline.destination, cue, rank, arcade);
+      else scheduleLow(offline, offline.destination, cue, rank, arcade);
+      const rendered = await offline.startRendering();
+      const samples = rendered.getChannelData(0);
+      const peak = samples.reduce((max, sample) => Math.max(max, Math.abs(sample)), 0);
+      const volume = current ? .4 : .46;
+      // Cap peaks and preserve the authored difference between mild and rare tiers.
+      const factor = peak > volume ? volume / peak : 1;
+      for (let i = 0; i < samples.length; i++) samples[i] *= factor;
+      return rendered;
+    }
+
+    const tables = document.getElementById("tables");
+    const status = document.getElementById("status");
+    const stop = document.getElementById("stop");
+    const volume = document.getElementById("volume");
+    const volumeValue = document.getElementById("volume-value");
+    const buffers = new Map();
+    let ctx, master, selected, active, request = 0;
+
+    function clearPlayback() {
+      request++;
+      selected?.setAttribute("aria-pressed", "false");
+      selected = null;
+      stop.disabled = true;
+      status.textContent = "Choose a sound.";
+      if (active) {
+        const now = ctx.currentTime;
+        active.gain.gain.setTargetAtTime(0, now, .008);
+        active.source.stop(now + .04);
+        active = null;
+      }
+    }
+
+    async function audition(button, set, tier, label, cue, isHigh, rank) {
+      const wasSelected = button === selected;
+      clearPlayback();
+      if (wasSelected) return;
+      const id = request;
+      selected = button;
+      selected.setAttribute("aria-pressed", "true");
+      stop.disabled = false;
+      status.textContent = `Loading ${sets[set]} · ${label}…`;
+
+      try {
+        if (!ctx) {
+          ctx = new AudioContext();
+          master = ctx.createGain();
+          master.gain.value = Number(volume.value) / 100;
+          master.connect(ctx.destination);
+        }
+        const key = `${set}:${tier}`;
+        if (!buffers.has(key)) {
+          buffers.set(key, renderCue(set, tier, cue, isHigh, rank).catch(error => {
+            buffers.delete(key);
+            throw error;
+          }));
+        }
+        const [, buffer] = await Promise.all([ctx.resume(), buffers.get(key)]);
+        if (id !== request) return;
+        const source = ctx.createBufferSource();
+        const gain = ctx.createGain();
+        source.buffer = buffer;
+        source.connect(gain).connect(master);
+        source.onended = () => {
+          source.disconnect();
+          gain.disconnect();
+          if (active?.source !== source) return;
+          active = null;
+          clearPlayback();
+        };
+        source.start();
+        active = { source, gain };
+        status.textContent = `Playing ${sets[set]} · ${label}`;
+      } catch (error) {
+        if (id !== request) return;
+        clearPlayback();
+        status.textContent = "Couldn’t play this sound. Try again or open the preview in another browser.";
+        console.error(error);
+      }
+    }
+
+    stop.addEventListener("click", clearPlayback);
+    volume.addEventListener("input", () => {
+      volumeValue.value = `${volume.value}%`;
+      if (master) master.gain.setTargetAtTime(Number(volume.value) / 100, ctx.currentTime, .015);
+    });
+
+    for (const [side, tiers] of [["Top", high], ["Bottom", low]]) {
+      const section = document.createElement("section");
+      section.innerHTML = `<h2 id="${side}">${side} rolls</h2><table aria-labelledby="${side}"><thead><tr><th scope="col">Tier</th>${Object.values(sets).map(name => `<th scope="col">${name}</th>`).join("")}</tr></thead><tbody></tbody></table>`;
+      const body = section.querySelector("tbody");
+      for (const [rank, [percent, tier, cue]] of tiers.entries()) {
+        const label = `${side} ${percent}`;
+        const row = body.insertRow();
+        const heading = document.createElement("th");
+        heading.scope = "row";
+        heading.textContent = label;
+        row.append(heading);
+        for (const [set, name] of Object.entries(sets)) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "play";
+          button.setAttribute("aria-label", `${name}, ${label}`);
+          button.setAttribute("aria-pressed", "false");
+          button.innerHTML = '<span aria-hidden="true"></span>';
+          button.addEventListener("click", () => audition(button, set, tier, label, cue, side === "Top", rank));
+          row.insertCell().append(button);
+        }
+      }
+      tables.append(section);
+    }
+  </script>
+</body>
+</html>

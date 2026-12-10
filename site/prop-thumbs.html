@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>uma3d prop thumbnails</title>
+<style>
+  body { margin: 16px; font: 14px system-ui, sans-serif; background: #fff; }
+  #out { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  #out figure { margin: 0; width: 120px; font-size: 11px; text-align: center; }
+  #out img { width: 120px; height: 120px; background: #f3eef2; border-radius: 8px; }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+<div id="status">Loading...</div>
+<div id="out"></div>
+<script type="module">
+// Dev-only page (not deployed): renders thumbs/props/<id>.webp for the free mode prop menu, one
+// per prop in props/lib/index.json (tools/props_lib.py), and saves them through serve.py.
+//   ?only=8   renders just the first 8, shown here and not saved, to check the framing
+//   ?force    redoes images that already exist (otherwise they're skipped)
+//   ?id=a,b   only these props
+import * as THREE from "three";
+import { GLTFLoader } from "./vendor/three/GLTFLoader.js";
+import { propTemplate } from "./prop-model.js";
+
+const params = new URLSearchParams(location.search);
+const only = +params.get("only") || 0, force = params.has("force");
+const ids = params.get("id")?.split(",");
+const SIZE = 192;
+const status = document.getElementById("status"), out = document.getElementById("out");
+const lib = await fetch("props/lib/index.json", { cache: "no-store" }).then(r => r.json());
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(SIZE, SIZE, false);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(24, 1, 0.001, 100);
+const loader = new GLTFLoader();
+const exists = path => !force && !only && fetch(path, { method: "HEAD", cache: "no-store" }).then(r => r.ok);
+
+let todo = lib.props.filter(p => !ids || ids.includes(p.id));
+if (only) todo = todo.slice(0, only);
+let done = 0, skipped = 0;
+for (const p of todo) {
+  const path = `thumbs/props/${p.id}.webp`;
+  status.textContent = `${done + skipped}/${todo.length} ${p.name}`;
+  if (await exists(path)) { skipped++; continue; }
+  const obj = (await propTemplate(loader, p.id)).clone();
+  scene.add(obj);
+  // A three-quarter view from a little above, the prop's bounding sphere filling the frame.
+  const box = new THREE.Box3().setFromObject(obj), center = box.getCenter(new THREE.Vector3());
+  const r = Math.max(box.getSize(new THREE.Vector3()).length() / 2, 1e-3);
+  const dir = new THREE.Vector3(0.55, 0.42, 1).normalize();
+  camera.position.copy(center).addScaledVector(dir, r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 0.92);
+  camera.near = r / 50; camera.far = r * 50;
+  camera.updateProjectionMatrix();
+  camera.lookAt(center);
+  renderer.render(scene, camera);
+  scene.remove(obj);
+  const blob = await new Promise(res => renderer.domElement.toBlob(res, "image/webp", 0.88));
+  if (only) {
+    const fig = document.createElement("figure");
+    fig.append(Object.assign(new Image(), { src: URL.createObjectURL(blob) }), p.name);
+    out.append(fig);
+  } else {
+    const res = await fetch(path, { method: "PUT", body: blob });
+    if (!res.ok) throw new Error(`saving ${path}: ${res.status}`);
+  }
+  done++;
+}
+status.textContent = `Done: ${done} rendered, ${skipped} already there.`;
+window.propThumbsDone = true;
+</script>
+</body>
+</html>

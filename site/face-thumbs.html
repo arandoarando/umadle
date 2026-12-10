@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>uma3d face part previews</title>
+<style>
+  body { margin: 16px; font: 14px system-ui, sans-serif; background: #fff; }
+  #out { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  #out img { background: #f3f3f3; border-radius: 8px; }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+<div id="status">Loading...</div>
+<div id="out"></div>
+<script type="module">
+// Dev-only page (not deployed) that renders the Eyes and Mouth pickers' previews and saves them through
+// serve.py: thumbs/face-parts/eyes-<left>-<right>-<brows>.webp (both eyes and brows) and
+// thumbs/face-parts/mouth-<cell>.webp, one per distinct atlas cell combination in EXPRESSIONS, on one
+// mini (MODEL, framed by eye; the offsets are tuned by hand: ?ey/eh, ?mx/my/mh). ?only shows them here without saving. Re-run when EXPRESSIONS gains new cells.
+import * as THREE from "three";
+import { GLTFLoader } from "./vendor/three/GLTFLoader.js";
+import { EXPRESSIONS, OUTLINE_WIDTH, addOutline, faceKeys, loadUmac, prepareModel } from "./umac.js";
+
+const params = new URLSearchParams(location.search);
+const only = params.has("only");
+const MODEL = params.get("model") ?? "1052 Haru Urara - Tracen Academy Uniform (Winter)";
+const status = document.getElementById("status"), out = document.getElementById("out");
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true, stencil: true });
+renderer.setPixelRatio(1);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(14, 1, 0.05, 20);
+const pose = await loadUmac("anims/anm_min_cir_type00_03_501.umac");
+const root = addOutline(prepareModel((await new GLTFLoader().loadAsync(`models/${encodeURIComponent(MODEL)}.glb`)).scene), OUTLINE_WIDTH);
+const mixer = new THREE.AnimationMixer(root);
+mixer.clipAction(pose).play();
+mixer.setTime(0);
+scene.add(root);
+root.updateMatrixWorld(true);
+const head = root.getObjectByName("Head").getWorldPosition(new THREE.Vector3());
+const eyeY = head.y + 0.112; // minis share one head size (the Head bone sits at the jaw)
+const SHOTS = {
+  eyes: { size: [168, 84], center: new THREE.Vector3(0, eyeY + +(params.get("ey") ?? -0.035), 0), half: +(params.get("eh") ?? 0.11) },
+  mouth: { size: [84, 84], center: new THREE.Vector3(+(params.get("mx") ?? 0.03), eyeY + +(params.get("my") ?? -0.128), 0), half: +(params.get("mh") ?? 0.068) },
+};
+
+async function shot(kind, cells, name) {
+  const { size: [w, h], center, half } = SHOTS[kind];
+  root.userData.expression = "Auto";
+  root.userData.faceParts = { eyes: kind === "eyes" ? cells : "Neutral", mouth: kind === "mouth" ? cells : "Neutral" };
+  root.userData.updateFace();
+  root.updateMatrixWorld(true);
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  const c = center.clone().setX(head.x + center.x).setZ(head.z);
+  camera.position.copy(c).add(new THREE.Vector3(0, 0, half / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))));
+  camera.lookAt(c);
+  renderer.render(scene, camera);
+  const blob = await new Promise(r => renderer.domElement.toBlob(r, "image/webp", 0.88));
+  out.append(Object.assign(new Image(w, h), { src: URL.createObjectURL(blob), title: name }));
+  if (!only) {
+    const res = await fetch(`thumbs/face-parts/${name}.webp`, { method: "PUT", body: blob });
+    if (!res.ok) throw new Error(`saving ${name}: ${res.status}`);
+  }
+}
+
+const { eyes, mouths } = faceKeys();
+if (params.has("few")) { for (const m of [eyes, mouths]) [...m.keys()].slice(6).forEach(k => m.delete(k)); }
+for (const [key, name] of eyes) await shot("eyes", name, `eyes-${key}`);
+for (const [key, name] of mouths) await shot("mouth", name, `mouth-${key}`);
+status.textContent = `${eyes.size} eyes, ${mouths.size} mouths${only ? " (not saved)" : ""} - done`;
+</script>
+</body>
+</html>

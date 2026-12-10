@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stage cut</title>
+<!-- Local tool (not in build.mjs SITE_FILES, so never deployed): the visibility cut for a 3D backdrop
+     (docs/stage-backdrops-spec.md, step 3). Open stage-cut.html?id=<id> through serve.py after
+     `python tools/ds1_stage.py <id>` or `tools/glb_stage.py <id>`. It renders Maps/<id>/full.glb with every triangle in its own
+     colour, from everywhere the page's camera can be, saves the triangles that showed to
+     Maps/<id>/visible.json, and the next build keeps only those (plus their neighbours). -->
+<style>
+  html, body { margin: 0; background: #16171b; color: #e6e6ea; font: 14px/1.5 system-ui, sans-serif; }
+  main { max-width: 760px; margin: 24px auto; padding: 0 16px; }
+  canvas { width: 100%; background: #000; border-radius: 6px; }
+  #log { white-space: pre-wrap; color: #9a9ca8; }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+<main>
+  <h1>Stage cut</h1>
+  <canvas id="view"></canvas>
+  <p id="log">Starting…</p>
+</main>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "./vendor/three/GLTFLoader.js";
+
+const log = t => document.getElementById("log").textContent = t;
+const id = new URLSearchParams(location.search).get("id");
+if (!id) { log("Add ?id=<stage id> to the address."); throw new Error("no id"); }
+
+// The page's camera (site/index.html, duets.js): always looking at the stage centre, from 1.2 to 9 m
+// (solo) or out to 9 x the widest duet's spread around the duet centre, never below 88° from straight
+// down. Rendered wider than the page ever is (60° tall, 2.4:1) to cover 21:9 screens, the Customise
+// panel's view offset and the camera punch.
+const SHELLS = [
+  { target: new THREE.Vector3(-0.22, 0.6, 0), radii: [1.2, 2, 3, 4.5, 6, 7.5, 9] },
+  { target: new THREE.Vector3(0, 0.72, -0.3), radii: [9, 12, 15, 18, 22, 27] },
+];
+const DIRS = 320, W = 1920, H = 800, FOV = 60; // generous: a missed triangle is a hole, an extra one only bytes
+
+function directions(n) { // Fibonacci points over the dome from straight up down to 88°
+  const out = [], top = 1, bottom = Math.cos(THREE.MathUtils.degToRad(88)), golden = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < n; i++) {
+    const y = top - (top - bottom) * (i + 0.5) / n, r = Math.sqrt(1 - y * y), a = i * golden;
+    out.push(new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r));
+  }
+  return out;
+}
+
+const canvas = document.getElementById("view");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H, false);
+const target = new THREE.WebGLRenderTarget(W, H, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: true });
+const scene = new THREE.Scene();
+renderer.setClearColor(0x000000, 0); // id 0, all four bytes: the background
+
+log("Loading the uncut stage…");
+const gltf = await new GLTFLoader().loadAsync(`stage-source/${id}.glb`);
+const meshes = [];
+gltf.scene.traverse(o => { if (o.isMesh) meshes.push(o); });
+
+// Every triangle its own colour: id + 1 in all four bytes (0 is the background), the triangle worked
+// out from gl_VertexID in the shader (32 bits: a city map has more triangles than 24 bits count, and no
+// per-vertex id array to hold).
+const idMaterial = (side, first) => new THREE.RawShaderMaterial({
+  glslVersion: THREE.GLSL3,
+  uniforms: { first: { value: first } },
+  vertexShader: `precision highp float; precision highp int; uniform mat4 modelViewMatrix, projectionMatrix; uniform uint first;
+    in vec3 position; flat out uint vId;
+    void main() { vId = first + uint(gl_VertexID / 3); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+  fragmentShader: `precision highp float; precision highp int; flat in uint vId; layout(location = 0) out highp vec4 outColor;
+    void main() { outColor = vec4(uvec4(vId, vId >> 8u, vId >> 16u, vId >> 24u) & 255u) / 255.0; }`,
+  side,
+});
+const offsets = [], signature = [];
+let total = 0;
+const solid = [], seeThrough = [];
+for (const [i, m] of meshes.entries()) {
+  const ds = m.material.userData.ds ?? {};
+  const geo = new THREE.BufferGeometry(); // positions only, one corner each
+  geo.setAttribute("position", m.geometry.toNonIndexed().attributes.position);
+  const count = geo.attributes.position.count / 3;
+  offsets.push(total);
+  const first = total + 1;
+  total += count;
+  signature.push((m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3);
+  m.geometry.dispose();
+  m.geometry = null; // the loaded copy can go: only the corners above are drawn
+  if (ds.sky) continue; // always kept
+  const draw = new THREE.Mesh(geo, idMaterial(m.material.side, first));
+  draw.matrixAutoUpdate = false;
+  m.updateWorldMatrix(true, false);
+  draw.matrix.copy(m.matrixWorld);
+  scene.add(draw);
+  (ds.blend ? seeThrough : solid).push(draw); // alpha-tested, blended or added: things show through them
+}
+const seen = new Uint8Array(total + 1);
+
+const camera = new THREE.PerspectiveCamera(FOV, W / H, 0.05, 1500);
+const pixels = new Uint8Array(W * H * 4);
+const views = SHELLS.flatMap(s => s.radii.flatMap(r => directions(DIRS).map(d => ({ at: s.target.clone().addScaledVector(d, r), look: s.target }))));
+const t0 = performance.now();
+for (const [n, v] of views.entries()) {
+  camera.position.copy(v.at);
+  camera.lookAt(v.look);
+  for (const pass of [0, 1]) { // with the see-through things, then without them (so what's behind counts too)
+    for (const m of seeThrough) m.visible = pass === 0;
+    renderer.setRenderTarget(target);
+    renderer.render(scene, camera);
+    renderer.readRenderTargetPixels(target, 0, 0, W, H, pixels);
+    for (let p = 0; p < pixels.length; p += 4) {
+      const v2 = (pixels[p] | (pixels[p + 1] << 8) | (pixels[p + 2] << 16) | (pixels[p + 3] << 24)) >>> 0;
+      if (v2) seen[v2] = 1;
+    }
+  }
+  if (n % 40 === 0) {
+    renderer.setRenderTarget(null);
+    renderer.render(scene, camera);
+    log(`Rendering ${n + 1} of ${views.length} views…`);
+    await new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); }); // a yield that a hidden tab doesn't pause, unlike a frame
+  }
+}
+renderer.setRenderTarget(null);
+
+// Per mesh, the triangles that showed.
+const visible = meshes.map((m, i) => {
+  const count = (i + 1 < offsets.length ? offsets[i + 1] : total) - offsets[i], out = [];
+  for (let t = 0; t < count; t++) if (seen[offsets[i] + t + 1]) out.push(t);
+  return out;
+});
+const kept = visible.reduce((a, v) => a + v.length, 0);
+const res = await fetch(`stage-cut/${id}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ signature, visible, views: views.length, size: [W, H] }) });
+const msg = `${id}: ${kept.toLocaleString()} of ${total.toLocaleString()} triangles seen from ${views.length} views in ${((performance.now() - t0) / 1000).toFixed(1)} s. ` +
+  (res.ok ? `Saved ${(await res.json()).path}. Now build it again (tools/ds1_stage.py for Dark Souls maps, tools/glb_stage.py for the rest).` : `Couldn't save (${res.status}).`);
+log(msg);
+document.title = "done";
+window.cutResult = msg;
+</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dance big moves</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; color: #222; font: 14px system-ui, sans-serif; overflow: hidden; }
+  body { display: grid; grid-template-columns: minmax(150px, 220px) 1fr minmax(220px, 320px); }
+  #list { overflow-y: auto; border-right: 1px solid #eee; padding: 10px 0; }
+  #filter { margin: 0 10px 8px; width: calc(100% - 20px); box-sizing: border-box; padding: 6px 8px; font: inherit; }
+  #list button { display: flex; gap: 6px; justify-content: space-between; width: 100%; padding: 7px 14px; border: 0; background: none;
+                 font: inherit; text-align: left; cursor: pointer; color: #444; }
+  #list button:hover { background: #f5f5f5; }
+  #list button.on { background: #eef3ff; color: #000; font-weight: 600; }
+  #list .mark { color: #2a9d5c; }
+  #view { position: relative; min-width: 0; overflow: hidden; }
+  #view canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  #ui { z-index: 1; }
+  #ui { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+  #ui select { max-width: 100%; }
+  #ui label { white-space: nowrap; }
+  #side { border-left: 1px solid #eee; padding: 16px; overflow-y: auto; }
+  h1 { font-size: 18px; margin: 0 0 4px; overflow-wrap: anywhere; }
+  #info { color: #888; margin-bottom: 14px; }
+  #beats { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-bottom: 8px; }
+  #beats button { position: relative; aspect-ratio: 1; border: 2px solid #ddd; border-radius: 6px; background: #fff;
+                  font: 12px system-ui; color: #999; cursor: pointer; padding: 0; }
+  #beats button.bar { border-color: #bbb; color: #555; }
+  #beats button.hit { border-color: #e5484d; background: #fff0f0; color: #c00; font-weight: 700; }
+  #beats button.auto::after { content: ""; position: absolute; right: 3px; top: 3px; width: 5px; height: 5px; border-radius: 50%; background: #3a6ff7; }
+  #beats button.now { background: #3a6ff7; border-color: #3a6ff7; color: #fff; }
+  #beats button.hit.now { background: #e5484d; border-color: #e5484d; color: #fff; }
+  .key { color: #666; font-size: 12px; line-height: 1.6; margin-bottom: 14px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; vertical-align: -1px; margin-right: 3px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .row button { padding: 7px 12px; font: inherit; cursor: pointer; }
+  #status { color: #888; min-height: 1.4em; }
+  kbd { border: 1px solid #ccc; border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; font: 11px ui-monospace, monospace; }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+<nav id="list"><input id="filter" placeholder="Search dances"></nav>
+<main id="view">
+  <div id="ui">
+    <select id="model"></select>
+    <label><input type="checkbox" id="slow"> half speed</label>
+    <label><input type="checkbox" id="tick" checked> metronome</label>
+  </div>
+</main>
+<aside id="side">
+  <h1 id="title"></h1>
+  <div id="info"></div>
+  <div id="beats"></div>
+  <div class="key">
+    <span class="dot" style="background:#e5484d"></span>big move (beat 1, put on the song's drops) ·
+    <span class="dot" style="background:#3a6ff7"></span>playing now · the dot: what was found automatically<br>
+    Bold squares are her bar's "1"s, counted from the big move. Click a square to play from that beat;
+    double-click it, or press <kbd>Space</kbd> as she does the move, to make it the big move.
+    <kbd>←</kbd> <kbd>→</kbd> pause and step a beat, <kbd>P</kbd> plays again.
+  </div>
+  <div class="row">
+    <button id="auto">Back to automatic</button>
+  </div>
+  <div id="status"></div>
+</aside>
+<script type="module">
+// Dev-only page (not deployed) for picking a dance's big move by hand: the bounce beat sync puts on
+// the song's drops (site/beatsync.js). Needs serve.py, which saves to tools/dance-sync-overrides.json
+// and reruns tools/dance_sync.mjs.
+import * as THREE from "three";
+import { GLTFLoader } from "./vendor/three/GLTFLoader.js";
+import { OrbitControls } from "./vendor/three/OrbitControls.js";
+import { loadUmac, prepareModel } from "./umac.js";
+
+// Opened as a file, or without serve.py, nothing can load: say so instead of a blank page.
+if (location.protocol === "file:") {
+  document.body.innerHTML = `<p style="grid-column: 1 / -1; padding: 24px; font-size: 16px">Open this through serve.py: run <code>python serve.py</code> in the uma3d folder, then go to <a href="http://localhost:8767/${location.pathname.split("/").pop()}">localhost:8767/${location.pathname.split("/").pop()}</a>.</p>`;
+  throw new Error("needs serve.py");
+}
+const [MODELS, NAMES, SYNC, ANIMS] = await Promise.all(["models/index.json", "anims/names.json", "dance-sync.json", "anims/index.json"]
+  .map(u => fetch(u, { cache: "no-store" }).then(r => r.json())));
+// As the main page names them: anims/names.json, else "Dance <its place among the loops>".
+const LOOPS = ANIMS.filter(a => a.endsWith("_loop"));
+function name(id) { return NAMES[id] ?? `Dance ${LOOPS.indexOf(id) + 1}`; }
+const dances = SYNC.dances;
+// Only the dances still on automatic when the page opened (picked ones stay listed, ticked, until a reload).
+const ids = Object.keys(dances).filter(id => dances[id].n >= (dances[id].previewBpm ? 2 : 4) && !dances[id].override).sort((a, b) => name(a).localeCompare(name(b), "en", { numeric: true, sensitivity: "base" }));
+const mod = (a, n) => ((a % n) + n) % n;
+
+const view = document.getElementById("view");
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(devicePixelRatio);
+view.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#fff");
+scene.add(new THREE.GridHelper(2, 20, "#ddd", "#eee"));
+const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 100);
+const controls = new OrbitControls(camera, renderer.domElement);
+
+const modelSel = document.getElementById("model");
+for (const m of MODELS) modelSel.add(new Option(m, m));
+modelSel.value = MODELS[0];
+let model, mixer, action, clip, cur = null, paused = false;
+const clips = {};
+async function show() {
+  const gltf = await new GLTFLoader().loadAsync(`models/${encodeURIComponent(modelSel.value)}.glb`);
+  if (model) scene.remove(model);
+  model = prepareModel(gltf.scene);
+  scene.add(model);
+  await play();
+}
+async function play() {
+  const id = cur;
+  clips[id] ??= await loadUmac(`anims/${id}.umac`);
+  if (id !== cur || !model) return;
+  mixer?.stopAllAction();
+  mixer = new THREE.AnimationMixer(model);
+  clip = clips[id];
+  action = mixer.clipAction(clip).play();
+  action.time = dances[id].low + dances[id].hit * period(); // from the big move
+  paused = false;
+  action.paused = false;
+}
+modelSel.onchange = show;
+
+// Bounces: the k-th lands (hip at its lowest) at low + k * period into the clip.
+const period = () => clip.duration / dances[cur].n;
+const bounceNow = () => Math.floor(mod(action.time - dances[cur].low + period() / 2, clip.duration) / period());
+
+const list = document.getElementById("list"), filter = document.getElementById("filter");
+const beatsEl = document.getElementById("beats"), status = document.getElementById("status");
+function renderList() {
+  const top = list.scrollTop; // rebuilding the buttons would jump back to the top
+  for (const b of list.querySelectorAll("button")) b.remove();
+  const q = filter.value.trim().toLowerCase();
+  for (const id of ids) {
+    if (q && !name(id).toLowerCase().includes(q)) continue;
+    const b = document.createElement("button");
+    b.className = id === cur ? "on" : "";
+    b.innerHTML = `<span></span><span class="mark">${dances[id].override ? "✓" : ""}</span>`;
+    b.firstChild.textContent = name(id);
+    b.title = dances[id].override ? "Big move picked by hand" : "";
+    b.onclick = () => pick(id);
+    list.appendChild(b);
+  }
+  list.scrollTop = top;
+}
+filter.oninput = () => { renderList(); list.scrollTop = 0; };
+let boxes = [];
+function renderSide() {
+  const d = dances[cur];
+  document.getElementById("title").textContent = name(cur);
+  document.getElementById("info").textContent = `${d.n} beats a loop` + (d.override ? ` · big move set by hand (found: ${d.auto + 1})` : " · big move found automatically");
+  beatsEl.innerHTML = "";
+  boxes = Array.from({ length: d.n }, (_, k) => {
+    const b = document.createElement("button");
+    b.textContent = k + 1;
+    b.className = [k === d.hit && "hit", mod(k - d.hit, 4) === 0 && "bar", k === (d.override ? d.auto : d.hit) && "auto"].filter(Boolean).join(" ");
+    b.onclick = () => playFrom(k);
+    b.ondblclick = () => setHit(k);
+    beatsEl.appendChild(b);
+    return b;
+  });
+  document.getElementById("auto").disabled = !d.override;
+}
+async function setHit(k) {
+  status.textContent = "saving…";
+  const r = await fetch("dance-hit.json", { method: "PUT", body: JSON.stringify({ dance: cur, hit: k }) });
+  if (!r.ok) { status.textContent = `save failed (${r.status})`; return; }
+  dances[cur] = await r.json();
+  status.textContent = k === null ? "back to automatic, saved" : `big move: beat ${dances[cur].hit + 1}, saved`;
+  renderSide(); renderList();
+}
+document.getElementById("auto").onclick = () => setHit(null);
+// From the start of beat k (half a bounce before its landing), playing.
+function playFrom(k) {
+  if (!action) return;
+  action.time = mod(dances[cur].low + (k - 0.5) * period() + 1e-3, clip.duration);
+  paused = false;
+  lastBounce = -1; // its click sounds straight away
+  mixer.update(0);
+}
+function pick(id) { cur = id; status.textContent = ""; renderList(); renderSide(); play(); }
+
+// Space: the bounce she's on as you press it, less a little for reaction time.
+addEventListener("keydown", e => {
+  if (!action || e.target === filter) return;
+  if (e.code === "Space") {
+    e.preventDefault();
+    const t = action.time - 0.12 * (paused ? 0 : 1) * action.getEffectiveTimeScale();
+    setHit(Math.floor(mod(t - dances[cur].low + period() / 2, clip.duration) / period()));
+  } else if (e.code === "ArrowRight" || e.code === "ArrowLeft") {
+    e.preventDefault();
+    paused = true;
+    action.time = mod(dances[cur].low + (bounceNow() + (e.code === "ArrowRight" ? 1 : -1)) * period(), clip.duration);
+    mixer.update(0);
+  } else if (e.code === "KeyP") {
+    paused = false;
+  }
+});
+
+// A click each beat, higher on her bar's "1"s and highest on the big move.
+let audio = null, lastBounce = -1;
+addEventListener("pointerdown", () => { audio ??= new AudioContext(); audio.resume(); });
+addEventListener("keydown", () => { audio ??= new AudioContext(); audio.resume(); });
+function tick(k) {
+  if (!audio || !document.getElementById("tick").checked) return;
+  const d = dances[cur], freq = k === d.hit ? 1760 : mod(k - d.hit, 4) === 0 ? 1175 : 880;
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+  o.frequency.value = freq;
+  g.gain.setValueAtTime(k === d.hit ? 0.35 : 0.15, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+  o.connect(g).connect(audio.destination);
+  o.start(t); o.stop(t + 0.09);
+}
+
+function resize() {
+  renderer.setSize(view.clientWidth, view.clientHeight);
+  camera.aspect = view.clientWidth / view.clientHeight;
+  camera.position.set(0, 0.45, 2.6 * Math.max(1, 0.9 / camera.aspect));
+  controls.target.set(0, 0.4, 0);
+  controls.update();
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(view);
+resize();
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = clock.getDelta() * (document.getElementById("slow").checked ? 0.5 : 1);
+  if (!paused) mixer?.update(dt);
+  model?.userData.updateFace?.();
+  if (action && clip && boxes.length) {
+    const k = bounceNow();
+    if (k !== lastBounce) {
+      boxes.forEach((b, i) => b.classList.toggle("now", i === k));
+      if (!paused) tick(k);
+      lastBounce = k;
+    }
+  }
+  renderer.render(scene, camera);
+});
+cur = ids[0];
+if (!cur) document.body.prepend("Every dance has a hand-picked big move.");
+renderList();
+renderSide();
+show();
+</script>
+</body>
+</html>

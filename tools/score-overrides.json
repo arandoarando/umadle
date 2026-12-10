@@ -1,0 +1,6594 @@
+{
+  "_about": "Hand corrections for tools/score_data.py; these always win over what was fetched or measured.",
+  "danbooru_tags": {},
+  "lastfm_names": {
+    "Kendrick Lamar - LOVE. (feat. Zacari).mp3": [
+      "Kendrick Lamar",
+      "LOVE. FEAT. ZACARI."
+    ],
+    "Kendrick Lamar - Bitch, Don't Kill My Vibe.mp3": [
+      "Kendrick Lamar",
+      "Bitch, Don’t Kill My Vibe"
+    ],
+    "BTS - MIC Drop (Steve Aoki Remix).mp3": [
+      "BTS",
+      "MIC Drop (Steve Aoki Remix) (Full Length Edition)"
+    ],
+    "Gwen Stefani - Hollaback Girl.mp3": [
+      "Gwen Stefani",
+      "Hollaback Girl"
+    ],
+    "Trill Family - Wipe Me Down (Remix).mp3": [
+      "Foxx",
+      "Wipe Me Down (Remix)"
+    ],
+    "チマメ隊 - ときめきポポロン♪.mp3": [
+      "チマメ隊",
+      "ときめきポポロン♪"
+    ],
+    "D.J.Black Mix - Don't Cha.mp3": [
+      "The Pussycat Dolls",
+      "Don't Cha"
+    ],
+    "Michael Jackson - The Way You Make Me Feel.mp3": [
+      "Michael Jackson",
+      "The Way You Make Me Feel"
+    ],
+    "Rihanna - Umbrella.mp3": [
+      "Rihanna",
+      "Umbrella"
+    ],
+    "Sean Paul - Get Busy & Like Glue.mp3": [
+      "Sean Paul",
+      "Get Busy"
+    ],
+    "The Beatles - Here Comes The Sun.mp3": [
+      "The Beatles",
+      "Here Comes the Sun"
+    ],
+    "The Notorious B.I.G. - Big Poppa.mp3": [
+      "The Notorious B.I.G.",
+      "Big Poppa"
+    ],
+    "Yes - Roundabout.mp3": [
+      "Yes",
+      "Roundabout"
+    ],
+    "Peter Andre - Mysterious Girl.mp3": [
+      "Peter Andre",
+      "Mysterious Girl"
+    ],
+    "Beenie Man - Dancehall Queen (feat. Chevelle Franklyn).mp3": [
+      "Beenie Man",
+      "Dancehall Queen"
+    ],
+    "BROCKHAMPTON - SISTERNATION.mp3": [
+      "BROCKHAMPTON",
+      "SISTER/NATION"
+    ],
+    "A Touch Of Class - Around the World.mp3": [
+      "ATC",
+      "Around the World (La La La La La)"
+    ],
+    "FOR LIFE MUSIC ENTERTAINMENT - HALCALI  おつかれSUMMER.mp3": [
+      "HALCALI",
+      "おつかれSUMMER"
+    ],
+    "Beyoncé - Run the World (Girls).mp3": [
+      "Beyoncé",
+      "Run the World (Girls)"
+    ],
+    "Spice Girls - Wannabe.mp3": [
+      "Spice Girls",
+      "Wannabe"
+    ],
+    "The Weeknd, Madonna, Playboi Carti - Popular.mp3": [
+      "The Weeknd",
+      "Popular"
+    ],
+    "Yuno Miles - Sea Lion Rap.mp3": [
+      "Yuno Miles",
+      "Sea Lion Rap"
+    ],
+    "forrestfire101 - The Duck Song.mp3": [
+      "Bryant Oden",
+      "The Duck Song"
+    ],
+    "しぐれうい - うい麦畑でつかまえて.mp3": [
+      "しぐれうい",
+      "うい麦畑でつかまえて"
+    ],
+    "Iggy Azalea - Kream.mp3": [
+      "Iggy Azalea",
+      "Kream"
+    ],
+    "DJ Casper - Cha Cha Slide.mp3": [
+      "DJ Casper",
+      "Cha-Cha Slide"
+    ],
+    "Death Grips - Takyon.mp3": [
+      "Death Grips",
+      "Takyon (Death Yon)"
+    ],
+    "Midge Ure - The Man Who Sold the World.mp3": [
+      "Midge Ure",
+      "The Man Who Sold the World"
+    ],
+    "Y2K, bbno$ - Lalala.mp3": [
+      "Y2K",
+      "Lalala"
+    ],
+    "MCR-T & horsegiirL - My Little White Pony.mp3": [
+      "MCR-T",
+      "My Little White Pony"
+    ],
+    "The Chords - Sh-Boom (Life Could Be a Dream).mp3": [
+      "The Chords",
+      "Sh-Boom"
+    ],
+    "GoldenEye 007 - Watch.mp3": [
+      "Grant Kirkhope",
+      "Goldeneye Watch Music"
+    ],
+    "Alex Peipman - Overdose Casino.mp3": [
+      "Alex Peipman",
+      "Overdose Casino"
+    ],
+    "A Hat in Time - Peace and Tranquility.mp3": [
+      "Pascal Michael Stiefel",
+      "Peace and Tranquility"
+    ],
+    "Animal Crossing - Bubblegum K.K.mp3": [
+      "K.K. Slider",
+      "Bubblegum K.K."
+    ],
+    "Bloodborne - Cleric Beast.mp3": [
+      "Tsukasa Saitoh",
+      "Cleric Beast"
+    ],
+    "Bloodborne - Gehrman, the First Hunter.mp3": [
+      "Tsukasa Saitoh",
+      "Gehrman, the First Hunter"
+    ],
+    "Bruno Mars - Uptown Funk.mp3": [
+      "Mark Ronson",
+      "Uptown Funk"
+    ],
+    "C+C Music Factory - Gonna Make You Sweat (Everybody Dance Now).mp3": [
+      "C+C Music Factory",
+      "Gonna Make You Sweat"
+    ],
+    "Celeste - Resurrections.mp3": [
+      "Lena Raine",
+      "Resurrections"
+    ],
+    "Cuphead - Floral Fury.mp3": [
+      "Kristofer Maddigan",
+      "Floral Fury"
+    ],
+    "Cyberpunk 2077 - Rebel Path.mp3": [
+      "P.T. Adamczyk",
+      "The Rebel Path"
+    ],
+    "DECO27 - ラビットホール.mp3": [
+      "DECO*27",
+      "ラビットホール"
+    ],
+    "DOOM Eternal - The Only Thing They Fear Is You.mp3": [
+      "Mick Gordon",
+      "The Only Thing They Fear Is You"
+    ],
+    "Dark Souls - Great Grey Wolf Sif.mp3": [
+      "Motoi Sakuraba",
+      "Great Grey Wolf Sif"
+    ],
+    "Dark Souls - Gwyn, Lord of Cinder.mp3": [
+      "Motoi Sakuraba",
+      "Gwyn, Lord of Cinder"
+    ],
+    "Dark Souls - Ornstein & Smough.mp3": [
+      "Motoi Sakuraba",
+      "Ornstein & Smough"
+    ],
+    "Dark Souls III - Dancer of the Boreal Valley.mp3": [
+      "Yuka Kitamura",
+      "Dancer of the Boreal Valley"
+    ],
+    "Deltarune - The World Revolving.mp3": [
+      "Toby Fox",
+      "THE WORLD REVOLVING"
+    ],
+    "DOOM Eternal - Meathook.mp3": [
+      "Mick Gordon",
+      "Meathook"
+    ],
+    "Elden Ring - Godskin Apostles.mp3": [
+      "Tai Tomisawa",
+      "Godskin Apostles"
+    ],
+    "Final Fantasy VII - Bombing Mission.mp3": [
+      "Nobuo Uematsu",
+      "Opening - Bombing Mission"
+    ],
+    "Final Fantasy VII - One-Winged Angel.mp3": [
+      "Nobuo Uematsu",
+      "One-Winged Angel"
+    ],
+    "Final Fantasy XVI - Find the Flame.mp3": [
+      "Masayoshi Soken",
+      "Find the Flame"
+    ],
+    "Ghostrunner - Air.mp3": [
+      "Daniel Deluxe",
+      "Air"
+    ],
+    "Kirby Super Star - Gourmet Race.mp3": [
+      "Jun Ishikawa",
+      "Gourmet Race"
+    ],
+    "Guilty Gear Strive - Smell of the Game.mp3": [
+      "Daisuke Ishiwatari",
+      "Smell of the Game"
+    ],
+    "Katana ZERO - All for Now.mp3": [
+      "LudoWic",
+      "All for Now"
+    ],
+    "Katana ZERO - Hit the Floor.mp3": [
+      "LudoWic",
+      "Hit the Floor"
+    ],
+    "Kendrick Lamar - DNA.mp3": [
+      "Kendrick Lamar",
+      "DNA."
+    ],
+    "Kingdom Hearts - Simple and Clean.mp3": [
+      "Hikaru Utada",
+      "Simple and Clean"
+    ],
+    "The Legend of Zelda Ocarina of Time - Lost Woods.mp3": [
+      "Koji Kondo",
+      "Lost Woods"
+    ],
+    "Metal Gear Rising - It Has To Be This Way.mp3": [
+      "Jamie Christopherson",
+      "It Has to Be This Way"
+    ],
+    "Metal Gear Rising - Rules of Nature.mp3": [
+      "Jamie Christopherson",
+      "Rules of Nature"
+    ],
+    "Metal Gear Rising - The Only Thing I Know For Real.mp3": [
+      "Jamie Christopherson",
+      "The Only Thing I Know for Real"
+    ],
+    "Metal Gear Rising - The Stains of Time.mp3": [
+      "Jamie Christopherson",
+      "The Stains of Time"
+    ],
+    "Yoko Takahashi - A Cruel Angel's Thesis.mp3": [
+      "Yoko Takahashi",
+      "A Cruel Angel's Thesis"
+    ],
+    "Sonic the Hedgehog 2 - Mystic Cave Zone.mp3": [
+      "Masato Nakamura",
+      "Mystic Cave Zone"
+    ],
+    "NieR Automata - Amusement Park.mp3": [
+      "Keiichi Okabe",
+      "Amusement Park"
+    ],
+    "Old School RuneScape - Sea Shanty 2.mp3": [
+      "Ian Taylor",
+      "Sea Shanty 2"
+    ],
+    "Payday 2 - Donacdum.mp3": [
+      "Simon Viklund",
+      "Donacdum"
+    ],
+    "Payday 2 - Razormind.mp3": [
+      "Simon Viklund",
+      "Razormind"
+    ],
+    "Persona 3 - Mass Destruction.mp3": [
+      "Shoji Meguro",
+      "Mass Destruction"
+    ],
+    "Persona 3 Reload - Color Your Night.mp3": [
+      "Lotus Juice",
+      "Color Your Night"
+    ],
+    "Persona 4 - Reach Out To The Truth.mp3": [
+      "Shoji Meguro",
+      "Reach Out to the Truth"
+    ],
+    "Persona 5 - Take Over.mp3": [
+      "Lyn",
+      "Take Over"
+    ],
+    "Plants vs. Zombies - Grasswalk.mp3": [
+      "Laura Shigihara",
+      "Grasswalk"
+    ],
+    "Terraria - Overworld Day.mp3": [
+      "Scott Lloyd Shelly",
+      "Overworld Day"
+    ],
+    "Undertale - Spider Dance.mp3": [
+      "Toby Fox",
+      "Spider Dance"
+    ],
+    "Village People - Y.M.C.A.mp3": [
+      "Village People",
+      "Y.M.C.A."
+    ],
+    "Yakuza - Baka Mitai.mp3": [
+      "Kazuma Kiryu",
+      "Baka Mitai"
+    ],
+    "hungrychad - Locus with.mp3": [
+      "Masayoshi Soken",
+      "Locus"
+    ],
+    "ryan_custard13 - Angry Birds Theme Song.mp3": [
+      "Ari Pulkkinen",
+      "Angry Birds Theme"
+    ],
+    "いよわ - きゅうくらりん.mp3": [
+      "いよわ",
+      "きゅうくらりん"
+    ],
+    "ROSÉ & Bruno Mars - APT.mp3": [
+      "ROSÉ",
+      "APT."
+    ],
+    "Cheval Grand - 僕が憧れた青.mp3": [
+      "シュヴァルグラン (CV. 夏吉ゆうこ)",
+      "僕が憧れた青"
+    ],
+    "Gold City - GSK☆.mp3": [
+      "ゴールドシチー (CV. 香坂さき)",
+      "GSK☆"
+    ],
+    "Gold Ship - Gold-Triumph.mp3": [
+      "ゴールドシップ (CV. 上田 瞳)",
+      "Gold-Triumph"
+    ],
+    "Gold Ship - L'Arc de gloire.mp3": [
+      "ゴールドシップ (CV. 上田 瞳)",
+      "L'Arc de gloire"
+    ],
+    "Gold Ship - ゴルシンゴルシンゴルシンシン.mp3": [
+      "ゴールドシップ (CV. 上田 瞳)",
+      "ゴルシンゴルシンゴルシンシン"
+    ],
+    "Oguri Cap - unbreakable.mp3": [
+      "オグリキャップ (CV. 高柳知葉)",
+      "unbreakable"
+    ],
+    "Oguri Cap - 本能スピード.mp3": [
+      "オグリキャップ (CV. 高柳知葉)",
+      "本能スピード"
+    ],
+    "Sakura Bakushin O - バクシンバクシンバクシンシン.mp3": [
+      "サクラバクシンオー (CV. 三澤紗千香)",
+      "バクシンバクシンバクシンシン"
+    ],
+    "Smart Falcon - 逃げ切りっ！Fallin' Love.mp3": [
+      "サイレンススズカ (CV. 高野麻里佳)",
+      "逃げ切りっ！Fallin' Love"
+    ],
+    "Uma Musume - ENDLESS DREAM!!.mp3": [
+      "Special Week (CV: Azumi Waki)",
+      "ENDLESS DREAM!!"
+    ],
+    "Uma Musume - Find My Only Way.mp3": [
+      "スピカ",
+      "Find My Only Way"
+    ],
+    "Uma Musume - Glorious Moment！.mp3": [
+      "ナリタトップロード (CV. 中村カンナ)",
+      "Glorious Moment！"
+    ],
+    "Uma Musume - Make debut!.mp3": [
+      "スピカ, スペシャルウィーク (CV. 和氣あず未), サイレンススズカ (CV. 高野麻里佳), トウカイテイオー (CV. Machico), ウオッカ (CV. 大橋彩香), ダイワスカーレット (CV. 木村千咲), ゴールドシップ (CV. 上田 瞳), メジロマックイーン (CV. 大西沙織)",
+      "Make debut!"
+    ],
+    "Uma Musume - NEXT FRONTIER.mp3": [
+      "グラスワンダー (CV. 前田玲奈)",
+      "NEXT FRONTIER"
+    ],
+    "Uma Musume - Never Looking Back.mp3": [
+      "ダイワスカーレット (CV. 木村千咲)",
+      "Never Looking Back"
+    ],
+    "Uma Musume - RUN×RUN！.mp3": [
+      "アグネスデジタル (CV. 鈴木みのり)",
+      "RUN×RUN！"
+    ],
+    "Uma Musume - Special Record!.mp3": [
+      "スペシャルウィーク (CV. 和氣あず未)",
+      "Special Record! - 2021 Remastered Version"
+    ],
+    "Uma Musume - UNLIMITED IMPACT.mp3": [
+      "マルゼンスキー (CV. Lynn)",
+      "UNLIMITED IMPACT - 2021 Remastered Version"
+    ],
+    "Uma Musume - VOLTAGE.mp3": [
+      "スペシャルウィーク (CV. 和氣あず未)",
+      "VOLTAGE"
+    ],
+    "Uma Musume - WINnin’ 5 －ウイニング☆ファイヴ－.mp3": [
+      "タイキシャトル (CV. 大坪由佳)",
+      "WINnin' 5 -ウイニング☆ファイヴ-"
+    ],
+    "Uma Musume - We are DREAMERS!!.mp3": [
+      "スペシャルウィーク (CV. 和氣あず未)",
+      "We are DREAMERS!!"
+    ],
+    "Uma Musume - ZOKZOK.mp3": [
+      "トランセンド (CV. 塚田悠衣)",
+      "ZOKZOK"
+    ],
+    "Uma Musume - winning the soul.mp3": [
+      "トウカイテイオー (CV. Machico)",
+      "winning the soul"
+    ],
+    "Uma Musume - ぴょいっと♪はれるや！.mp3": [
+      "スペシャルウィーク (CV. 和氣あず未)",
+      "ぴょいっと♪はれるや！"
+    ],
+    "Uma Musume - グロウアップ・シャイン！.mp3": [
+      "スピカ [スペシャルウィーク (CV. 和氣あず未)、サイレンススズカ (CV. 高野麻里佳)、トウカイテイオー (CV. Machico)、ウオッカ (CV. 大橋彩香)、ダイワスカーレット (CV. 木村千咲)、ゴールドシップ (CV. 上田 瞳)、メジロマックイーン (CV. 大西沙織)]",
+      "グロウアップ・シャイン！ - 2021 Remastered Version"
+    ],
+    "Uma Musume - パラ・シエンプレ.mp3": [
+      "ブエナビスタ (CV. 和泉風花)",
+      "パラ・シエンプレ"
+    ],
+    "Uma Musume - ユメヲカケル！.mp3": [
+      "スペシャルウィーク (CV. 和氣あず未)",
+      "ユメヲカケル！"
+    ],
+    "Uma Musume - 彩 Phantasia.mp3": [
+      "エアグルーヴ (CV. 青木瑠璃子)",
+      "彩 Phantasia"
+    ],
+    "Uma Musume - 私が主役じゃダメですか？.mp3": [
+      "ダンツフレーム (CV. 福嶋晴菜)",
+      "私が主役じゃダメですか？"
+    ],
+    "Aphex Twin - Girl-Boy Song.mp3": [
+      "Aphex Twin",
+      "Girl/Boy Song"
+    ],
+    "Meek Mill - 247.mp3": [
+      "Meek Mill",
+      "24/7"
+    ],
+    "Kanako Ito - F.D.D.mp3": [
+      "いとうかなこ",
+      "F.D.D."
+    ],
+    "MilCrysta, Crim Nanakusa, pesuthi & Sora Minakami - ReStart!!.mp3": [
+      "MilCrysta",
+      "Re:Start!!"
+    ],
+    "sheep syrup, Crim Nanakusa & Suika Aiziro - swimin.mp3": [
+      "sheep syrup",
+      "swimin"
+    ],
+    "ri4h - LETS GO!.mp3": [
+      "ri4h",
+      "LETS GO!"
+    ],
+    "cavyion & ri4h - Truly Yours.mp3": [
+      "cavyion, ri4h",
+      "Truly Yours"
+    ],
+    "sai & ri4h - rewind.mp3": [
+      "sai",
+      "rewind"
+    ],
+    "sai & ri4h - three words.mp3": [
+      "sai",
+      "three words"
+    ],
+    "blxty & mental - alright.mp3": [
+      "blxty",
+      "alright"
+    ],
+    "blxty & mental - foe.mp3": [
+      "blxty",
+      "foe"
+    ],
+    "blxty & mental - fragrance.mp3": [
+      "blxty",
+      "fragrance"
+    ],
+    "blxty & mental - lovely (feat. lazydoll).mp3": [
+      "blxty",
+      "lovely"
+    ],
+    "blxty & mental - medicine.mp3": [
+      "blxty",
+      "medicine"
+    ],
+    "blxty & mental - mirror.mp3": [
+      "blxty",
+      "mirror"
+    ],
+    "blxty & mental - psycho (feat. Orchid).mp3": [
+      "blxty",
+      "psycho"
+    ],
+    "blxty & mental - sacrifice.mp3": [
+      "blxty",
+      "sacrifice"
+    ],
+    "blxty & mental - snow.mp3": [
+      "blxty",
+      "snow"
+    ],
+    "blxty & mental - tear my wings off.mp3": [
+      "blxty",
+      "tear my wings off"
+    ],
+    "blxty & mental - two hearts.mp3": [
+      "blxty",
+      "two hearts"
+    ],
+    "Pop Smoke - Aim For The Moon.mp3": [
+      "Pop Smoke",
+      "Aim for the Moon (feat. Quavo)"
+    ],
+    "Pop Smoke - Creature.mp3": [
+      "Pop Smoke",
+      "Creature (feat. Swae Lee)"
+    ],
+    "Pop Smoke - Demeanor.mp3": [
+      "Pop Smoke",
+      "Demeanor (feat. Dua Lipa)"
+    ],
+    "Pop Smoke - Diana.mp3": [
+      "Pop Smoke",
+      "Diana (feat. King Combs)"
+    ],
+    "Pop Smoke - Enjoy Yourself.mp3": [
+      "Pop Smoke",
+      "Enjoy Yourself (feat. Karol G)"
+    ],
+    "Pop Smoke - For The Night.mp3": [
+      "Pop Smoke",
+      "For the Night (feat. Lil Baby & DaBaby)"
+    ],
+    "Pop Smoke - Hello.mp3": [
+      "Pop Smoke",
+      "Hello (feat. A Boogie wit da Hoodie)"
+    ],
+    "Pop Smoke - Make It Rain.mp3": [
+      "Pop Smoke",
+      "Make It Rain (feat. Rowdy Rebel)"
+    ],
+    "Pop Smoke - Mannequin.mp3": [
+      "Pop Smoke",
+      "Mannequin (feat. Lil Tjay)"
+    ],
+    "Pop Smoke - Mood Swings.mp3": [
+      "Pop Smoke",
+      "Mood Swings (feat. Lil Tjay)"
+    ],
+    "Pop Smoke - Shake The Room.mp3": [
+      "Pop Smoke",
+      "Shake the Room (feat. Quavo)"
+    ],
+    "Pop Smoke - Snitching.mp3": [
+      "Pop Smoke",
+      "Snitching (feat. Quavo & Future)"
+    ],
+    "Pop Smoke - Tell The Vision.mp3": [
+      "Pop Smoke",
+      "Tell the Vision (feat. Kanye West & Pusha T)"
+    ],
+    "Pop Smoke - The Woo.mp3": [
+      "Pop Smoke",
+      "The Woo (feat. 50 Cent & Roddy Ricch)"
+    ],
+    "Pop Smoke - West Coast Shit.mp3": [
+      "Pop Smoke",
+      "West Coast Shit (feat. Tyga & Quavo)"
+    ]
+  },
+  "bpm": {
+    "_note": "Checked BPMs. Changed ones come from published tempos (DJ databases) or a second, drums-only analysis whose methods agreed; the rest were confirmed as detected. The detector tends to land at 4:3 of the real tempo on swung songs.",
+    "50 Cent - P.I.M.P.mp3": 85,
+    "B.o.B - Airplanes (feat. Hayley Williams of Paramore).mp3": 93,
+    "Gorillaz - Dirty Harry.mp3": 96,
+    "Thirty Seconds To Mars - The Kill.mp3": 92,
+    "Ciara - Love Sex Magic.mp3": 107,
+    "Joe Budden - Pump It Up.mp3": 105,
+    "Justice - Genesis.mp3": 119,
+    "Frank Sinatra - That's Life.mp3": 74,
+    "Drake - Nonstop.mp3": 155,
+    "Tinie Tempah - Pass Out.mp3": 91,
+    "Cruelty Squad - Sewage.mp3": 142.8,
+    "Yakui The Maid - Futility.mp3": 138.8,
+    "thrown - guilt.mp3": 121.2,
+    "Korn - Blind (Live at CBGB).mp3": 126.7,
+    "Wintermute - Sleeping in The Red.mp3": 86,
+    "TK from Ling tosite sigure - first death.mp3": 164,
+    "50 Cent - Candy Shop.mp3": 98,
+    "50 Cent - Just A Lil Bit.mp3": 96.9,
+    "6ix9ine - GUMMO.mp3": 156.9,
+    "Ariana Grande - Problem.mp3": 104.7,
+    "Bonnie Tyler - Holding Out For A Hero.mp3": 150,
+    "Chris Brown - Loyal.mp3": 99,
+    "Clipse - So Be It.mp3": 172,
+    "Coldplay - Paradise.mp3": 141,
+    "Coolio - Gangsta's Paradise.mp3": 80,
+    "Fear, and Loathing in Las Vegas - Virtue and Vice.mp3": 145.1,
+    "Jappa - Bazooka.mp3": 87.1,
+    "Joey Valence & Brae - RN.mp3": 100,
+    "Kanye West - On Sight.mp3": 144.6,
+    "Limp Bizkit - Break Stuff.mp3": 104.7,
+    "M.I.A. - Paper Planes.mp3": 172,
+    "Morri Carti - Ram Ranch.mp3": 86.2,
+    "Soft Cell - Tainted Love.mp3": 144.7,
+    "The Kid LAROI - A PERFECT WORLD.mp3": 156,
+    "YN Jay - Perc & Sex.mp3": 123.8,
+    "Bou - Nan Slapper.mp3": 175,
+    "Kendrick Lamar - Swimming Pools (Drank).mp3": 74,
+    "Tyler, The Creator - See You Again (feat. Kali Uchis).mp3": 79,
+    "Gucci Mane - Obsessed (feat. Mariah Carey).mp3": 86,
+    "Busta Rhymes - Arab Money.mp3": 94,
+    "King Von - Armed & Dangerous.mp3": 96,
+    "dj smokey - on sight x skimask.mp3": 172,
+    "Gold Ship - Gold-Triumph.mp3": 132,
+    "Uma Musume - winning the soul.mp3": 190,
+    "Staind - Lowest in Me.mp3": 99,
+    "Staind - Right Here.mp3": 114,
+    "Staind - So Far Away.mp3": 138,
+    "Aphex Twin - Digeridoo.mp3": 146,
+    "Aphex Twin - Girl-Boy Song.mp3": 162,
+    "Aphex Twin - Windowlicker.mp3": 123,
+    "Childish Gambino - 3005.mp3": 166,
+    "Childish Gambino - Bonfire.mp3": 160,
+    "Childish Gambino - I. The Worst Guys.mp3": 97,
+    "Childish Gambino - III. Urn.mp3": 93,
+    "Childish Gambino - IV. Sweatpants.mp3": 80,
+    "Childish Gambino - LES.mp3": 92,
+    "Childish Gambino - Sober.mp3": 118,
+    "Childish Gambino - Steps Beach.mp3": 102,
+    "Childish Gambino - Summertime Magic.mp3": 100,
+    "Dream Theater - Home.mp3": 124,
+    "Panic! at the Disco - But It's Better If You Do.mp3": 170,
+    "Panic! at the Disco - Death of a Bachelor.mp3": 140,
+    "Panic! at the Disco - LA Devotee.mp3": 88,
+    "Panic! at the Disco - Miss Jackson (feat. LOLO).mp3": 164,
+    "Porno Graffitti - Melissa.mp3": 170,
+    "Staind - Can't Believe.mp3": 136,
+    "Staind - Price to Play.mp3": 144,
+    "Bring Me the Horizon - DArkSide.mp3": 168,
+    "Bring Me the Horizon - Doomed.mp3": 147,
+    "Bring Me the Horizon - Follow You.mp3": 90,
+    "Bring Me the Horizon - Kool-Aid.mp3": 150,
+    "Bring Me the Horizon - LosT.mp3": 185,
+    "Bring Me the Horizon - Shadow Moses.mp3": 143,
+    "Bring Me the Horizon - Teardrops.mp3": 96,
+    "Chikoi the Maid - Gambling.mp3": 100,
+    "Chikoi the Maid - I'm Cool.mp3": 90,
+    "Chikoi the Maid - Misunderstanding.mp3": 146,
+    "Chikoi the Maid - My Last December.mp3": 98,
+    "Chikoi the Maid - Reflection.mp3": 100,
+    "Chikoi the Maid - Separate.mp3": 160,
+    "Deko - Venus Retrogade.mp3": 162,
+    "Denkare - Elder Things.mp3": 170,
+    "Kanako Ito - Find the blue.mp3": 170,
+    "Kanako Ito - Hacking to the Gate.mp3": 161.4,
+    "Little Big - Tacos.mp3": 172.5,
+    "Nemertines - Bitter Tears.mp3": 170,
+    "Nemertines - Iwantyou.mp3": 124,
+    "Nemertines - Opium.mp3": 120,
+    "Nemertines - Pulse, Song of Hope.mp3": 150,
+    "Nemertines - Sabrina Scissor the Sister.mp3": 130,
+    "Nemertines - The Hell I Was In.mp3": 165,
+    "Release Hallucination - Dystopia.mp3": 180,
+    "Release Hallucination - The Executioner’s Eye.mp3": 161.5,
+    "Sasuke Haraguchi - Medicine.mp3": 170,
+    "Sasuke Haraguchi - and YOU.mp3": 140,
+    "Sasuke Haraguchi - broadcast.mp3": 160,
+    "Utsu-P - EMBLEM (feat. GUMI).mp3": 170,
+    "Utsu-P - Ga (feat. Hatsune Miku).mp3": 180,
+    "Utsu-P - Not Photogenic (feat. Hatsune Miku).mp3": 166.7,
+    "Yameii Online - Dreams.mp3": 140,
+    "Yameii Online - Floozie.mp3": 157,
+    "Yameii Online - Photon Scooter.mp3": 195,
+    "blxty & mental - fragrance.mp3": 173.4,
+    "blxty & mental - lovely (feat. lazydoll).mp3": 153.6,
+    "sally - angels have fallen.mp3": 110,
+    "sally - he drowned in september.mp3": 98.3,
+    "sally - mist.mp3": 183,
+    "sally - roses.mp3": 180,
+    "sally - they never cared enough for me.mp3": 180,
+    "Sophie - Ponyboy.mp3": 144,
+    "Pop Smoke - Make It Rain.mp3": 160,
+    "Pop Smoke - Tunnel Vision.mp3": 143,
+    "Pop Smoke - Welcome To The Party.mp3": 143,
+    "Pop Smoke - What You Know Bout Love.mp3": 84,
+    "Pop Smoke - Something Special.mp3": 91,
+    "Mineral - Gloria.mp3": 162,
+    "Mineral - Palisade.mp3": 134,
+    "Pop Smoke - Hawk Em.mp3": 142,
+    "Pop Smoke - Gangstas.mp3": 119
+  },
+  "genres": {
+    "りむ【Rim】 - ヨドトレイン Vocalついなちゃん.mp3": [
+      "j-pop",
+      "electronic",
+      "synthpop"
+    ],
+    "MARETU - ラショナルタイム.mp3": [
+      "vocaloid",
+      "j-pop",
+      "electronic"
+    ],
+    "MORGENSHTERN - ICE.mp3": [
+      "hip-hop",
+      "trap"
+    ],
+    "DEMONDICE - Snake Eyes.mp3": [
+      "hip-hop",
+      "japanese"
+    ],
+    "Herolink2 - Chinese Rap.mp3": [
+      "hip-hop",
+      "rap"
+    ],
+    "Marsha Kayem - Usher Scooby Doo Party Break.mp3": [
+      "dance",
+      "hip-hop"
+    ],
+    "GoldenEye 007 - Watch.mp3": [
+      "soundtrack",
+      "video game music"
+    ],
+    "The Chords - Sh-Boom (Life Could Be a Dream).mp3": [
+      "doo wop",
+      "r&b",
+      "50s"
+    ],
+    "EarthBound - Sanctuary Guardian.mp3": [
+      "video game music",
+      "soundtrack",
+      "electronic"
+    ],
+    "Hidenari Ugaki - 24時間シンデレラ.mp3": [
+      "j-pop",
+      "disco",
+      "video game music"
+    ],
+    "Kahoot - Lobby Music.mp3": [
+      "electronic",
+      "video game music",
+      "dance"
+    ],
+    "Kings of the Rollers - Shell Shock.mp3": [
+      "drum and bass",
+      "jump up",
+      "dnb"
+    ],
+    "Lyn - Rivers In the Desert.mp3": [
+      "video game music",
+      "acid jazz",
+      "rock",
+      "soundtrack"
+    ],
+    "NyanCat - Nyan Cat!.mp3": [
+      "vocaloid",
+      "j-pop",
+      "electronic",
+      "chiptune"
+    ],
+    "Pokemon Black & White - Driftveil City.mp3": [
+      "video game music",
+      "soundtrack",
+      "electronic"
+    ],
+    "Pokemon Diamond & Pearl - Cynthia Battle Theme.mp3": [
+      "video game music",
+      "soundtrack",
+      "rock"
+    ],
+    "Vicetone & Tony Igy - Astronomia.mp3": [
+      "edm",
+      "electronic",
+      "house",
+      "dance"
+    ],
+    "Yakuza 0 - Friday Night.mp3": [
+      "disco",
+      "80s",
+      "video game music"
+    ],
+    "Yakuza 0 - 82 Koi No Disco Queen.mp3": [
+      "disco",
+      "80s",
+      "video game music"
+    ],
+    "Yakuza - Baka Mitai.mp3": [
+      "j-pop",
+      "ballad",
+      "video game music"
+    ],
+    "keivmän - HD Wapple Rap.mp3": [
+      "hip-hop",
+      "rap",
+      "comedy"
+    ],
+    "ryan_custard13 - Angry Birds Theme Song.mp3": [
+      "video game music",
+      "soundtrack"
+    ],
+    "C+C Music Factory - Gonna Make You Sweat (Everybody Dance Now).mp3": [
+      "dance",
+      "house",
+      "90s",
+      "hip-hop"
+    ],
+    "Katana ZERO - Hit the Floor.mp3": [
+      "synthwave",
+      "electronic",
+      "video game music"
+    ],
+    "Metal Gear Rising - The Only Thing I Know For Real.mp3": [
+      "rock",
+      "metal",
+      "video game music"
+    ],
+    "Persona 5 - Take Over.mp3": [
+      "video game music",
+      "acid jazz",
+      "funk",
+      "soundtrack"
+    ],
+    "Cry For Me - Ironmouse.mp3": [
+      "vtuber",
+      "pop",
+      "electropop"
+    ],
+    "Ironmouse - Cry For Me WA WA WA.mp3": [
+      "vtuber",
+      "pop",
+      "electropop"
+    ],
+    "Cheval Grand - 僕が憧れた青.mp3": [
+      "anime",
+      "j-pop",
+      "idol"
+    ],
+    "Gold City - GSK☆.mp3": [
+      "anime",
+      "j-pop",
+      "idol"
+    ],
+    "Gold Ship - Gold-Triumph.mp3": [
+      "anime",
+      "j-rock",
+      "rock"
+    ],
+    "Gold Ship - L'Arc de gloire.mp3": [
+      "anime",
+      "j-pop",
+      "idol"
+    ],
+    "Gold Ship - ゴルシンゴルシンゴルシンシン.mp3": [
+      "anime",
+      "j-pop",
+      "idol"
+    ],
+    "Oguri Cap - unbreakable.mp3": [
+      "anime",
+      "j-pop",
+      "idol"
+    ],
+    "Oguri Cap - 本能スピード.mp3": [
+      "anime",
+      "j-rock",
+      "rock"
+    ],
+    "Sakura Bakushin O - バクシンバクシンバクシンシン.mp3": [
+      "anime",
+      "j-pop",
+      "idol"
+    ],
+    "Smart Falcon - 逃げ切りっ！Fallin' Love.mp3": [
+      "anime",
+      "j-pop",
+      "idol"
+    ],
+    "Uma Musume - ENDLESS DREAM!!.mp3": [
+      "anime",
+      "j-pop",
+      "idol"
+    ],
+    "Uma Musume - Find My Only Way.mp3": [
+      "anime",
+      "j-pop",
+      "idol"
+    ],
+    "Uma Musume - Glorious Moment！.mp3": [
+      "anime",
+      "j-pop",
+      "idol"
+    ],
+    "Uma Musume - Make debut!.mp3": [
+      "anime",
+      "j-pop",
+      "idol"
+    ],
+    "Uma Musume - NEXT FRONTIER.mp3": [
+      "anime",
+      "j-rock",
+      "rock"
+    ],
+    "Uma Musume - Never Looking Back.mp3": [
+      "anime",
+      "j-pop",
+      "idol"
+    ],
+    "Uma Musume - RUN×RUN！.mp3": [
+      "anime",
+      "j-pop",
+      "idol"
+    ],
+    "Uma Musume - Special Record!.mp3": [
+      "anime",
+      "j-pop",
+      "idol"
+    ],
+    "Uma Musume - UNLIMITED IMPACT.mp3": [
+      "anime",
+      "j-rock",
+      "rock"
+    ],
+    "Uma Musume - VOLTAGE.mp3": [
+      "anime",
+      "j-pop",
+      "idol"
+    ],
+    "Uma Musume - WINnin’ 5 －ウイニング☆ファイヴ－.mp3": [
+      "anime",
+      "j-pop",
+      "idol"
+    ],
+    "Uma Musume - We are DREAMERS!!.mp3": [
+      "anime",
+      "j-pop",
+      "idol"
+    ],
+    "Uma Musume - ZOKZOK.mp3": [
+      "anime",
+      "j-pop",
+      "idol"
+    ],
+    "Uma Musume - winning the soul.mp3": [
+      "anime",
+      "j-pop",
+      "idol"
+    ],
+    "Uma Musume - ぴょいっと♪はれるや！.mp3": [
+      "anime",
+      "j-pop",
+      "idol"
+    ],
+    "Uma Musume - グロウアップ・シャイン！.mp3": [
+      "anime",
+      "j-pop",
+      "idol"
+    ],
+    "Uma Musume - パラ・シエンプレ.mp3": [
+      "anime",
+      "j-pop",
+      "idol"
+    ],
+    "Uma Musume - ユメヲカケル！.mp3": [
+      "anime",
+      "j-pop",
+      "idol"
+    ],
+    "Uma Musume - 彩 Phantasia.mp3": [
+      "anime",
+      "j-pop",
+      "idol"
+    ],
+    "Uma Musume - 私が主役じゃダメですか？.mp3": [
+      "anime",
+      "j-pop",
+      "idol"
+    ],
+    "Crim Nanakusa - Cinderella.mp3": [
+      "electronic",
+      "house"
+    ],
+    "Crim Nanakusa - Cosmoscat.mp3": [
+      "electronic",
+      "house"
+    ],
+    "Crim Nanakusa - IDOLL.mp3": [
+      "electronic",
+      "house"
+    ],
+    "Crim Nanakusa - Knock Out Ur Brain.mp3": [
+      "electronic",
+      "house"
+    ],
+    "Crim Nanakusa - Mary.mp3": [
+      "electronic",
+      "house"
+    ],
+    "Crim Nanakusa - Metro.mp3": [
+      "electronic",
+      "house"
+    ],
+    "Crim Nanakusa - Midnight Tune.mp3": [
+      "electronic",
+      "house"
+    ],
+    "Crim Nanakusa - Pastascat.mp3": [
+      "electronic",
+      "house"
+    ],
+    "Crim Nanakusa - Perspective.mp3": [
+      "electronic",
+      "house"
+    ],
+    "MilCrysta, Crim Nanakusa, pesuthi & Sora Minakami - ReStart!!.mp3": [
+      "j-pop",
+      "electronic"
+    ],
+    "sheep syrup, Crim Nanakusa & Suika Aiziro - swimin.mp3": [
+      "electronic",
+      "j-pop"
+    ],
+    "Sasuke Haraguchi - Cubibibibism.mp3": [
+      "vocaloid",
+      "electronic"
+    ],
+    "Sasuke Haraguchi - Cubism.mp3": [
+      "vocaloid",
+      "electronic"
+    ],
+    "Sasuke Haraguchi - I'm Sorry I Couldn't Love You (feat. Kasane Teto).mp3": [
+      "vocaloid",
+      "electronic"
+    ],
+    "Yansanes, Hatsune Miku & Zetsubou P - Brain Cleaner.mp3": [
+      "vocaloid",
+      "metal"
+    ],
+    "cavyion & ri4h - Truly Yours.mp3": [
+      "digicore",
+      "hyperpop"
+    ],
+    "ri4h - LETS GO!.mp3": [
+      "digicore",
+      "hyperpop"
+    ],
+    "sai & ri4h - rewind.mp3": [
+      "digicore",
+      "hyperpop"
+    ],
+    "sai & ri4h - three words.mp3": [
+      "digicore",
+      "hyperpop"
+    ],
+    "'In The Heights' Original Broadway Company - Blackout.mp3": [
+      "soundtrack"
+    ],
+    "(Remix) Tower Defense Simulator OST - Ghost DJ.mp3": [
+      "soundtrack"
+    ],
+    "(Sped UpNightcore) Can't Take My Eyes Off of You - Boy's Town Gang.mp3": [
+      "edm"
+    ],
+    "1nonly & SXMPRA - Step Back!.mp3": [
+      "hip-hop"
+    ],
+    "1theK (원더케이) - BESTie _ Love Options.mp3": [
+      "idol"
+    ],
+    "25時、ナイトコードで。 - 幸福刑.mp3": [
+      "idol"
+    ],
+    "57st - OMFG.mp3": [
+      "edm"
+    ],
+    "63 style diss - bymardinli serseri.mp3": [
+      "hip-hop"
+    ],
+    "6skii - WRITE THIS DOWN REMIX.mp3": [
+      "hip-hop"
+    ],
+    "9mice, Егор Крид, тёмный принц, madk1d - Jealous Зависть.mp3": [
+      "hip-hop"
+    ],
+    "A Lone Prayer - Persona 1.mp3": [
+      "soundtrack"
+    ],
+    "ABM - '展示中毒'.mp3": [
+      "idol"
+    ],
+    "aerozity - Super Sonic Hero OUTCOME MEMORIES OST.mp3": [
+      "soundtrack"
+    ],
+    "Agnes Digital - Neko Ne Ne Ne Neko 🗣️🗣️🗣️.mp3": [
+      "idol"
+    ],
+    "Aidan Swank - Clear Eyes.mp3": [
+      "chill"
+    ],
+    "Aiobahn - Aiobahn +81.mp3": [
+      "edm"
+    ],
+    "Akira Yukishiro - 永遠ハ死シテ生キル.mp3": [
+      "idol"
+    ],
+    "ALAAN FONSECA DJ - PERREO DESCAPOTAO (Remix).mp3": [
+      "hip-hop"
+    ],
+    "ALAAN FONSECA DJ - SIEMPRE ROCHO (Remix).mp3": [
+      "hip-hop"
+    ],
+    "alankklk - brooklynbloodpop x vacation bible school (slowed).mp3": [
+      "hip-hop"
+    ],
+    "Alari24 - Wolfenstein The New Order Main Menu Theme.mp3": [
+      "soundtrack"
+    ],
+    "Algorstorm83 - Night of Nights (Flowering nights remix) By COOL&CREATEbeatMARIO.mp3": [
+      "edm"
+    ],
+    "Alterclad - Goth Girl - Kasane Teto ver.mp3": [
+      "idol"
+    ],
+    "Althaír & Alexandre - Tá Nervoso...Vai Pescar!.mp3": [
+      "pop"
+    ],
+    "America, F Yeah - Team America OST.mp3": [
+      "soundtrack"
+    ],
+    "Amiga music S.L.L - Kefrens Multi Megamix 1-3.mp3": [
+      "edm"
+    ],
+    "Anarchy the Angel - BENNIE K.mp3": [
+      "hip-hop"
+    ],
+    "AnimationEpic - Downstream.mp3": [
+      "soundtrack"
+    ],
+    "Ann Sinclair - Don't Drop Me (B4 Za Beat Edit Remix).mp3": [
+      "edm"
+    ],
+    "aodns - Rotten Girl, Grotesque Romance PV.mp3": [
+      "idol"
+    ],
+    "Aoru_Ruruu - Touhou WBaWC Keiki's Theme but I uuuuuhhhhh.mp3": [
+      "soundtrack"
+    ],
+    "Arcangel - Sigues Con Él.mp3": [
+      "hip-hop"
+    ],
+    "Arcangel x Bad Bunny X Dj Luian X Mambo Kingz - Tu No Vive Asi.mp3": [
+      "hip-hop"
+    ],
+    "Arknights EP - Dormant Craving.mp3": [
+      "soundtrack"
+    ],
+    "Arknights OST - Battleplan Arclight.mp3": [
+      "soundtrack"
+    ],
+    "Arknights OST - Civilight Eterna.mp3": [
+      "soundtrack"
+    ],
+    "ASH × MindaRyn - Kyoumei Revolution.mp3": [
+      "idol"
+    ],
+    "Asian Hideout - ERROR 403 paradise x paradigm.mp3": [
+      "pop"
+    ],
+    "astranova - Friends No More - Round 2.mp3": [
+      "soundtrack"
+    ],
+    "ASTRO DONUTS - LINK HEARTS.mp3": [
+      "soundtrack"
+    ],
+    "ATEEZ - ANEMIA.mp3": [
+      "idol"
+    ],
+    "ATEEZ - Hollow Victory.mp3": [
+      "idol"
+    ],
+    "ATEEZ - UP.mp3": [
+      "idol"
+    ],
+    "avex - DAVE MC LOUD MIKADO.mp3": [
+      "edm"
+    ],
+    "avex - FASTWAY GO BEAT CRAZY.mp3": [
+      "edm"
+    ],
+    "avex - GO GO GIRLS ONE NIGHT IN ARABIA.mp3": [
+      "edm"
+    ],
+    "avex - LESLIE PARRISH SAVE ME.mp3": [
+      "edm"
+    ],
+    "avex - m-flo loves EMYLI & Diggy-MO' DOPAMINE.mp3": [
+      "hip-hop"
+    ],
+    "AximSC - DIE OF DEATH OST SHOWTIME.mp3": [
+      "soundtrack"
+    ],
+    "Bad Bunny - EoO.mp3": [
+      "hip-hop"
+    ],
+    "Bad Bunny - NUEVAYoL.mp3": [
+      "hip-hop"
+    ],
+    "Baldi404 - ♪ HALF-LIFE THE MUSICAL.mp3": [
+      "soundtrack"
+    ],
+    "Bali Bandits - Roll 'n Rock.mp3": [
+      "edm"
+    ],
+    "Basement Jaxx & 100 gecs - where’s my head at.mp3": [
+      "edm"
+    ],
+    "basilhater - Fire Emblem Seisen no Keifu OST 28- Verdane Army.mp3": [
+      "soundtrack"
+    ],
+    "BEATeaV3 - НЕ БЕСПЛАТНО!.mp3": [
+      "hip-hop"
+    ],
+    "BeForU - BRE∀K DOWN!「LONG」.mp3": [
+      "soundtrack"
+    ],
+    "Beyblade Burst Evolution - Main Theme Remix.mp3": [
+      "soundtrack"
+    ],
+    "Blue Swede & Björn Skifs - Hooked On A Feeling.mp3": [
+      "rock"
+    ],
+    "Bluecoldsans - Miguel Phonk (Slowed + Reverb).mp3": [
+      "hip-hop"
+    ],
+    "BngOficial - RAP DO MINECRAFT.mp3": [
+      "hip-hop"
+    ],
+    "BNK48 and CGM48 - อยากจะไปกับเธอ.mp3": [
+      "idol"
+    ],
+    "Book III - Boss Theme (ENG Version).mp3": [
+      "soundtrack"
+    ],
+    "boolymon - lost my soundcloud.mp3": [
+      "hip-hop"
+    ],
+    "Bopple McNuggets - Friday Night Funkin' Dead Air Fansong.mp3": [
+      "soundtrack"
+    ],
+    "bread!! - AFTERIMAGE.mp3": [
+      "soundtrack"
+    ],
+    "Brick + Mortar - Bangs.mp3": [
+      "rock"
+    ],
+    "BTS - MIC Drop (Steve Aoki Remix).mp3": [
+      "edm"
+    ],
+    "BTS - SWIM.mp3": [
+      "idol"
+    ],
+    "Buck Owens - Made In Japan.mp3": [
+      "chill"
+    ],
+    "Buena Vista (CV Fuka Izumi) - パラ・シエンプレ.mp3": [
+      "idol"
+    ],
+    "buitruonglinh - Thịnh Vượng Việt Nam Sáng Ngời buitruonglinh.mp3": [
+      "pop"
+    ],
+    "C-N-N - Yes Sir.mp3": [
+      "hip-hop"
+    ],
+    "CacoPhony - Five Nights at Frickbear's 4 Layers Down OST.mp3": [
+      "soundtrack"
+    ],
+    "Calcinha Preta - Sai Solidão.mp3": [
+      "pop"
+    ],
+    "Calstone Light O - O-Light-O.mp3": [
+      "idol"
+    ],
+    "Camellia - +ERABY+E CONNEC+10N].mp3": [
+      "edm"
+    ],
+    "Camila - Solo Para Ti (Alt. Version).mp3": [
+      "chill"
+    ],
+    "Capcom Sound Team - Devils Never Cry (HRHM Arrange).mp3": [
+      "metal"
+    ],
+    "Capital Cities - Safe and Sound (Agartha Remix).mp3": [
+      "edm"
+    ],
+    "Carameii - Overtaken x Drums of Liberation (Epic Version).mp3": [
+      "soundtrack"
+    ],
+    "CARAMEL CANDiD - リリックビデオ CARAMEL CANDiD.mp3": [
+      "idol"
+    ],
+    "careless. - Die Of Death OST.mp3": [
+      "soundtrack"
+    ],
+    "Carlos Corté$ - no hay lío.mp3": [
+      "hip-hop"
+    ],
+    "Carte Blanq & Maxx Power - 33 Max Verstappen.mp3": [
+      "edm"
+    ],
+    "Casper, Nio García, Darell, Nicky Jam, Bad Bunny, Ozuna - Te Bote Remix.mp3": [
+      "hip-hop"
+    ],
+    "Cassian Floros - Many Many More.mp3": [
+      "idol"
+    ],
+    "Change - Searching from Grand Theft Auto 6.mp3": [
+      "funk"
+    ],
+    "Charaleet - Star☆Twinkle Pretty Cure OST1 track 01 The heavenly glow that comes from the stars.mp3": [
+      "soundtrack"
+    ],
+    "Chaves cantando I Love Beijing Tiananmen - Hong Kong 97 perfeitamente.mp3": [
+      "soundtrack"
+    ],
+    "CheesyUnicornlord08 - Drill'em Down x OLHO.mp3": [
+      "hip-hop"
+    ],
+    "Cheval Grand (CV Yuko Natsuyoshi) - Close my eyes.mp3": [
+      "idol"
+    ],
+    "Chezboi - GENERATIONAL SAHUR.mp3": [
+      "edm"
+    ],
+    "Chicos de Barrio - Mucha lucha.mp3": [
+      "pop"
+    ],
+    "Chimbala - CHE CHE.mp3": [
+      "hip-hop"
+    ],
+    "Chimbala x Omega - Se Me Nota.mp3": [
+      "hip-hop"
+    ],
+    "Chime x Franky Nuts x The Arcturians - Ambition.mp3": [
+      "edm"
+    ],
+    "Chocolate - Mayonesa.mp3": [
+      "pop"
+    ],
+    "Chris James - High Hopes.mp3": [
+      "pop"
+    ],
+    "Chu♡Chu♡Chu Still in love - Uma Musume.mp3": [
+      "idol"
+    ],
+    "Circus (Stigma Rizz Mode Final Arc Ultra Edition) - Five Nights at Freddy's.mp3": [
+      "soundtrack"
+    ],
+    "Claret EP - Link Up.mp3": [
+      "soundtrack"
+    ],
+    "Clear the Skies - Ace Combat 8 Wings of Theve Soundtrack.mp3": [
+      "soundtrack"
+    ],
+    "clubbed to death - Matrix soundtrack.mp3": [
+      "soundtrack"
+    ],
+    "Cole Swindell - She Had Me At Heads Carolina.mp3": [
+      "pop"
+    ],
+    "Comona - 1948 - Ace Combat 4 Original Soundtrack.mp3": [
+      "soundtrack"
+    ],
+    "Conexão Zona Sul - Racionais MC's.mp3": [
+      "hip-hop"
+    ],
+    "Copano Rickey - ラキハピファンタスティック.mp3": [
+      "idol"
+    ],
+    "Coral - Liquid Sunshine by the Squid Sisters.mp3": [
+      "soundtrack"
+    ],
+    "Corn_Yumi - My Amazing World.mp3": [
+      "soundtrack"
+    ],
+    "CottontailVA - i like the way you kiss me.mp3": [
+      "pop"
+    ],
+    "Crim Nanakusa - だいあるのーと.mp3": [
+      "idol"
+    ],
+    "Cruelty Squad - Neuron Activator.mp3": [
+      "soundtrack"
+    ],
+    "Cruelty Squad - Sewage.mp3": [
+      "soundtrack"
+    ],
+    "Crunchyroll - DAN DA DAN Opening.mp3": [
+      "hip-hop"
+    ],
+    "Cup of Joe - Multo.mp3": [
+      "chill"
+    ],
+    "Cyberpunk 2077 - Never Fade Away by SAMURAI.mp3": [
+      "punk rock"
+    ],
+    "Dahlia Dead as Disco - La Pantera (Radio Edit).mp3": [
+      "soundtrack"
+    ],
+    "Daito Music OFFCIAL - ミーモ・ダンシング／Daito Music.mp3": [
+      "idol"
+    ],
+    "Daiwa Scarlet (CV Chisa Kimura) - Rising Girl.mp3": [
+      "idol"
+    ],
+    "Dangan Ronpa - Climax Return.mp3": [
+      "soundtrack"
+    ],
+    "Dani Flow - LAS QUE NO TIENEN PAPÁ.mp3": [
+      "hip-hop"
+    ],
+    "DannyDoesStuff - Asakura Riku.mp3": [
+      "soundtrack"
+    ],
+    "Dark City Sounds - Jason Derulo.mp3": [
+      "pop"
+    ],
+    "DARTHA - MIXTAPE BREAKBEAT GASPOL!!!!! DARTHA.mp3": [
+      "edm"
+    ],
+    "Datsik & Virtual Riot - Nasty.mp3": [
+      "edm"
+    ],
+    "DBZ World - Dragon Ball Z Dokkan Battle TEQ LR Super Saiyan Namek Goku OST.mp3": [
+      "soundtrack"
+    ],
+    "Dbz_edits.2 - Ven y Sana Mi Dolor Goku Ssj2 vs Majin Vegeta.mp3": [
+      "chill"
+    ],
+    "Delfín «Hasta el Fin» con la Tigresa del Oriente y Wendy Sulca - En tus tierras bailaré.mp3": [
+      "pop"
+    ],
+    "Demon Hunter - Demon Hunter I'm Done.mp3": [
+      "metal"
+    ],
+    "Deniz Şimşek - 2pac.mp3": [
+      "hip-hop"
+    ],
+    "DENNY CAKNAN - NEGORO ANGIN.mp3": [
+      "chill"
+    ],
+    "derya karadeniz - TV Girl Louise.mp3": [
+      "pop"
+    ],
+    "Diabarha - Singer Gunslinger.mp3": [
+      "edm"
+    ],
+    "DIGITAL DESCENDANT - FIND YOUR FLAME.mp3": [
+      "hip-hop"
+    ],
+    "DIGITAL DESCENDANT - IT DOESN'T END HERE.mp3": [
+      "soundtrack"
+    ],
+    "DIGITAL DESCENDANT - Won't you hear my Symphony.mp3": [
+      "soundtrack"
+    ],
+    "Dimitri Vegas & Like Mike x Marlon Hoffstadt x DJ Konik - Makina Time.mp3": [
+      "edm"
+    ],
+    "Diskoria, Laleilmanino, Eva Celia - C.H.R.I.S.Y.E.mp3": [
+      "funk"
+    ],
+    "Ditech Gaming - Zoe's Mixtape No Chains Can Last Forever in Control Resonant.mp3": [
+      "soundtrack"
+    ],
+    "DJ Awesome - Innovate.mp3": [
+      "soundtrack"
+    ],
+    "DJ Kopra Fvnky - DJ Masa Gara Gara Masalah Sepele.mp3": [
+      "edm"
+    ],
+    "DJ Max Portable Black Square - Lover Extended Version.mp3": [
+      "soundtrack"
+    ],
+    "DJ Melon - Neck Hurts.mp3": [
+      "hip-hop"
+    ],
+    "DJ Mogo - Hawak Mo Ang Beat (Remix).mp3": [
+      "edm"
+    ],
+    "DJ Nansuya - Ambatukam Termuwani.mp3": [
+      "edm"
+    ],
+    "DJ NASRAL V DUHOWKU - MONTAGEM GOLDA.mp3": [
+      "hip-hop"
+    ],
+    "DJ PASKUDAS - HELLRAISER.mp3": [
+      "edm"
+    ],
+    "DJ Sharpnel - Entangle Night (NightcoreSped Up).mp3": [
+      "edm"
+    ],
+    "DJ ZUP RAlii - револьвер.mp3": [
+      "edm"
+    ],
+    "DJTAO - JUANO DSKT.mp3": [
+      "hip-hop"
+    ],
+    "Dolvondo - INSANITY.mp3": [
+      "idol"
+    ],
+    "Don't Stop - Wangan Midnight Maximum Tune 6 OST.mp3": [
+      "soundtrack"
+    ],
+    "Dragon Ball Z Dokkan Battle - LR Rose Goku Black + Zamasu Reversible Exchange.mp3": [
+      "soundtrack"
+    ],
+    "Dragon Ball Z Dokkan Battle - LR SSJ4 Vegeta + SSJ4 Goku Reversible Exchange.mp3": [
+      "soundtrack"
+    ],
+    "DSHZS - GRANNY FUNK.mp3": [
+      "funk"
+    ],
+    "Dudley's Theme - You Blow my Mind.mp3": [
+      "funk"
+    ],
+    "Duel Fun - CLEAR MIND Masaaki Endoh ¡Yu-Gi-Oh! 5Ds Ost Full.mp3": [
+      "soundtrack"
+    ],
+    "durpo1x & cade clair - WATCH MY STEP!.mp3": [
+      "hip-hop"
+    ],
+    "Dust! Murder Time Trio - Phase 1 Ashes And Madness (The Murders Have To Rains Remix).mp3": [
+      "soundtrack"
+    ],
+    "dxnnyfxntom x trippie redd - the grinch (guitar remix).mp3": [
+      "hip-hop"
+    ],
+    "dyhoat - Blue Archive Theme 113 but it's Bonfire.mp3": [
+      "soundtrack"
+    ],
+    "Eddiefrb - Suction Cup Man vs Peppino.mp3": [
+      "hip-hop"
+    ],
+    "Edsel Dope - Bedroom Arena.mp3": [
+      "soundtrack"
+    ],
+    "Edward Pickard - Antarabhūt Prakṛiti.mp3": [
+      "metal"
+    ],
+    "eepy honse - 以下、勅命Ika, Chokumei.mp3": [
+      "idol"
+    ],
+    "Elfa's Singers - Pesta.mp3": [
+      "pop"
+    ],
+    "EM62 - Hakari’s Domain Expansion but it's the right song.mp3": [
+      "hip-hop"
+    ],
+    "Eminem - The Real Slim Shady by Eminem.mp3": [
+      "hip-hop"
+    ],
+    "EMR Audio - Café Tacvba - María.mp3": [
+      "rock"
+    ],
+    "ems' delicious garbage - Roland Style.mp3": [
+      "soundtrack"
+    ],
+    "epic gamer - shimmy shimmy ay shimmy ay shimmy ya.mp3": [
+      "hip-hop"
+    ],
+    "Erenn Myers - Attack on Titan OST「YouSeeBIGGIRLTT (Instrumental)」- Hiroyuki SAWANO.mp3": [
+      "soundtrack"
+    ],
+    "Esperón - 4K.mp3": [
+      "pop"
+    ],
+    "Esperón - Arcoloria.mp3": [
+      "pop"
+    ],
+    "Esperón - Awa.mp3": [
+      "pop"
+    ],
+    "Esperón - Cortamos y Volvemos.mp3": [
+      "pop"
+    ],
+    "Esperón - Daño.mp3": [
+      "pop"
+    ],
+    "Esperón - Días Mágicos.mp3": [
+      "rock"
+    ],
+    "Esperón - Fango.mp3": [
+      "pop"
+    ],
+    "Esperón - Luma.mp3": [
+      "pop"
+    ],
+    "Esperón - Maratón de Películas.mp3": [
+      "pop"
+    ],
+    "Esperón - Me Voy a Morir Si No Me Besas Ahora Mismo.mp3": [
+      "pop"
+    ],
+    "Esperón - Meteora.mp3": [
+      "pop"
+    ],
+    "Esperón - Mi Hogar.mp3": [
+      "pop"
+    ],
+    "Esperón - Nubia.mp3": [
+      "pop"
+    ],
+    "Esperón - Peligrosa.mp3": [
+      "pop"
+    ],
+    "Esperón - Rompecabezas.mp3": [
+      "pop"
+    ],
+    "Esperón - Solare.mp3": [
+      "pop"
+    ],
+    "Esperón - Tristella.mp3": [
+      "pop"
+    ],
+    "Esperón - Tu Dealer de Nostalgia.mp3": [
+      "pop"
+    ],
+    "Esperón - Un Poco Bien, Un Poco Mal.mp3": [
+      "pop"
+    ],
+    "Esperón - Volver a Vernos.mp3": [
+      "pop"
+    ],
+    "Eternal Sailor Moon (CvKotono Mitsuishi) - Moonlight Densetsu.mp3": [
+      "soundtrack"
+    ],
+    "Existence - Pro Evolution Soccer 6 Soundtrack.mp3": [
+      "soundtrack"
+    ],
+    "Explorers of the Internet - Car Sex.mp3": [
+      "hip-hop"
+    ],
+    "F3miii - NOBLE.mp3": [
+      "r&b"
+    ],
+    "Feel The Heat - SEGA Bass Fishing Music.mp3": [
+      "soundtrack"
+    ],
+    "Fenrys(CVKUGIMIYA Rie) - 旦那様とのラブラブ・ラブソング (Instrumental).mp3": [
+      "soundtrack"
+    ],
+    "FIFA Sound - The Official FIFA World Cup 26TM Theme.mp3": [
+      "pop"
+    ],
+    "Fifgnue - Tipica Canzone Country.mp3": [
+      "chill"
+    ],
+    "Fine Motion (CV Chinami Hashimoto) - ホメメテオ.mp3": [
+      "idol"
+    ],
+    "FinesseKenji - NASCAR On Fox Theme Song.mp3": [
+      "soundtrack"
+    ],
+    "FKH - Cyberkinetic.mp3": [
+      "edm"
+    ],
+    "fluffy chouchou - DADADADADADADADADADA.mp3": [
+      "idol"
+    ],
+    "FNF FUNKADELIX - Lemon Monster (Teaser).mp3": [
+      "soundtrack"
+    ],
+    "Forró Perfeito - Pega e Amassa.mp3": [
+      "chill"
+    ],
+    "FORSAKEN OST - Devotion ((NIGHTCORE)).mp3": [
+      "soundtrack"
+    ],
+    "Forsaken OST - XTERMINATION REBORN.mp3": [
+      "soundtrack"
+    ],
+    "From ''Zero'' - Azure Latch OST.mp3": [
+      "soundtrack"
+    ],
+    "FrostieAgain - Karakuri Spirits.mp3": [
+      "soundtrack"
+    ],
+    "FUWAMOCO - Born to be BAUDOL☆★.mp3": [
+      "idol"
+    ],
+    "G Youngin - Almost Free.mp3": [
+      "hip-hop"
+    ],
+    "Gacha×Gacha ADVENTURE! - Raora Panthera.mp3": [
+      "idol"
+    ],
+    "Gareth.T & 攬佬SKAI ISYOURGOD - 跟悲傷結了帳.mp3": [
+      "hip-hop"
+    ],
+    "Gentildonna (CV Yu Serizawa) - LADY G DONNA.mp3": [
+      "idol"
+    ],
+    "get buck - dxnkwer.mp3": [
+      "hip-hop"
+    ],
+    "GGsqueeze - Sto runner (feat. GGjayrod).mp3": [
+      "hip-hop"
+    ],
+    "Gilberto & Gilmar - Nóis Não Vive Sem Muié - Ao Vivo.mp3": [
+      "pop"
+    ],
+    "Go Sakabe - EAT ME!.mp3": [
+      "soundtrack"
+    ],
+    "Godzilla vs. Biollante - Bio Wars.mp3": [
+      "soundtrack"
+    ],
+    "Goober from Grace - Bloody Devastation but it's the lyrics only.mp3": [
+      "soundtrack"
+    ],
+    "Gorillaz - Gorillaz -The Mountain.mp3": [
+      "rock"
+    ],
+    "Grass Wonder (CV Rena Maeda) - Secret GRADUATION.mp3": [
+      "idol"
+    ],
+    "Grass Wonder - NEXT FRONTIER.mp3": [
+      "idol"
+    ],
+    "GTA 6 OST - VCIA Takedown Mission Theme.mp3": [
+      "soundtrack"
+    ],
+    "Guilty Gear Strive - Extras.mp3": [
+      "metal"
+    ],
+    "Gumball x Plan B - Fanática de lo Sensual 🎵.mp3": [
+      "hip-hop"
+    ],
+    "Hanin Dhiya - Roman Picisan.mp3": [
+      "pop"
+    ],
+    "Happy Elements - CrazyB「Crazy Roulette」 あんさんぶるスターズ!! Music ゲームサイズMV.mp3": [
+      "soundtrack"
+    ],
+    "Hardwell x 4444 OF A KIND - RE4SON.mp3": [
+      "edm"
+    ],
+    "HATSUBOSHI GAKUEN - Wildest Flower.mp3": [
+      "idol"
+    ],
+    "Hayate Ataka as Tatsuomi Asao - Got eyes on you (『仮面ライダーマイス』キャラクターソング).mp3": [
+      "soundtrack"
+    ],
+    "HeartBreakKidDmitriy - WCW Misfits In Action Theme.mp3": [
+      "soundtrack"
+    ],
+    "HelpMeAzuki - Soar- Miku Hatsune.mp3": [
+      "idol"
+    ],
+    "hev_o - Credits Song for Their Death.mp3": [
+      "chill"
+    ],
+    "Hideyuki Takahashi - バスターズレディーゴー!.mp3": [
+      "soundtrack"
+    ],
+    "Hiiragi Magnetite - 雑魚 亞北ネル.mp3": [
+      "idol"
+    ],
+    "Hiodoshi Ao - ClubBlueFire.mp3": [
+      "idol"
+    ],
+    "Hiroki Aiba - La volonté.mp3": [
+      "idol"
+    ],
+    "HQM ACG - 「セシリアEP」ZZZ2026Fesライブ「OST」歌詞•字幕付き.mp3": [
+      "soundtrack"
+    ],
+    "htgo - SPIN but its only SPINNING SPINNING.mp3": [
+      "edm"
+    ],
+    "hungrychad - Ride The Rhythm with.mp3": [
+      "soundtrack"
+    ],
+    "HYBE LABELS - ILLIT ‘It’s Me’.mp3": [
+      "idol"
+    ],
+    "HYBE LABELS - TXT 'Angel Bite'.mp3": [
+      "idol"
+    ],
+    "HYPNOSISMIC -D.R.B- (Jyushi Aimono) - Violet Masquerade.mp3": [
+      "hip-hop"
+    ],
+    "Héctor El Father, Wisin & Yandel - El Teléfono.mp3": [
+      "hip-hop"
+    ],
+    "IAmTehChibeh - UN Owen Was Her- Full version.mp3": [
+      "soundtrack"
+    ],
+    "ICE - L Full Song.mp3": [
+      "soundtrack"
+    ],
+    "iLiFE!【あいらいふ】 - i REVOLUTION iLiFE!.mp3": [
+      "idol"
+    ],
+    "ILLIT - You're Under Arrest.mp3": [
+      "idol"
+    ],
+    "Ilmari Hakkola - Bad Piggies Theme.mp3": [
+      "soundtrack"
+    ],
+    "imnotforgotten13 - 156Silence-Sleep SpikesBetter Written Villain.mp3": [
+      "metal"
+    ],
+    "iopasiouykai - 悪魔のブロリー.mp3": [
+      "soundtrack"
+    ],
+    "Irish Pub Society - Irish Jig.mp3": [
+      "chill"
+    ],
+    "issey - ニャートビート.mp3": [
+      "idol"
+    ],
+    "itsDigBar - DigBar- Randy Marsh.mp3": [
+      "hip-hop"
+    ],
+    "Jaeguchi - IU LILAC.mp3": [
+      "idol"
+    ],
+    "JELLY BASS - FREE STUFF.mp3": [
+      "edm"
+    ],
+    "JeminJ - ANAKIN.mp3": [
+      "hip-hop"
+    ],
+    "Jerry 145k - 关山酒DJ.mp3": [
+      "edm"
+    ],
+    "Jey One x Don Miguelo - PÓNMELA.mp3": [
+      "hip-hop"
+    ],
+    "JJBA - Posin’.mp3": [
+      "soundtrack"
+    ],
+    "john TOOBOE - 錠剤 TOOBOE.mp3": [
+      "soundtrack"
+    ],
+    "JoJo ★ STEEL BALL RUN OP ★『Holy Steel』- Original - JoJo's Bizarre Adventure Part 7.mp3": [
+      "soundtrack"
+    ],
+    "JOJO's Bizarre Adventure Golden Wind OST - Coercion.mp3": [
+      "soundtrack"
+    ],
+    "Jorge Ben - Apareceu Aparecida.mp3": [
+      "funk"
+    ],
+    "José José - El Triste.mp3": [
+      "chill"
+    ],
+    "Juan Gabriel - Abrázame Muy Fuerte.mp3": [
+      "chill"
+    ],
+    "Juan Gabriel - Amor Eterno (En el Palacio de Bellas Artes).mp3": [
+      "chill"
+    ],
+    "Juan Gabriel - Así Fue (En Vivo).mp3": [
+      "chill"
+    ],
+    "Juan Gabriel - Caray.mp3": [
+      "chill"
+    ],
+    "Juan Gabriel - El Noa Noa.mp3": [
+      "pop"
+    ],
+    "Juan Gabriel - Hasta Que Te Conocí.mp3": [
+      "chill"
+    ],
+    "Juan Gabriel - La Diferencia.mp3": [
+      "chill"
+    ],
+    "Juan Gabriel - Me Nace del Corazón.mp3": [
+      "chill"
+    ],
+    "Juan Gabriel - No Tengo Dinero.mp3": [
+      "pop"
+    ],
+    "Juan Gabriel - Querida.mp3": [
+      "chill"
+    ],
+    "Juan Gabriel - Se Me Olvidó Otra Vez.mp3": [
+      "chill"
+    ],
+    "Juan Gabriel - Yo No Nací para Amar.mp3": [
+      "chill"
+    ],
+    "Juan Quin y Dago - Mueve el To To To.mp3": [
+      "hip-hop"
+    ],
+    "Jungle Pocket (CV Yuri Fujimoto) - Ready!! Steady!! Derby!!.mp3": [
+      "idol"
+    ],
+    "juno - kari, th3realscent.mp3": [
+      "soundtrack"
+    ],
+    "Kahoru Kohiruimaki - 小比類巻かほる-DREAMER.mp3": [
+      "idol"
+    ],
+    "Kaisar Mahfuz - Bleschames x Blue Archive.mp3": [
+      "soundtrack"
+    ],
+    "Kaninin - Shoujo Kakumei Utena OST XII Track 09 Absolute Destiny Apocalypse.mp3": [
+      "soundtrack"
+    ],
+    "Kappashiro - SAMURAI GHOST GIRL, KILL! KILL! 「Akatsuki Records」.mp3": [
+      "idol"
+    ],
+    "Katcha咔喳 - 科目三真正原版.mp3": [
+      "edm"
+    ],
+    "Kayoz X - Stalemate.mp3": [
+      "soundtrack"
+    ],
+    "Kazuyuki - Chirumiru Cirno.mp3": [
+      "idol"
+    ],
+    "ke-san β - 六兆年と一夜物語- KEMU VOXX.mp3": [
+      "idol"
+    ],
+    "Kenny Rogers - The Gambler.mp3": [
+      "chill"
+    ],
+    "KENTAUMASU - ᅵ본능스피드 풀버전 교차편집ᅵ.mp3": [
+      "idol"
+    ],
+    "kets4eki - party addict (Slowed + Reverb).mp3": [
+      "edm"
+    ],
+    "Keyblade - Mickey Mouse vs Bugs Bunny. Épicas Batallas de Rap del Frikismo S2.mp3": [
+      "hip-hop"
+    ],
+    "kio's archives ★ !! - 拝啓ドッペルゲンガー AWAKE Real Pulse Cast「AWAKE Real Pulse」.mp3": [
+      "idol"
+    ],
+    "KLEAVE - MAJIN. (Ultra Slowed).mp3": [
+      "funk"
+    ],
+    "Koichiro Hori - Char ga Kuru.mp3": [
+      "soundtrack"
+    ],
+    "Koseki Bijou - ROCK IN!.mp3": [
+      "idol"
+    ],
+    "Kotaro Nogami & Teddy - Double-Action Strike Form.mp3": [
+      "soundtrack"
+    ],
+    "KOTOKOPrincess Bride! -りでこれいとばーじょん−.mp3": [
+      "idol"
+    ],
+    "Kouta Kazuraba & Kaito Kumon - 乱舞Escalation.mp3": [
+      "soundtrack"
+    ],
+    "Krapiva Jazz - Новый Год.mp3": [
+      "chill"
+    ],
+    "KREZUS, Surreal_dvd - Skins (Ultra Slowed + Reverb).mp3": [
+      "hip-hop"
+    ],
+    "KryFuZe - Afton Family (Tenshi111_ Orchestral Remix).mp3": [
+      "soundtrack"
+    ],
+    "kuru - FW19.mp3": [
+      "hip-hop"
+    ],
+    "kuru - Gracious.mp3": [
+      "hip-hop"
+    ],
+    "KZX - Stalemate (Cinematic Cover + Doggie Edit).mp3": [
+      "soundtrack"
+    ],
+    "La Linea - Si Me Dejas No Vale.mp3": [
+      "pop"
+    ],
+    "La Paisana Jacinta - Intro.mp3": [
+      "soundtrack"
+    ],
+    "La prière - Sky Trails La prière.mp3": [
+      "idol"
+    ],
+    "La Rondallita - El Burrito Sabanero.mp3": [
+      "pop"
+    ],
+    "Lagu Lawas Indonesia - Pesta.mp3": [
+      "pop"
+    ],
+    "LATprojectV3 - メグッポイド「メグメグ☆ファイアーエンドレスナイト」.mp3": [
+      "idol"
+    ],
+    "Lauris Reiniks - Aš Bėgu- LITHUANIAN version.mp3": [
+      "pop"
+    ],
+    "LET THERE BE LIGHT RedMix - FnF Hit Single remix.mp3": [
+      "soundtrack"
+    ],
+    "Levia - K on my D+C.mp3": [
+      "hip-hop"
+    ],
+    "Library of Ruina - Roland Boss.mp3": [
+      "soundtrack"
+    ],
+    "Library of Ruina OST - Roland Realization Theme 3.mp3": [
+      "soundtrack"
+    ],
+    "Lil Luxsn - Petaca Phonk.mp3": [
+      "hip-hop"
+    ],
+    "Limbus Company - Canto 8 Boss 2 Battle Theme.mp3": [
+      "soundtrack"
+    ],
+    "Limbus Company - Canto I Battle Theme B2.mp3": [
+      "soundtrack"
+    ],
+    "Limbus Company - Canto X Boss 5 Battle Theme 1.mp3": [
+      "soundtrack"
+    ],
+    "Limbus Company - Hero (Lunartique Mix).mp3": [
+      "soundtrack"
+    ],
+    "Limbus Company OST - Canto IX Boss 1 Battle Theme 2.mp3": [
+      "soundtrack"
+    ],
+    "Limbus Company OST - Canto IX Boss 10 Battle Theme.mp3": [
+      "soundtrack"
+    ],
+    "Limbus Company OST - Canto IX Boss 9 Battle Theme.mp3": [
+      "soundtrack"
+    ],
+    "Limbus Company OST - Canto VIII Boss 2 Battle Theme.mp3": [
+      "soundtrack"
+    ],
+    "Limbus Company OST - Middle Finger Sanjou.mp3": [
+      "soundtrack"
+    ],
+    "Limbus Company OST - Run Bongy, Run.mp3": [
+      "soundtrack"
+    ],
+    "Lin-Manuel Miranda - We Know.mp3": [
+      "soundtrack"
+    ],
+    "Linh Hương Luz - Lỡ Yêu Người Đậm Sâu (RIN Music Remix).mp3": [
+      "edm"
+    ],
+    "Lirik Lagu Goyang Nasi Padang - Duo Anggrek.mp3": [
+      "pop"
+    ],
+    "Live F.K - Give Me! Shake II Soundtrack.mp3": [
+      "soundtrack"
+    ],
+    "Liên Quân Mobile - OUTPLAY (APL 2024 Theme Song).mp3": [
+      "soundtrack"
+    ],
+    "Lord Verity - I Miss The Quiet.mp3": [
+      "soundtrack"
+    ],
+    "Lord X - Disobedience.mp3": [
+      "soundtrack"
+    ],
+    "Lord X - I Miss The Quiet.mp3": [
+      "soundtrack"
+    ],
+    "Los Nota Lokos - La Mas Linda del Salón.mp3": [
+      "pop"
+    ],
+    "Los Temerarios - Botella Envenenada.mp3": [
+      "pop"
+    ],
+    "Los Vaguens - California.mp3": [
+      "chill"
+    ],
+    "Los Ángeles Azules - El Listón de Tu Pelo.mp3": [
+      "pop"
+    ],
+    "Los Ángeles Azules, Belinda, Lalo Ebratt - Amor A Primera Vista.mp3": [
+      "pop"
+    ],
+    "Lost Judgment OST Disc.2 - 17 Unwavering Belief.mp3": [
+      "soundtrack"
+    ],
+    "loveli lori & ovg! - love for you.mp3": [
+      "edm"
+    ],
+    "LSPLASH - Elevator Jam.mp3": [
+      "soundtrack"
+    ],
+    "LSPLASH - R4NS0M.mp3": [
+      "soundtrack"
+    ],
+    "Ludwig van Beethoven - What If Beethoven Heard Für Elise with an Orchestra.mp3": [
+      "chill"
+    ],
+    "Luigi 21 Plus, J Alvarez & Arcangel - Wao Bellaquita.mp3": [
+      "hip-hop"
+    ],
+    "Luiz Gonzaga - O Xote das Meninas (Xandrecos 8-Bit GBA Remix).mp3": [
+      "edm"
+    ],
+    "Lunay - Nuevo.mp3": [
+      "hip-hop"
+    ],
+    "Lymphh - All Strings Attached FORSAKEN OST.mp3": [
+      "soundtrack"
+    ],
+    "LyricSlayer - Even the Student Council Has Its Holes! Full Ending.mp3": [
+      "soundtrack"
+    ],
+    "LyricSlayer - Umayuru Full Gate! Full Ending.mp3": [
+      "soundtrack"
+    ],
+    "lázaro suplika dopamina - terapia.mp3": [
+      "hip-hop"
+    ],
+    "Mahou Shoujo Madoka Magica Rebellion OST - Take Your Hands.mp3": [
+      "soundtrack"
+    ],
+    "Makenai Ai Ga Kitto Aru Opening - Rockman X4.mp3": [
+      "soundtrack"
+    ],
+    "Maki Oguro Hino Eiji (CV. Watanabe Shu) - Anything Goes! OOO Special Edit.mp3": [
+      "soundtrack"
+    ],
+    "MAKOTCH, YURI, TOMICA - Receive You.mp3": [
+      "soundtrack"
+    ],
+    "Malcolm Todd - Hot in NY.mp3": [
+      "funk"
+    ],
+    "Malice Mizer - Ma Chérie ~ Ithoshii Kimi e.mp3": [
+      "rock"
+    ],
+    "Maluma - El Perdedor.mp3": [
+      "hip-hop"
+    ],
+    "Manhattan Cafe - Chu Me Poemy Yay.mp3": [
+      "idol"
+    ],
+    "Marcus Skeen - Oyu.mp3": [
+      "chill"
+    ],
+    "Marcus Skeen - The Overs.mp3": [
+      "chill"
+    ],
+    "Marcus Skeen - trains.mp3": [
+      "chill"
+    ],
+    "maritumixまりつみ - 霊桜-Samsara-].mp3": [
+      "idol"
+    ],
+    "Marvelous Sunday - マーベラスサンデータイム☆★.mp3": [
+      "idol"
+    ],
+    "Masayuki Tanaka - 仮面ライダークウガ!.mp3": [
+      "soundtrack"
+    ],
+    "Massacre Demon Diablos Medley - Monster Hunter XXGenerations Ultimate.mp3": [
+      "soundtrack"
+    ],
+    "Matikanetannhauser - Mambo Mambo Omatsuri Mambo - 1 Hour - Uma Musume Pretty Derby.mp3": [
+      "idol"
+    ],
+    "May'n - LOVE IS THE STRONGEST＜『超宇宙刑事ギャバン インフィニティ』主題歌＞.mp3": [
+      "soundtrack"
+    ],
+    "Mc Caco - Boca Yo Te Amo.mp3": [
+      "hip-hop"
+    ],
+    "Mc Caco - Donde tan los pibes.mp3": [
+      "hip-hop"
+    ],
+    "MC진우 - 리트의 왕자.mp3": [
+      "hip-hop"
+    ],
+    "MeerFly - HAA TEPOK.mp3": [
+      "hip-hop"
+    ],
+    "Mega Man 7 - Boss Battle.mp3": [
+      "soundtrack"
+    ],
+    "MEGA MAN X6 OST - Weapons Center.mp3": [
+      "soundtrack"
+    ],
+    "MEGATERA ZERO - ONOGAMI.mp3": [
+      "idol"
+    ],
+    "Memories Of Tokyo-To - 17 - Ba-da-Ba.mp3": [
+      "hip-hop"
+    ],
+    "Men At Work - Down Under (Agartha Remix).mp3": [
+      "edm"
+    ],
+    "metapzl メタパズル - Super☆Affection Full Version.mp3": [
+      "soundtrack"
+    ],
+    "Michigun Design - TUCA DONKA.mp3": [
+      "hip-hop"
+    ],
+    "MikaMVs [̲̅美][̲̅琴] - Uma Musume「 AMV」Dark Horse.mp3": [
+      "pop"
+    ],
+    "mikette4ever - アイシアッテマス？ Key-A-Kiss.mp3": [
+      "idol"
+    ],
+    "MILGRAM ムウ (CV 香里有佐) - アフターペイン.mp3": [
+      "idol"
+    ],
+    "Mina Answer the Phone - HanRomEng.mp3": [
+      "idol"
+    ],
+    "Minecraft In Game Music - menu2.mp3": [
+      "chill"
+    ],
+    "MinneEagle - Stranger Than Heaven (Clean Version).mp3": [
+      "soundtrack"
+    ],
+    "Mio Honda (CV Sayuri Hara) - ステップ! (GAME Version).mp3": [
+      "soundtrack"
+    ],
+    "Mirai Akimi - Honto no.mp3": [
+      "idol"
+    ],
+    "mitobehho - カゴノナカノトリ.mp3": [
+      "idol"
+    ],
+    "Mitsukiyo - Dolce Biblioteca.mp3": [
+      "soundtrack"
+    ],
+    "Mitsukiyo - Unwelcome School.mp3": [
+      "soundtrack"
+    ],
+    "Mitsuru Matsuoka EARNEST DRIVE - SURPRISE-DRIVE.mp3": [
+      "soundtrack"
+    ],
+    "MIYAVI & KenKen - Flashback.mp3": [
+      "rock"
+    ],
+    "Miyusuki Ch. - HBD BATAK 1 JAM.mp3": [
+      "idol"
+    ],
+    "MOJABI GHOST - Tainy, Bad Bunny.mp3": [
+      "hip-hop"
+    ],
+    "monet - 分かっちゃいないね monet.mp3": [
+      "idol"
+    ],
+    "MONTAGEM BUDA - DYGOEsdeath.mp3": [
+      "funk"
+    ],
+    "MOON-VINE Orangestar - Covered by しほ.mp3": [
+      "idol"
+    ],
+    "MOREntertainment - #MORPhilippines Jingle 2018.mp3": [
+      "pop"
+    ],
+    "Morri Carti - Ram Ranch.mp3": [
+      "rock"
+    ],
+    "Mr. C.B. (CV Yurina Amami) - 夢疾風.mp3": [
+      "idol"
+    ],
+    "MSMPokeGamer MPG - Flora Farmland.mp3": [
+      "soundtrack"
+    ],
+    "Munchyjr - ロボロック.mp3": [
+      "idol"
+    ],
+    "Ironmouse - Music Box of Fate (Cover by Pan).mp3": [
+      "chill"
+    ],
+    "Ironmouse - Music Box of Fate (Original Opera Song).mp3": [
+      "chill"
+    ],
+    "MyJoJob - The Twinning.mp4.mp3": [
+      "soundtrack"
+    ],
+    "Nahuoxus - Jojo's DiU Opening Bites the Dust version.mp3": [
+      "soundtrack"
+    ],
+    "Nami Nakagawa - Heat Haze Shadow 2.mp3": [
+      "soundtrack"
+    ],
+    "namirin - Renai Circulation「恋愛サーキュレーション」歌ってみた.mp3": [
+      "idol"
+    ],
+    "Nanashi Mumei - DAN DAN CHIKAKU NARU (Remix).mp3": [
+      "idol"
+    ],
+    "Nanashi Mumei - mumei.mp3": [
+      "idol"
+    ],
+    "Naoto Fuuga - Believe Yourself.mp3": [
+      "soundtrack"
+    ],
+    "Narita Brian (CV Rika Kinugawa) - トレセン音頭.mp3": [
+      "idol"
+    ],
+    "Narita Brian - 大好きのタカラバコ.mp3": [
+      "idol"
+    ],
+    "NASCAR on NBCNBCSN - Full Theme.mp3": [
+      "soundtrack"
+    ],
+    "Neko Neko Neko Phonk - Kiory Chan.mp3": [
+      "hip-hop"
+    ],
+    "Nekoha_xD - Everlasting BEATS.mp3": [
+      "idol"
+    ],
+    "Nerissa Ravencroft - お嫁♡HOLIC.mp3": [
+      "idol"
+    ],
+    "NICOLETTI RACING - NIGHTCORE-JURAS E JURASNIGHTCORE DO PARÁ.mp3": [
+      "edm"
+    ],
+    "Nightcore - How Do You Do (Remix).mp3": [
+      "edm"
+    ],
+    "NIGHTkilla - Fear Me.mp3": [
+      "edm"
+    ],
+    "Ninajirachi & Porter Robinson - WannaCry.mp3": [
+      "edm"
+    ],
+    "NO HES-EGG-TATION - Eggman LMS.mp3": [
+      "soundtrack"
+    ],
+    "Noah - The Concealed Four Seasons.mp3": [
+      "soundtrack"
+    ],
+    "NOMA - Brain Power NOMA.mp3": [
+      "edm"
+    ],
+    "Norichika Sato - Ghost Rider's Theme - Embrace the Flame.mp3": [
+      "soundtrack"
+    ],
+    "Normal1zer vs. Broken Nerdz - DESTRUCTION 3,2,1.mp3": [
+      "edm"
+    ],
+    "Nyong Franco - Gemu Fa Mi Re.mp3": [
+      "pop"
+    ],
+    "Oguri Cap - BRIGHTEST HEART.mp3": [
+      "idol"
+    ],
+    "Oguri Cap(CV.Takayanagi Tomoyo) - Koeru (Oguri Cap&Tamamo Cross).mp3": [
+      "idol"
+    ],
+    "Oguri Cap(CV.Takayanagi Tomoyo) - ∞.mp3": [
+      "idol"
+    ],
+    "Okayu Ch. 猫又おかゆ - 毒の王子さま 猫又おかゆ.mp3": [
+      "idol"
+    ],
+    "Oliver Tree & Robin Schulz - Miss You.mp3": [
+      "edm"
+    ],
+    "Omega - Se Me Nota (Agarrame).mp3": [
+      "hip-hop"
+    ],
+    "Omnissia 🔱 - Charlie's Inferno but he's running from his demons till he is exhausted.mp3": [
+      "chill"
+    ],
+    "ON THE CITY SHORE - TOSHIKI KADOMATSU SUMMER MEDICINE FOR YOU 1981~2006.mp3": [
+      "chill"
+    ],
+    "OOPZI - Neko Neko Neko #umamusume.mp3": [
+      "idol"
+    ],
+    "OR3O - Doki Doki Forever.mp3": [
+      "soundtrack"
+    ],
+    "Orio - Cuộc Gọi Lúc Nửa Đêm remix.mp3": [
+      "edm"
+    ],
+    "Orlando Gonzales - Trippe Redd- ShellsDemon time !.mp3": [
+      "hip-hop"
+    ],
+    "Os Barões da Pisadinha - Tá Rocheda.mp3": [
+      "pop"
+    ],
+    "Osmani Garcia - El Taxi.mp3": [
+      "hip-hop"
+    ],
+    "OUTCOME MEMORIES OST - Eggman's Egg Rolled (Mono Mix).mp3": [
+      "soundtrack"
+    ],
+    "Owin La Voz del Perreo - Es la que va (Remix).mp3": [
+      "hip-hop"
+    ],
+    "Ozuna - Dile Que Tu Me Quieres.mp3": [
+      "hip-hop"
+    ],
+    "Ozuna - El Farsante.mp3": [
+      "hip-hop"
+    ],
+    "Ozuna - La Nena.mp3": [
+      "hip-hop"
+    ],
+    "Ozuna x Arcángel x Cosculluela x Brytiago - Me Ama Me Odia.mp3": [
+      "hip-hop"
+    ],
+    "Ozy - Shinada cheering to Rouge of Love.mp3": [
+      "soundtrack"
+    ],
+    "Panteon Rococo - La Carencia Letra.mp3": [
+      "punk"
+    ],
+    "Parokya Ni Edgar.mp3": [
+      "rock"
+    ],
+    "Pekora Ch. 兎田ぺこら - ぺこらんだむぶれいん!.mp3": [
+      "idol"
+    ],
+    "pellek - ALL ONE PIECE OPENINGS.mp3": [
+      "soundtrack"
+    ],
+    "PentaP. - STAR-CROSSED HATER.mp3": [
+      "soundtrack"
+    ],
+    "Perdóname - La Factoría.mp3": [
+      "pop"
+    ],
+    "Persona 3 - Burn My Dread (Spring of Birth Ver.).mp3": [
+      "soundtrack"
+    ],
+    "Persona 3 Reload Episode Aigis Battle Theme - Don't.mp3": [
+      "soundtrack"
+    ],
+    "PHONK DOMAIN - VØJ x Narvent Memory Reboot (Slowed).mp3": [
+      "edm"
+    ],
+    "PHXKHXNG - HAZY MOON JUMPSTYLE (ULTRA SLOWED).mp3": [
+      "edm"
+    ],
+    "piepiepie75YT - A Geisha's Dream (Album Version).mp3": [
+      "soundtrack"
+    ],
+    "Pinduca - Sinha Pureza.mp3": [
+      "chill"
+    ],
+    "PinkPantheress - Stateside + Zara Larsson.mp3": [
+      "dance-pop"
+    ],
+    "Pitpull - give me everything (sped up).mp3": [
+      "edm"
+    ],
+    "Plants vs. Zombies Garden Warfare 2 - Gnome King.mp3": [
+      "soundtrack"
+    ],
+    "Playboi Carti - EVILJ0RDAN (Instrumental).mp3": [
+      "hip-hop"
+    ],
+    "Powanko - Diana Gross 残酷な天使のテーゼ (Club Mix).mp3": [
+      "edm"
+    ],
+    "PrinceVince28 - Shucks Retold V4.mp3": [
+      "soundtrack"
+    ],
+    "Proximity - DJ Snake.mp3": [
+      "edm"
+    ],
+    "PvZ2 Reflourished - Ultimate Battle (Metal Jam).mp3": [
+      "metal"
+    ],
+    "Quartzone - Inutilia.mp3": [
+      "edm"
+    ],
+    "r-906 - 匙ノ咒 初音ミク.mp3": [
+      "idol"
+    ],
+    "R-Maldonado84 - Jujutsu Kaisen Season 3 OP. Full.mp3": [
+      "soundtrack"
+    ],
+    "rainsdeaf - dance_demo.m4a.mp3": [
+      "edm"
+    ],
+    "Rareblin & Pattydecaffy - Retcon.mp3": [
+      "soundtrack"
+    ],
+    "Ras Tas Tas, Cali Flow Latino.mp3": [
+      "hip-hop"
+    ],
+    "RedrielOvO - ウマ娘MV「うまぴょい伝説」Umapyoi Densetsu.mp3": [
+      "idol"
+    ],
+    "Reginaldo Rossi - A Raposa e as Uvas.mp3": [
+      "pop"
+    ],
+    "Resonance Hub - A Brighter Future.mp3": [
+      "soundtrack"
+    ],
+    "Retsu Kaioh Me ama me odia - OZUNA x Arcángel x Cosculluela x Brytiago.mp3": [
+      "hip-hop"
+    ],
+    "Richard Jersey - DJ TABRAK-TABRAK MASUK.mp3": [
+      "edm"
+    ],
+    "Rlcemaster3 - Ojamama Ma-chan.mp3": [
+      "soundtrack"
+    ],
+    "RobioCraft Euro - Another Night (DJ Tora Vocal Mix) Morgana.mp3": [
+      "edm"
+    ],
+    "RobotRob10 - The Battle Bricks OST Science's Downfall.mp3": [
+      "soundtrack"
+    ],
+    "Romeo Santos, El Chaval de la Bachata - Canalla.mp3": [
+      "pop"
+    ],
+    "Romeo Santos, Prince Royce, Dalvin La Melodia - Menor.mp3": [
+      "pop"
+    ],
+    "Rootshay - DJ MELON.mp3": [
+      "edm"
+    ],
+    "Rosa Walton & Hallie Coggins - I Really Want to Stay at Your House.mp3": [
+      "synthpop"
+    ],
+    "RotTunes - Miguel Phonk.mp3": [
+      "hip-hop"
+    ],
+    "rusino ルシノ - ループザルーム.mp3": [
+      "idol"
+    ],
+    "Sakura Laurel (CV Mizuki Mano) - ユースフルアイズ.mp3": [
+      "idol"
+    ],
+    "samfree - イアイア★ナイトオブデザイア.mp3": [
+      "idol"
+    ],
+    "Sanu - Kether battle 3.mp3": [
+      "soundtrack"
+    ],
+    "Sanu - Roland 3.mp3": [
+      "soundtrack"
+    ],
+    "Sarah & Duck - Balloon Race.mp3": [
+      "soundtrack"
+    ],
+    "Sarah & Duck - Birthday Song.mp3": [
+      "soundtrack"
+    ],
+    "Sarah & Duck - Bus Bus Bus.mp3": [
+      "soundtrack"
+    ],
+    "Sarah & Duck - Carousel.mp3": [
+      "soundtrack"
+    ],
+    "Sarah & Duck - Cheer up, Donkey.mp3": [
+      "soundtrack"
+    ],
+    "Sarah & Duck - Closing Theme.mp3": [
+      "soundtrack"
+    ],
+    "Sarah & Duck - Coloured Light.mp3": [
+      "soundtrack"
+    ],
+    "Sarah & Duck - Extended Theme.mp3": [
+      "soundtrack"
+    ],
+    "Sarah & Duck - Fireworks Dance.mp3": [
+      "soundtrack"
+    ],
+    "Sarah & Duck - Kite Flight.mp3": [
+      "soundtrack"
+    ],
+    "Sarah & Duck - Lots of Shallots.mp3": [
+      "soundtrack"
+    ],
+    "Sarah & Duck - Meet the Penguins.mp3": [
+      "soundtrack"
+    ],
+    "Sarah & Duck - National Duck Anthem.mp3": [
+      "soundtrack"
+    ],
+    "Sarah & Duck - Petal Light Picking.mp3": [
+      "soundtrack"
+    ],
+    "Sarah & Duck - Pipe Conductor.mp3": [
+      "soundtrack"
+    ],
+    "Sarah & Duck - Stargazing.mp3": [
+      "soundtrack"
+    ],
+    "Sarah & Duck - Umbrella and the Rain.mp3": [
+      "soundtrack"
+    ],
+    "Sarah & Duck - Wool Room.mp3": [
+      "soundtrack"
+    ],
+    "Sarah & Duck - Zookeeper Sarah.mp3": [
+      "soundtrack"
+    ],
+    "Schizo Prime - Kingdom Hearts II Soundtrack- Sanctuary.mp3": [
+      "soundtrack"
+    ],
+    "Sebulous - Stan Smith Get Low dance with Steve.mp3": [
+      "hip-hop"
+    ],
+    "Secret Potion - New Look (Wii U Mii Maker Lofi Mix).mp3": [
+      "edm"
+    ],
+    "Seonhee(Hana Takeda) - Like A Butterfly【Full Spec Edition】.mp3": [
+      "soundtrack"
+    ],
+    "ShadowByYoongi - xikers 'SUPERPOWER'.mp3": [
+      "idol"
+    ],
+    "shikisai - しらないプラネット 初音ミク, 鏡音リン.mp3": [
+      "idol"
+    ],
+    "Shimuda - BAD ENDING TEKK.mp3": [
+      "edm"
+    ],
+    "Shina Nightcore - Nightcore Người Đổi Thay Remix.mp3": [
+      "edm"
+    ],
+    "shinakey - phony 25時、ナイトコードで。× MEIKO.mp3": [
+      "idol"
+    ],
+    "shinakey - 抜錨 Leoneed × 巡音ルカ Color Coded KanRomEng Lyrics プロセカ.mp3": [
+      "idol"
+    ],
+    "Shinko Windy (CV Yuuki Takada) - CAN'T STOP ワル上等!.mp3": [
+      "idol"
+    ],
+    "Shiori Sasaki - Prime Time Golden Hour Show.mp3": [
+      "soundtrack"
+    ],
+    "Sigurd Barrett - Flip Flop Fliep Flap (Pilfinger Dance Song).mp3": [
+      "pop"
+    ],
+    "Silence Suzuka (CV Marika Kohno) - transforming.mp3": [
+      "idol"
+    ],
+    "SinclaireStyle - Speedway Niko.mp3": [
+      "edm"
+    ],
+    "Skillet & Three Days Grace - Monster I Have Become (Mashup).mp3": [
+      "rock"
+    ],
+    "Smart Falcon (CV Hitomi Ohwada) - 全速!前進!ウマドルパワー☆.mp3": [
+      "idol"
+    ],
+    "So Supa - BTTMFRN (CMONNN).mp3": [
+      "hip-hop"
+    ],
+    "Something's off with my Vocaloid - プレイバック.mp3": [
+      "idol"
+    ],
+    "Sonic Adventure 2 OST - Malditos.mp3": [
+      "soundtrack"
+    ],
+    "Sonic Unleashed - Endless Possibility.mp3": [
+      "rock"
+    ],
+    "Sophia Grace - Girl In The Miror.mp3": [
+      "pop"
+    ],
+    "Soren. - Me And The Birds Sisyphus Pushing a Rock Meme Theme.mp3": [
+      "chill"
+    ],
+    "Sougo Tokiwa CV So Okuno & Tsukasa Kadoya CV Masahiro Inoue - INSIDE-OUT DECADE ver.mp3": [
+      "soundtrack"
+    ],
+    "South Park - 01. Mountain Town.mp3": [
+      "soundtrack"
+    ],
+    "South Park - 31. What Would Brian Boitano Do.mp3": [
+      "soundtrack"
+    ],
+    "South Rakkas Crew - Mad Again (Boy 8-Bit Remix) (Midnight Club LA Version).mp3": [
+      "edm"
+    ],
+    "Special Week (CV Azumi Waki) - ENDLESS DREAM!!.mp3": [
+      "idol"
+    ],
+    "Special Week (CV Azumi Waki) - VOLTAGE.mp3": [
+      "idol"
+    ],
+    "Special Week (CV Azumi Waki) - winning the soul (PandaBoY Remix).mp3": [
+      "idol"
+    ],
+    "Special Week (CV Azumi Waki) - ユメヲカケル!.mp3": [
+      "idol"
+    ],
+    "Special Week - うまぴょい伝説.mp3": [
+      "idol"
+    ],
+    "Special Week - 走れウマ娘.mp3": [
+      "idol"
+    ],
+    "Spinnin' - Tiësto & KSHMR.mp3": [
+      "edm"
+    ],
+    "Spyclone - SCP Containment Breach Soundtrack The Dread extended.mp3": [
+      "soundtrack"
+    ],
+    "Squid Craft Games 4 - Periquito.mp3": [
+      "hip-hop"
+    ],
+    "SrGuillester - Artificial Mind Full layout. (Final Version).mp3": [
+      "rock"
+    ],
+    "Stage Medley - Sonic Colors OST.mp3": [
+      "soundtrack"
+    ],
+    "Star Wars Kinect Soundtrack - I'm Han Solo (Clear Version).mp3": [
+      "soundtrack"
+    ],
+    "STEINS;GATE OST - Masquerade マスカレード~ノア第三章列王新世紀編より~.mp3": [
+      "soundtrack"
+    ],
+    "Stiffy - TA COMPLICADO.mp3": [
+      "hip-hop"
+    ],
+    "Still in Love - めにしゅき♡ラッシュっしゅ！.mp3": [
+      "idol"
+    ],
+    "Streetwise Rhapsody - Robin Summeretto Song Only By Chasing the Wind Chevy x HOYOMiX Honkai Star Rail 4.5.mp3": [
+      "soundtrack"
+    ],
+    "Studio EIM Game Music Studio - Canto X Battle Theme A.mp3": [
+      "soundtrack"
+    ],
+    "Studio EIM Game Music Studio - Canto X Boss 2 Battle Theme.mp3": [
+      "soundtrack"
+    ],
+    "Suki-ish - AKB48 •.mp3": [
+      "idol"
+    ],
+    "sumika - sumika フィクション.mp3": [
+      "soundtrack"
+    ],
+    "Sunbringer EP - Triple Threat.mp3": [
+      "soundtrack"
+    ],
+    "SwagCore - 02. Zettai Reido θ Novatic.mp3": [
+      "soundtrack"
+    ],
+    "t+pazolite - Oshama Scramble!.mp3": [
+      "edm"
+    ],
+    "T.T. STAR - Be My Star.mp3": [
+      "soundtrack"
+    ],
+    "tac1turn - Not Cute Anymore X Hit Em Up​Mashup Credit @fhyzhicz04.mp3": [
+      "hip-hop"
+    ],
+    "Tainy, Bad Bunny - MOJABI GHOST.mp3": [
+      "hip-hop"
+    ],
+    "Tainy, Rauw Alejandro - SCI-FI.mp3": [
+      "hip-hop"
+    ],
+    "TAK - ‘ニャニャニャチュニャ’.mp3": [
+      "k-pop"
+    ],
+    "Takayuki Furukawa - 全力キング.mp3": [
+      "soundtrack"
+    ],
+    "TechnologyBeatz15 - Milwaukee Jayers Beat.mp3": [
+      "hip-hop"
+    ],
+    "TEGRA39 - 「Koplo」 UMA UMA SAMBA 1 Hour 「TEGRA39 Remix」.mp3": [
+      "edm"
+    ],
+    "ThatGuyRamon - Feel The Fury.mp3": [
+      "soundtrack"
+    ],
+    "The Eminence in Shadow Season 2 OP Full - OxT「grayscale dominator」.mp3": [
+      "soundtrack"
+    ],
+    "The Kid LAROI, Justin Bieber - STAY.mp3": [
+      "pop"
+    ],
+    "The Living Tombstone - Jump Up, Super Star! Remix- Super Mario Odyssey- The Living Tombstone.mp3": [
+      "edm"
+    ],
+    "The Weeknd, Playboi Carti - Timeless.mp3": [
+      "hip-hop"
+    ],
+    "The-U.JINE - ジョジョの危険な冒険.mp3": [
+      "soundtrack"
+    ],
+    "TheMachinimanator - PETTAN PETTAN TSURUPETTAN.mp3": [
+      "idol"
+    ],
+    "tienanh109 - X-COOL! (Ultra Slowed).mp3": [
+      "edm"
+    ],
+    "Timeless Music Hong Kong天碟 - 林子祥 George Lam -《敢愛敢做》.mp3": [
+      "pop"
+    ],
+    "TOBOT - Sky, Land, Waves.mp3": [
+      "soundtrack"
+    ],
+    "TODO ESO - CALLEJEROS ROCANROLES SIN DESTINO.mp3": [
+      "rock"
+    ],
+    "ToNy_GospeL - จิตรกรรมของฆาตกร VER.PIANO.mp3": [
+      "chill"
+    ],
+    "ToNy_GospeL - ใจผูกเจ็บ (Rock Version).mp3": [
+      "rock"
+    ],
+    "totirou55 - ジャンボ鶴田 ローリング・ドリーマー.mp3": [
+      "soundtrack"
+    ],
+    "Tower Defense Simulator OST - U Got Me Flying.mp3": [
+      "soundtrack"
+    ],
+    "Towy - LEAN.mp3": [
+      "hip-hop"
+    ],
+    "Tracen Subs - Dreaming in the Wind.mp3": [
+      "idol"
+    ],
+    "Trauma Center Under the Knife 2 - Gentle breeze.mp3": [
+      "soundtrack"
+    ],
+    "TRI POLOSKI - ТРИ ПОЛОСКИ KOLM TRIIPU THREE STRIPES.mp3": [
+      "edm"
+    ],
+    "Trueno, Milo J - PUMAS.mp3": [
+      "hip-hop"
+    ],
+    "Trên 4 Vùng Chiến Thuật - Duy Khánh.mp3": [
+      "chill"
+    ],
+    "Tstratocaster93 - Iron Maiden- be quick or be dead.mp3": [
+      "metal"
+    ],
+    "Tsubaki=Yayoi (CVAsami Imai) - 深蒼.mp3": [
+      "soundtrack"
+    ],
+    "Tsukiri - ゴー・トゥ・大都会 GUMI.mp3": [
+      "idol"
+    ],
+    "Tsukumo Sana - Astrogirl.mp3": [
+      "idol"
+    ],
+    "tutatu - Polish cow.mp3": [
+      "hip-hop"
+    ],
+    "TVアニメ「ちょびっツ」OP映像(Let Me Be With You／ROUND TABLE.mp3": [
+      "soundtrack"
+    ],
+    "TVアニメ『ヴィジランテ -僕のヒーローアカデミア ILLEGALS-』ノンクレジットエンディングムービー.mp3": [
+      "soundtrack"
+    ],
+    "Ultra Lyrics - GOSHOUWA KUDASAI WARE NO NA WO.mp3": [
+      "soundtrack"
+    ],
+    "Ultraman Omega Opening Theme FULL - 『BRIGHT EYES』 by ASH.mp3": [
+      "soundtrack"
+    ],
+    "Uma Musume - Gold-Triumph.mp3": [
+      "soundtrack"
+    ],
+    "Uma Musume - Teio Layang Layang.mp3": [
+      "idol"
+    ],
+    "UMAMUSUME OPENING FULL - Alexandros Koeru.mp3": [
+      "soundtrack"
+    ],
+    "Umamusume Stories en Español - Copano Rickey chibi meme song.mp3": [
+      "idol"
+    ],
+    "Undertaleが大好きなトンカツ - Dusttrust sans Phase2 Theme.mp3": [
+      "soundtrack"
+    ],
+    "Undisputed Crates - Rare Thai FunkSoulMolamLuk Thung...Apples.mp3": [
+      "funk"
+    ],
+    "unhappier. - girl like me x under your spell tiktok mashup.mp3": [
+      "edm"
+    ],
+    "Utada Hikaru「Beautiful World」 Directed by Tsurumaki Kazuya.mp3": [
+      "soundtrack"
+    ],
+    "UTC_01 - BESTIA BESTIA! Cirno's Perfect Catania Class (Cover).mp3": [
+      "idol"
+    ],
+    "Uzielito Mix Tv - N-fasis-Báilalo como Shakira-UZIELITO MIX.mp3": [
+      "hip-hop"
+    ],
+    "V Redgrave - Heads Or Tails Devil May Cry HRHM Arrange.mp3": [
+      "metal"
+    ],
+    "VANNY VABIOLA - DISINI DIBATAS KOTA INI (TOMMY J PISA COVER).mp3": [
+      "ballad"
+    ],
+    "Verxina - I Can't Choose to Give Up!.mp3": [
+      "idol"
+    ],
+    "VISUAL ARTS Key - エタニクル.mp3": [
+      "soundtrack"
+    ],
+    "Vivid BAD SQUAD x KAITO - Ifuudoudou威風堂々Color Coded.mp3": [
+      "idol"
+    ],
+    "vizmedia - OPENING 1.mp3": [
+      "soundtrack"
+    ],
+    "VOCALOID2 Hatsune Miku - Systematic Love.mp3": [
+      "idol"
+    ],
+    "Walace Pop - Merecedor.mp3": [
+      "pop"
+    ],
+    "Warriors Orochi 3 - Ryu Hayabusa Theme.mp3": [
+      "soundtrack"
+    ],
+    "wave to earth - light.mp3": [
+      "pop"
+    ],
+    "Wild Arms 3 - Migratory Birds ~ Scoundrels.mp3": [
+      "soundtrack"
+    ],
+    "Win Variation - Dokomade Hashireba.mp3": [
+      "idol"
+    ],
+    "WORLDSTARHIPHOP - 6IX9INE Billy.mp3": [
+      "hip-hop"
+    ],
+    "WrestleR - Viva La Raza Eddie Guerrero Theme Song.mp3": [
+      "soundtrack"
+    ],
+    "wXrst - 1700 sea shanties at 2 am.mp3": [
+      "chill"
+    ],
+    "Xhomie34 - Helios Rap Remix (JerseyClub mix).mp3": [
+      "edm"
+    ],
+    "Xurma25 - Банд'Эрос Про Красивую Жизнь.mp3": [
+      "pop"
+    ],
+    "YAJU-MC - INMU KING.mp3": [
+      "hip-hop"
+    ],
+    "Yaya Orchestra - Crucified - Epic Version.mp3": [
+      "chill"
+    ],
+    "YIIK A Postmodern RPG - Golden Alpaca Theme 1.25.mp3": [
+      "soundtrack"
+    ],
+    "Yoshioka Taku Squad - It's Kill or Be Killed.mp3": [
+      "soundtrack"
+    ],
+    "Yu-Gi-Oh! GX Season 1 Opening Theme Get Your Game On.mp3": [
+      "soundtrack"
+    ],
+    "YU-KI(TRF) - NEXT LEVEL.mp3": [
+      "soundtrack"
+    ],
+    "Yuno Miles - Super Speed Rap Yuno Miles.mp3": [
+      "hip-hop"
+    ],
+    "Yurika Todou - Aikatsu! Lucky Train Full + Lyrics Nono & Risa.mp3": [
+      "soundtrack"
+    ],
+    "YURUYURU SAMBA.mp3": [
+      "idol"
+    ],
+    "Yustin NR - Gasolinera.mp3": [
+      "hip-hop"
+    ],
+    "Yuuichirou Umehara - DIADEM.mp3": [
+      "soundtrack"
+    ],
+    "Zektrum - Hotline Miami Soundtrack ~ Crystals.mp3": [
+      "soundtrack"
+    ],
+    "Zennistrad1 - One Vision GallantmonDukemon Version.mp3": [
+      "soundtrack"
+    ],
+    "Zhong Lanzhu (CV Akina Houmoto) - Queendom.mp3": [
+      "idol"
+    ],
+    "Zombies on Your Lawn - Plants vs. Zombies Ending Credits Song.mp3": [
+      "soundtrack"
+    ],
+    "ɴɪɴᴊᴀɢᴏ ғᴀɴ ʀᴇᴍɪxᴇs - Ninjago.mp3": [
+      "soundtrack"
+    ],
+    "СЛАВА КПСС - ПАЦАНСКИЙ ФЛЕКС.mp3": [
+      "hip-hop"
+    ],
+    "บักคนซั่ว - Tamamo cross - 🥶🔥.mp3": [
+      "idol"
+    ],
+    "รีมิกซ์ Umapyoi Legend - หมอลํา (ERiZY Remix).mp3": [
+      "edm"
+    ],
+    "ᴋɴᴀᴠᴇ - T.M. Opera O's Song.mp3": [
+      "idol"
+    ],
+    "『 Zero ゼロ 』 ルシファー Lucilius BGM.mp3": [
+      "soundtrack"
+    ],
+    "いよわ iyowa - 熱異常 いよわ.mp3": [
+      "idol"
+    ],
+    "そそそP SOSOSO-P - Fall in love with you.mp3": [
+      "idol"
+    ],
+    "ななひら Nanahira - かめりあ.mp3": [
+      "idol"
+    ],
+    "ひるうえ - イキスギ★ハルシネーション.mp3": [
+      "idol"
+    ],
+    "もこうの実況 - パワプロ11のOPを歌ってみた もこう「PRIDE」.mp3": [
+      "soundtrack"
+    ],
+    "ゆーり - てきとうメイク.mp3": [
+      "idol"
+    ],
+    "アイカツ!ミュージックビデオ『Growing for a dreams』をお届け♪.mp3": [
+      "soundtrack"
+    ],
+    "アイナ・ジ・エンド 革命道中 - On The Way(TVアニメ『ダンダダン』第2期オープニングテーマ).mp3": [
+      "soundtrack"
+    ],
+    "アニメ「青春ブタ野郎はサンタクロースの夢を見ない」ノンクレジットエンディング映像 「水平線は僕の古傷」岩見沢寧々.mp3": [
+      "soundtrack"
+    ],
+    "ウマ娘ソロライブ - トレセン音頭.mp3": [
+      "soundtrack"
+    ],
+    "カ - なんてったの フィッシュマンズ.mp3": [
+      "rock"
+    ],
+    "キャラクターソング - Kung Fu Saga.mp3": [
+      "soundtrack"
+    ],
+    "ゲームライブ動画「繚乱縁舞」ゲームサイズVer.mp3": [
+      "soundtrack"
+    ],
+    "ゲームライブ映像「Make debut!」篇.mp3": [
+      "soundtrack"
+    ],
+    "コヨミメタル - フクキタルディスコ.mp3": [
+      "idol"
+    ],
+    "サカナクション sakanaction - サカナクション ミュージック.mp3": [
+      "idol"
+    ],
+    "シャノン Shannon -「死別」 Shannon.mp3": [
+      "idol"
+    ],
+    "ダニャアル - i just threw the love of my dreams Nightcore!!!!.mp3": [
+      "edm"
+    ],
+    "ダンツフレーム (CV. 福嶋晴菜) - 私が主役じゃダメですか？.mp3": [
+      "idol"
+    ],
+    "チュルリラ・チュルリラ・ダッダッダ! - 和田たけあき Chururira Chururira Daddadda! - KurageP.mp3": [
+      "idol"
+    ],
+    "ナナヲアカリ - ぴ ナナヲアカリ.mp3": [
+      "idol"
+    ],
+    "ヒプノシスマイク Division All Stars - Hang out!.mp3": [
+      "hip-hop"
+    ],
+    "プロジェクトセカイ カラフルステージ! feat. 初音ミク - フィクサー ワンダーランズ×ショウタイム.mp3": [
+      "idol"
+    ],
+    "ペコリーヌ、コッコロ、キャル - Lost Princess.mp3": [
+      "soundtrack"
+    ],
+    "ミセカイ - アオイハル Aoiharu.mp3": [
+      "idol"
+    ],
+    "ライスシャワー (CV. 石見舞菜香) - ささやかな祈り.mp3": [
+      "idol"
+    ],
+    "ルア - worldwidesuperstar .。゚+..Curren。+..。゚+.mp3": [
+      "idol"
+    ],
+    "ヰ世界情緒 -Isekaijoucho - ヰ世界情緒 #42「そして白に還る」.mp3": [
+      "idol"
+    ],
+    "ヰ世界情緒 -Isekaijoucho - 傀儡阿修羅 ヰ世界情緒.mp3": [
+      "idol"
+    ],
+    "不凡 - 王錚亮-凡人修仙傳 A Record Of Mortal's Journey To Immortality 動畫片頭曲 完整歌詞 Donghua OST Lyrics.mp3": [
+      "soundtrack"
+    ],
+    "千葉 雄喜 (Yuki Chiba) - 千葉雄喜 ー 死ぬか生きるか.mp3": [
+      "hip-hop"
+    ],
+    "君と生きて君と死にたい! キタニタツヤ - Wanna Live and Die with You! Tatsuya Kitani.mp3": [
+      "idol"
+    ],
+    "听不完的网易云 - 今天也是小蛋糕.mp3": [
+      "edm"
+    ],
+    "小糸 侑(CV：高田憂希) 七海燈子(CV：寿 美菜子) - hectopascal.mp3": [
+      "soundtrack"
+    ],
+    "島爺SymaG - ブリキノダンス うたった.mp3": [
+      "idol"
+    ],
+    "幽閉サテライト 色は匂へど散りぬるを歌唱senya)≪幻想万華鏡オープニング主題歌≫(原曲：神々が恋した幻想郷).mp3": [
+      "soundtrack"
+    ],
+    "康熙 - 落泪.mp3": [
+      "hip-hop"
+    ],
+    "揽佬SKAI ISYOURGOD - 揽佬SKAI ISYOURGOD-《大展鸿图》.mp3": [
+      "hip-hop"
+    ],
+    "林竹海寒 - ぜったいレイド（绝对零度）.mp3": [
+      "idol"
+    ],
+    "楽音 - mosi mosi.mp3": [
+      "idol"
+    ],
+    "神のまにまに - れるりりfeat.ミク&リン&GUMI At God's Mercy - rerulili.mp3": [
+      "idol"
+    ],
+    "私が明日死ぬなら キタニタツヤ - Promise Me Tatsuya Kitani.mp3": [
+      "idol"
+    ],
+    "篠澤広 - め.mp3": [
+      "soundtrack"
+    ],
+    "綺麗事 星街すいせい.mp3": [
+      "idol"
+    ],
+    "自遊空間 - GADORO (Cover) KMNZ NERO.mp3": [
+      "hip-hop"
+    ],
+    "花海咲季 - カタマリオンザドゥン.mp3": [
+      "soundtrack"
+    ],
+    "閃光 - Animation.mp3": [
+      "soundtrack"
+    ],
+    "鱼头VishKop - Oiiai Cat (Psytrance Remix).mp3": [
+      "edm"
+    ],
+    "듀크(Duke) - Starian (스탈리안).mp3": [
+      "idol"
+    ],
+    "실리카겔 - T + Tik Tak Tok.mp3": [
+      "rock"
+    ],
+    "초코비빔면 - 호시노의 오도루프!.mp3": [
+      "soundtrack"
+    ],
+    "카미야도 - 그리즐리에게 습격당한다면♡.mp3": [
+      "idol"
+    ],
+    "하나코 나나 HANAKO NANA - 발랄라이카 하나코 나나 COVER.mp3": [
+      "idol"
+    ],
+    "🎵OVERWATCH No Mercy - The Living Tombstone 🎵.mp3": [
+      "soundtrack"
+    ]
+  },
+  "dance_styles": {
+    "fn_california_girls_loop": [
+      "cute",
+      "bouncy",
+      "goofy"
+    ],
+    "fn_stride_loop": [
+      "swagger",
+      "sassy",
+      "groove"
+    ],
+    "fn_moonwalk_loop": [
+      "retro",
+      "groove",
+      "swagger"
+    ],
+    "fn_caramelldansen_loop": [
+      "cute",
+      "bouncy",
+      "goofy"
+    ],
+    "_note": "Hand-tagged on arando.uk/uma/tag.html (Nov 2026): headbang, hype, groove, idol, cute, calm, swagger, retro, rave, goofy, sassy, bouncy. Order means nothing; score.py weighs the best-fitting tag most.",
+    "anm_min_eve_type00_dance01_loop": [
+      "hype",
+      "groove",
+      "cute"
+    ],
+    "anm_min_eve_type00_dance05_loop": [
+      "hype",
+      "cute",
+      "bouncy"
+    ],
+    "anm_min_eve_type00_dance09_loop": [
+      "groove",
+      "cute",
+      "bouncy"
+    ],
+    "anm_min_eve_type00_dance11_loop": [
+      "cute",
+      "calm"
+    ],
+    "anm_min_eve_type00_dance13_loop": [
+      "cute",
+      "calm"
+    ],
+    "anm_min_eve_type00_dance14_loop": [
+      "groove",
+      "cute",
+      "calm"
+    ],
+    "anm_min_eve_type00_dance15_loop": [
+      "groove",
+      "idol",
+      "cute",
+      "calm"
+    ],
+    "anm_min_eve_type00_music01_loop": [
+      "groove",
+      "cute",
+      "bouncy"
+    ],
+    "anm_min_eve_type00_music02_loop": [
+      "groove",
+      "swagger",
+      "rave"
+    ],
+    "anm_min_eve_type00_music03_loop": [
+      "headbang",
+      "goofy",
+      "bouncy"
+    ],
+    "anm_min_eve_type00_music04_loop": [
+      "groove",
+      "swagger",
+      "retro"
+    ],
+    "anm_min_eve_type00_music05_loop": [
+      "hype",
+      "rave",
+      "bouncy"
+    ],
+    "anm_min_eve_type00_music06_loop": [
+      "groove",
+      "calm"
+    ],
+    "anm_min_eve_type00_music07_loop": [
+      "calm"
+    ],
+    "anm_min_eve_type00_music08_loop": [
+      "hype",
+      "idol",
+      "cute"
+    ],
+    "anm_min_eve_type00_music09_loop": [
+      "groove",
+      "idol",
+      "rave"
+    ],
+    "anm_min_stage_cir_type00_03_501_loop": [
+      "idol",
+      "hype",
+      "cute"
+    ],
+    "fn_build_up_loop": [
+      "hype",
+      "sassy"
+    ],
+    "fn_chicken_wing_it_loop": [
+      "swagger",
+      "goofy",
+      "bouncy"
+    ],
+    "fn_crossbounce_loop": [
+      "hype",
+      "rave"
+    ],
+    "fn_dont_start_now_loop": [
+      "groove",
+      "idol",
+      "retro",
+      "rave"
+    ],
+    "fn_everybody_loves_me_loop": [
+      "groove",
+      "retro",
+      "rave"
+    ],
+    "fn_feel_the_flow_loop": [
+      "groove",
+      "rave",
+      "sassy"
+    ],
+    "fn_freedom_wheels_loop": [
+      "hype",
+      "groove",
+      "retro",
+      "rave",
+      "bouncy"
+    ],
+    "fn_frolic_loop": [
+      "rave",
+      "goofy",
+      "bouncy"
+    ],
+    "fn_gangnam_style_loop": [
+      "hype",
+      "rave",
+      "goofy",
+      "sassy"
+    ],
+    "fn_hit_it_loop": [
+      "hype",
+      "swagger",
+      "sassy"
+    ],
+    "fn_im_diamond_loop": [
+      "groove",
+      "idol",
+      "sassy"
+    ],
+    "fn_its_dynamite_loop": [
+      "groove"
+    ],
+    "fn_jabba_switchway_loop": [
+      "groove",
+      "calm",
+      "retro"
+    ],
+    "fn_jiggle_jiggle_loop": [
+      "calm",
+      "rave",
+      "goofy"
+    ],
+    "fn_leilt_elmor_loop": [
+      "groove",
+      "retro"
+    ],
+    "fn_lunar_party_loop": [
+      "groove",
+      "cute",
+      "goofy",
+      "bouncy"
+    ],
+    "fn_made_you_look_loop": [
+      "idol",
+      "cute",
+      "sassy"
+    ],
+    "fn_maximum_bounce_loop": [
+      "hype",
+      "swagger",
+      "bouncy"
+    ],
+    "fn_never_gonna_loop": [
+      "groove",
+      "swagger",
+      "retro"
+    ],
+    "fn_popular_vibe_loop": [
+      "groove",
+      "calm",
+      "swagger"
+    ],
+    "fn_pull_up_loop": [
+      "hype",
+      "groove",
+      "sassy"
+    ],
+    "fn_pump_me_up_loop": [
+      "hype",
+      "idol",
+      "cute"
+    ],
+    "fn_rollie_loop": [
+      "hype",
+      "groove",
+      "sassy",
+      "bouncy"
+    ],
+    "fn_savage_loop": [
+      "groove",
+      "idol",
+      "sassy"
+    ],
+    "fn_socks_loop": [
+      "groove",
+      "swagger",
+      "bouncy"
+    ],
+    "fn_starlit_loop": [
+      "idol",
+      "swagger",
+      "bouncy"
+    ],
+    "fn_steady_loop": [
+      "groove",
+      "calm",
+      "sassy"
+    ],
+    "fn_stuck_loop": [
+      "hype",
+      "cute",
+      "rave",
+      "sassy",
+      "bouncy"
+    ],
+    "fn_the_macarena_loop": [
+      "groove",
+      "cute",
+      "calm",
+      "retro"
+    ],
+    "fn_the_renegade_loop": [
+      "groove",
+      "swagger",
+      "rave",
+      "sassy"
+    ],
+    "fn_toosie_slide_loop": [
+      "groove",
+      "idol",
+      "sassy"
+    ],
+    "fn_tootsee_loop": [
+      "hype",
+      "groove",
+      "swagger",
+      "retro",
+      "bouncy"
+    ],
+    "fn_wake_up_loop": [
+      "swagger",
+      "rave"
+    ],
+    "fn_walkin_pretty_loop": [
+      "groove",
+      "idol",
+      "cute",
+      "sassy"
+    ],
+    "fn_wind_up_loop": [
+      "hype",
+      "groove",
+      "goofy",
+      "bouncy"
+    ],
+    "fn_the_spark_loop": [
+      "hype",
+      "swagger",
+      "rave",
+      "goofy",
+      "sassy",
+      "bouncy"
+    ],
+    "fn_orange_justice_loop": [
+      "idol",
+      "goofy",
+      "bouncy"
+    ],
+    "fn_criss_cross_loop": [
+      "hype",
+      "groove",
+      "goofy"
+    ],
+    "fn_miku_live_loop": [
+      "cute",
+      "idol"
+    ],
+    "fn_its_a_vibe_xiv_loop": [
+      "groove",
+      "calm",
+      "swagger"
+    ],
+    "fn_please_please_please_loop": [
+      "groove",
+      "calm"
+    ],
+    "fn_smooth_moves_loop": [
+      "groove",
+      "swagger",
+      "bouncy",
+      "sassy"
+    ],
+    "fn_deep_explorer_loop": [
+      "groove",
+      "swagger",
+      "rave"
+    ],
+    "fn_lover_girl_loop": [
+      "idol",
+      "cute"
+    ],
+    "fn_eagle_loop": [
+      "headbang",
+      "hype",
+      "goofy"
+    ],
+    "fn_no_cure_loop": [
+      "cute",
+      "idol"
+    ],
+    "fn_fireball_loop": [
+      "hype",
+      "rave"
+    ],
+    "fn_passinho_do_jamal_loop": [
+      "hype",
+      "goofy",
+      "swagger"
+    ],
+    "fn_scuba_juke_loop": [
+      "goofy"
+    ],
+    "fn_sugar_on_my_tongue_loop": [
+      "groove",
+      "rave",
+      "goofy"
+    ],
+    "fn_childlike_things_loop": [
+      "cute",
+      "sassy"
+    ],
+    "fn_shake_it_loop": [
+      "rave",
+      "sassy"
+    ],
+    "fn_humble_loop": [
+      "swagger",
+      "hype",
+      "bouncy"
+    ],
+    "fn_shimmy_wiggle_loop": [
+      "swagger",
+      "bouncy",
+      "goofy"
+    ],
+    "fn_birdbrain_loop": [
+      "idol",
+      "cute",
+      "bouncy"
+    ],
+    "fn_luxe_fit_loop": [
+      "swagger",
+      "idol",
+      "sassy"
+    ],
+    "fn_push_2_start_loop": [
+      "cute",
+      "groove",
+      "calm"
+    ],
+    "fn_bubblegum_loop": [
+      "sassy",
+      "goofy",
+      "bouncy"
+    ],
+    "fn_bubblegum_2_loop": [
+      "rave",
+      "calm",
+      "cute"
+    ],
+    "fn_dare_loop": [
+      "idol",
+      "cute",
+      "rave",
+      "groove"
+    ],
+    "fn_floss_loop": [
+      "hype",
+      "goofy",
+      "swagger",
+      "sassy"
+    ],
+    "fn_forget_me_not_loop": [
+      "retro",
+      "calm",
+      "groove"
+    ],
+    "fn_hey_mama_loop": [
+      "cute",
+      "idol"
+    ],
+    "fn_victory_dance_70_loop": [
+      "goofy",
+      "retro"
+    ],
+    "fn_roll_n_rock_loop": [
+      "swagger",
+      "groove",
+      "rave"
+    ],
+    "fn_specialist_loop": [
+      "rave",
+      "swagger",
+      "groove"
+    ],
+    "fn_toothless_dance_loop": [
+      "goofy",
+      "bouncy",
+      "cute"
+    ],
+    "fn_victory_dance_114_loop": [
+      "cute",
+      "sassy"
+    ],
+    "fn_victory_dance_122_loop": [
+      "goofy",
+      "bouncy",
+      "rave"
+    ],
+    "fn_victory_dance_132_loop": [
+      "idol",
+      "retro",
+      "bouncy"
+    ],
+    "fn_victory_dance_135_loop": [
+      "idol",
+      "cute"
+    ],
+    "fn_hype_boy_1_loop": [
+      "bouncy",
+      "rave",
+      "goofy"
+    ],
+    "fn_hype_boy_2_loop": [
+      "bouncy",
+      "rave",
+      "swagger",
+      "idol"
+    ],
+    "fn_whiplash_1_loop": [
+      "idol",
+      "sassy"
+    ],
+    "fn_whiplash_2_loop": [
+      "idol",
+      "sassy",
+      "swagger"
+    ],
+    "fn_supernova_1_loop": [
+      "rave",
+      "sassy"
+    ],
+    "fn_supernova_2_loop": [
+      "sassy",
+      "idol",
+      "cute"
+    ],
+    "fn_omg_loop": [
+      "idol",
+      "cute",
+      "swagger"
+    ],
+    "fn_poppy_loop": [
+      "idol",
+      "cute",
+      "sassy"
+    ],
+    "fn_toca_dance_loop": [
+      "bouncy",
+      "headbang",
+      "idol",
+      "cute"
+    ],
+    "fn_ograyrei_twerk_loop": [
+      "goofy"
+    ],
+    "fn_dancing_maraschino_step_loop": [
+      "goofy",
+      "retro"
+    ],
+    "fn_dancing_loop": [
+      "goofy"
+    ],
+    "fn_hip_hop_dancing_loop": [
+      "swagger",
+      "groove",
+      "retro"
+    ],
+    "fn_hip_hop_dancing_2_loop": [
+      "rave",
+      "swagger"
+    ],
+    "fn_locking_hip_hop_dance_loop": [
+      "swagger",
+      "retro"
+    ],
+    "fn_rumba_dancing_loop": [
+      "groove",
+      "calm"
+    ],
+    "fn_samba_dancing_loop": [
+      "groove",
+      "calm",
+      "cute"
+    ],
+    "fn_shuffling_loop": [
+      "swagger",
+      "groove",
+      "retro"
+    ],
+    "fn_silly_dancing_loop": [
+      "swagger",
+      "goofy",
+      "bouncy"
+    ],
+    "fn_swing_dancing_loop": [
+      "groove",
+      "calm"
+    ],
+    "fn_thriller_part_3_loop": [
+      "retro",
+      "swagger",
+      "groove"
+    ],
+    "fn_bibbidiba_loop": [
+      "idol",
+      "cute",
+      "bouncy"
+    ],
+    "fn_woman_loop": [
+      "sassy",
+      "groove",
+      "swagger"
+    ],
+    "fn_back_on_74_loop": [
+      "groove",
+      "swagger",
+      "bouncy"
+    ],
+    "fn_billie_jean_loop": [
+      "retro",
+      "groove",
+      "swagger"
+    ],
+    "fn_bpm_breakdown_loop": [
+      "hype",
+      "rave",
+      "bouncy"
+    ],
+    "fn_great_asset_loop": [
+      "goofy",
+      "bouncy",
+      "rave"
+    ],
+    "fn_interstellar_bass_loop": [
+      "groove",
+      "rave",
+      "swagger"
+    ],
+    "fn_moonlit_mystery_loop": [
+      "groove",
+      "sassy",
+      "swagger"
+    ],
+    "fn_scrubbed_loop": [
+      "groove",
+      "swagger",
+      "bouncy"
+    ],
+    "fn_torture_dance_loop": [
+      "goofy",
+      "hype",
+      "groove"
+    ],
+    "fn_two_phut_hon_loop": [
+      "cute",
+      "bouncy",
+      "rave"
+    ],
+    "fn_watch_me_loop": [
+      "hype",
+      "goofy",
+      "groove"
+    ],
+    "fn_wotagei_windmill_loop": [
+      "idol",
+      "hype",
+      "rave"
+    ],
+    "fn_wotagei_oad_loop": [
+      "idol",
+      "hype",
+      "bouncy"
+    ],
+    "fn_wotagei_romance_loop": [
+      "idol",
+      "hype",
+      "rave"
+    ],
+    "fn_wotagei_rosario_loop": [
+      "idol",
+      "hype",
+      "rave"
+    ],
+    "fn_low_cortisol_loop": [
+      "calm",
+      "groove",
+      "cute"
+    ],
+    "fn_100_pure_love_loop": [
+      "retro",
+      "groove",
+      "rave"
+    ],
+    "fn_12_to_12_loop": [
+      "groove",
+      "retro",
+      "bouncy"
+    ],
+    "fn_15_minutes_loop": [
+      "groove",
+      "calm",
+      "sassy"
+    ],
+    "fn_360_loop": [
+      "sassy",
+      "swagger",
+      "rave"
+    ],
+    "fn_6_foot_7_foot_loop": [
+      "swagger",
+      "groove",
+      "retro"
+    ],
+    "fn_a_bar_song_loop": [
+      "bouncy",
+      "groove",
+      "retro"
+    ],
+    "fn_a_tear_in_space_airlock_loop": [
+      "groove",
+      "rave",
+      "sassy"
+    ],
+    "fn_agora_hills_loop": [
+      "calm",
+      "groove",
+      "sassy"
+    ],
+    "fn_aint_it_fun_loop": [
+      "hype",
+      "bouncy",
+      "groove"
+    ],
+    "fn_all_about_that_bass_loop": [
+      "retro",
+      "sassy",
+      "bouncy"
+    ],
+    "fn_all_i_want_for_christmas_is_you_loop": [
+      "cute",
+      "retro",
+      "groove"
+    ],
+    "fn_all_red_loop": [
+      "swagger",
+      "hype",
+      "groove"
+    ],
+    "fn_ambitious_loop": [
+      "groove",
+      "swagger",
+      "bouncy"
+    ],
+    "fn_aperture_loop": [
+      "rave",
+      "hype",
+      "groove"
+    ],
+    "fn_apt_loop": [
+      "idol",
+      "bouncy",
+      "hype",
+      "cute"
+    ],
+    "fn_around_the_world_loop": [
+      "rave",
+      "groove",
+      "calm"
+    ],
+    "fn_assumptions_loop": [
+      "groove",
+      "swagger",
+      "bouncy"
+    ],
+    "fn_atmosphere_loop": [
+      "hype",
+      "rave",
+      "bouncy"
+    ],
+    "fn_attraction_loop": [
+      "groove",
+      "sassy",
+      "calm"
+    ],
+    "fn_bad_guy_loop": [
+      "goofy",
+      "swagger",
+      "bouncy"
+    ],
+    "fn_baila_loop": [
+      "groove",
+      "sassy",
+      "calm"
+    ],
+    "fn_baile_inolvidable_loop": [
+      "groove",
+      "retro",
+      "sassy"
+    ],
+    "fn_barbaras_rhabarberbar_loop": [
+      "goofy",
+      "bouncy",
+      "groove"
+    ],
+    "fn_bb_belt_loop": [
+      "swagger",
+      "sassy",
+      "bouncy"
+    ],
+    "fn_bed_chem_loop": [
+      "sassy",
+      "groove",
+      "calm"
+    ],
+    "fn_bend_back_loop": [
+      "swagger",
+      "groove",
+      "calm"
+    ],
+    "fn_best_mates_loop": [
+      "goofy",
+      "bouncy",
+      "hype"
+    ],
+    "fn_bet_loop": [
+      "idol",
+      "sassy",
+      "hype"
+    ],
+    "fn_big_dawgs_loop": [
+      "swagger",
+      "groove"
+    ],
+    "fn_big_feeling_loop": [
+      "groove",
+      "bouncy",
+      "sassy"
+    ],
+    "fn_big_guy_from_the_spongebob_movie_search_for_squarepants_loop": [
+      "goofy",
+      "swagger",
+      "groove"
+    ],
+    "fn_bittersweet_loop": [
+      "idol",
+      "sassy",
+      "groove"
+    ],
+    "fn_bizcochito_loop": [
+      "sassy",
+      "groove",
+      "swagger"
+    ],
+    "fn_blah_blah_blah_loop": [
+      "rave",
+      "goofy",
+      "bouncy"
+    ],
+    "fn_bodies_loop": [
+      "headbang",
+      "hype",
+      "bouncy"
+    ],
+    "fn_boneless_loop": [
+      "goofy",
+      "hype",
+      "bouncy"
+    ],
+    "fn_boney_bounce_loop": [
+      "goofy",
+      "bouncy",
+      "groove"
+    ],
+    "fn_bood_up_groove_loop": [
+      "groove",
+      "bouncy",
+      "sassy"
+    ],
+    "fn_boom_boom_bass_loop": [
+      "idol",
+      "groove",
+      "bouncy",
+      "swagger"
+    ],
+    "fn_bouncy_loop": [
+      "idol",
+      "hype",
+      "bouncy"
+    ],
+    "fn_bratty_loop": [
+      "sassy",
+      "calm",
+      "groove"
+    ],
+    "fn_brokenhearted_loop": [
+      "bouncy",
+      "cute",
+      "idol"
+    ],
+    "fn_buddy_holly_loop": [
+      "retro",
+      "headbang",
+      "goofy"
+    ],
+    "fn_buzzin_loop": [
+      "swagger",
+      "retro",
+      "groove",
+      "bouncy"
+    ],
+    "fn_caffeinated_loop": [
+      "sassy",
+      "cute",
+      "groove"
+    ],
+    "fn_cairo_loop": [
+      "groove",
+      "sassy",
+      "bouncy"
+    ],
+    "fn_california_love_loop": [
+      "swagger",
+      "retro",
+      "groove"
+    ],
+    "fn_cant_get_enough_loop": [
+      "hype",
+      "groove",
+      "bouncy"
+    ],
+    "fn_carefree_loop": [
+      "groove",
+      "calm",
+      "bouncy"
+    ],
+    "fn_challenge_loop": [
+      "calm",
+      "swagger",
+      "groove"
+    ],
+    "fn_chase_me_down_loop": [
+      "groove",
+      "hype",
+      "bouncy"
+    ],
+    "fn_che_che_loop": [
+      "groove",
+      "bouncy",
+      "sassy"
+    ],
+    "fn_classy_loop": [
+      "sassy",
+      "swagger",
+      "idol"
+    ],
+    "fn_cliche_loop": [
+      "idol",
+      "bouncy",
+      "groove"
+    ],
+    "fn_clix_groove_loop": [
+      "swagger",
+      "groove",
+      "calm"
+    ],
+    "fn_coffin_loop": [
+      "swagger",
+      "rave",
+      "groove"
+    ],
+    "fn_come_baby_come_loop": [
+      "retro",
+      "hype",
+      "bouncy",
+      "groove"
+    ],
+    "fn_come_inside_of_my_heart_loop": [
+      "cute",
+      "groove",
+      "bouncy"
+    ],
+    "fn_come_n_go_loop": [
+      "swagger",
+      "groove",
+      "bouncy"
+    ],
+    "fn_criminals_loop": [
+      "sassy",
+      "groove",
+      "swagger"
+    ],
+    "fn_cry_for_me_loop": [
+      "idol",
+      "sassy",
+      "groove"
+    ],
+    "fn_da_dip_loop": [
+      "retro",
+      "groove",
+      "bouncy",
+      "swagger"
+    ],
+    "fn_dancery_loop": [
+      "groove",
+      "swagger",
+      "bouncy"
+    ],
+    "fn_dancin_domino_loop": [
+      "retro",
+      "bouncy",
+      "goofy"
+    ],
+    "fn_denial_is_a_river_loop": [
+      "swagger",
+      "goofy",
+      "groove"
+    ],
+    "fn_desirable_loop": [
+      "groove",
+      "bouncy",
+      "sassy"
+    ],
+    "fn_destroy_me_loop": [
+      "hype",
+      "rave",
+      "groove"
+    ],
+    "fn_diet_pepsi_loop": [
+      "sassy",
+      "rave",
+      "hype"
+    ],
+    "fn_dimensional_loop": [
+      "rave",
+      "bouncy",
+      "groove"
+    ],
+    "fn_down_loop": [
+      "hype",
+      "bouncy",
+      "swagger"
+    ],
+    "fn_dracula_loop": [
+      "sassy",
+      "groove",
+      "rave"
+    ],
+    "fn_dreamy_keys_loop": [
+      "groove",
+      "bouncy",
+      "calm"
+    ],
+    "fn_dust_your_boots_off_loop": [
+      "retro",
+      "bouncy",
+      "groove"
+    ],
+    "fn_earthquake_loop": [
+      "idol",
+      "sassy",
+      "groove"
+    ],
+    "fn_electro_shuffle_loop": [
+      "rave",
+      "hype",
+      "bouncy"
+    ],
+    "fn_empty_out_your_pockets_loop": [
+      "swagger",
+      "calm",
+      "groove"
+    ],
+    "fn_entranced_loop": [
+      "rave",
+      "swagger",
+      "groove"
+    ],
+    "fn_evil_plan_loop": [
+      "goofy",
+      "swagger",
+      "bouncy"
+    ],
+    "fn_fame_is_a_gun_loop": [
+      "sassy",
+      "rave",
+      "bouncy"
+    ],
+    "fn_fantasy_faceoff_loop": [
+      "hype",
+      "groove",
+      "bouncy"
+    ],
+    "fn_fashion_loop": [
+      "sassy",
+      "rave",
+      "hype",
+      "swagger"
+    ],
+    "fn_fast_flex_loop": [
+      "swagger",
+      "bouncy",
+      "groove"
+    ],
+    "fn_fast_slow_disco_loop": [
+      "retro",
+      "rave",
+      "sassy"
+    ],
+    "fn_feelin_royal_loop": [
+      "sassy",
+      "idol",
+      "calm"
+    ],
+    "fn_femininomenon_loop": [
+      "hype",
+      "bouncy",
+      "sassy",
+      "rave"
+    ],
+    "fn_firework_loop": [
+      "hype",
+      "bouncy",
+      "idol"
+    ],
+    "fn_fly_to_tokyo_loop": [
+      "cute",
+      "idol",
+      "groove"
+    ],
+    "fn_futw_loop": [
+      "idol",
+      "hype",
+      "swagger",
+      "sassy"
+    ],
+    "fn_gabriela_loop": [
+      "idol",
+      "sassy",
+      "groove"
+    ],
+    "fn_gangsta_walk_loop": [
+      "swagger",
+      "bouncy",
+      "groove"
+    ],
+    "fn_geek_time_loop": [
+      "hype",
+      "swagger",
+      "bouncy"
+    ],
+    "fn_get_h_o_t_loop": [
+      "idol",
+      "goofy",
+      "rave"
+    ],
+    "fn_ggum_loop": [
+      "idol",
+      "swagger",
+      "bouncy"
+    ],
+    "fn_gnarly_loop": [
+      "idol",
+      "hype",
+      "swagger",
+      "sassy"
+    ],
+    "fn_go_live_loop": [
+      "swagger",
+      "calm",
+      "groove"
+    ],
+    "fn_go_loop": [
+      "hype",
+      "swagger",
+      "groove",
+      "bouncy"
+    ],
+    "fn_go_with_the_flow_loop": [
+      "groove",
+      "bouncy",
+      "cute"
+    ],
+    "fn_good_4_u_loop": [
+      "headbang",
+      "hype",
+      "bouncy"
+    ],
+    "fn_good_luck_babe_loop": [
+      "sassy",
+      "retro",
+      "groove"
+    ],
+    "fn_groove_out_loop": [
+      "groove",
+      "goofy",
+      "rave"
+    ],
+    "fn_haute_couture_loop": [
+      "sassy",
+      "idol",
+      "swagger"
+    ],
+    "fn_havana_loop": [
+      "groove",
+      "sassy",
+      "calm"
+    ],
+    "fn_hear_me_now_loop": [
+      "groove",
+      "bouncy",
+      "rave"
+    ],
+    "fn_heel_click_breakdown_loop": [
+      "retro",
+      "bouncy",
+      "groove"
+    ],
+    "fn_hell_again_loop": [
+      "hype",
+      "swagger",
+      "headbang"
+    ],
+    "fn_hello_morning_loop": [
+      "idol",
+      "cute",
+      "bouncy"
+    ],
+    "fn_i_lied_im_sorry_loop": [
+      "sassy",
+      "groove",
+      "swagger"
+    ],
+    "fn_im_out_loop": [
+      "swagger",
+      "groove",
+      "calm"
+    ],
+    "fn_im_so_atl_loop": [
+      "swagger",
+      "calm",
+      "groove"
+    ],
+    "fn_image_loop": [
+      "cute",
+      "idol",
+      "groove"
+    ],
+    "fn_in_ha_mood_loop": [
+      "swagger",
+      "bouncy",
+      "sassy"
+    ],
+    "fn_independence_loop": [
+      "hype",
+      "bouncy",
+      "rave"
+    ],
+    "fn_its_me_loop": [
+      "sassy",
+      "bouncy",
+      "groove"
+    ],
+    "fn_its_ok_im_ok_loop": [
+      "sassy",
+      "hype",
+      "bouncy"
+    ],
+    "fn_its_true_loop": [
+      "idol",
+      "hype",
+      "bouncy"
+    ],
+    "fn_jt_coming_loop": [
+      "swagger",
+      "hype",
+      "bouncy"
+    ],
+    "fn_jubi_slide_loop": [
+      "swagger",
+      "groove",
+      "bouncy"
+    ],
+    "fn_jump_loop": [
+      "idol",
+      "hype",
+      "rave",
+      "bouncy"
+    ],
+    "fn_just_a_girl_loop": [
+      "headbang",
+      "hype",
+      "bouncy"
+    ],
+    "fn_just_dance_2_loop": [
+      "rave",
+      "bouncy",
+      "groove"
+    ],
+    "fn_keep_it_mello_loop": [
+      "rave",
+      "groove",
+      "bouncy"
+    ],
+    "fn_keep_me_satisfied_loop": [
+      "rave",
+      "hype",
+      "bouncy"
+    ],
+    "fn_kehlani_loop": [
+      "groove",
+      "sassy",
+      "swagger"
+    ],
+    "fn_kindness_punk_loop": [
+      "rave",
+      "hype",
+      "bouncy"
+    ],
+    "fn_koi_dance_loop": [
+      "cute",
+      "idol",
+      "bouncy"
+    ],
+    "fn_la_chona_loop": [
+      "retro",
+      "groove",
+      "bouncy"
+    ],
+    "fn_larger_than_life_loop": [
+      "idol",
+      "retro",
+      "hype"
+    ],
+    "fn_latata_loop": [
+      "idol",
+      "sassy",
+      "groove"
+    ],
+    "fn_latch_loop": [
+      "groove",
+      "rave",
+      "calm"
+    ],
+    "fn_lets_get_it_started_loop": [
+      "hype",
+      "groove",
+      "bouncy",
+      "swagger"
+    ],
+    "fn_lets_go_back_loop": [
+      "groove",
+      "retro",
+      "calm"
+    ],
+    "fn_liar_loop": [
+      "idol",
+      "bouncy",
+      "groove"
+    ],
+    "fn_lighter_loop": [
+      "rave",
+      "bouncy",
+      "hype"
+    ],
+    "fn_like_jennie_loop": [
+      "idol",
+      "swagger",
+      "hype",
+      "sassy"
+    ],
+    "fn_line_dancin_loop": [
+      "retro",
+      "groove",
+      "bouncy"
+    ],
+    "fn_lo_fi_headbang_loop": [
+      "headbang",
+      "calm",
+      "groove"
+    ],
+    "fn_lollipop_loop": [
+      "swagger",
+      "groove",
+      "calm"
+    ],
+    "fn_look_at_me_loop": [
+      "sassy",
+      "swagger",
+      "groove"
+    ],
+    "fn_looking_good_loop": [
+      "sassy",
+      "groove",
+      "bouncy"
+    ],
+    "fn_love_me_not_loop": [
+      "groove",
+      "sassy",
+      "retro"
+    ],
+    "fn_lucid_dreams_loop": [
+      "swagger",
+      "groove",
+      "calm"
+    ],
+    "fn_lush_life_loop": [
+      "groove",
+      "sassy",
+      "bouncy"
+    ],
+    "fn_maggots_for_brains_loop": [
+      "headbang",
+      "hype",
+      "rave"
+    ],
+    "fn_make_some_waves_loop": [
+      "groove",
+      "sassy",
+      "bouncy"
+    ],
+    "fn_malamente_cap_1_augurio_loop": [
+      "groove",
+      "sassy",
+      "swagger"
+    ],
+    "fn_man_i_need_loop": [
+      "groove",
+      "bouncy",
+      "sassy"
+    ],
+    "fn_manchild_loop": [
+      "sassy",
+      "groove",
+      "bouncy"
+    ],
+    "fn_mantra_loop": [
+      "idol",
+      "sassy",
+      "swagger"
+    ],
+    "fn_maps_loop": [
+      "groove",
+      "calm"
+    ],
+    "fn_mask_off_loop": [
+      "swagger",
+      "groove",
+      "calm"
+    ],
+    "fn_midnight_sun_loop": [
+      "idol",
+      "sassy",
+      "groove"
+    ],
+    "fn_miku_miku_beam_loop": [
+      "cute",
+      "idol",
+      "goofy"
+    ],
+    "fn_mind_reader_loop": [
+      "groove",
+      "bouncy",
+      "sassy"
+    ],
+    "fn_mine_loop": [
+      "groove",
+      "sassy",
+      "bouncy"
+    ],
+    "fn_mona_lisa_loop": [
+      "sassy",
+      "groove",
+      "bouncy"
+    ],
+    "fn_move_adapted_loop": [
+      "groove",
+      "sassy",
+      "swagger"
+    ],
+    "fn_moving_like_berney_loop": [
+      "goofy",
+      "groove",
+      "swagger"
+    ],
+    "fn_mr_brightside_loop": [
+      "hype",
+      "headbang",
+      "bouncy"
+    ],
+    "fn_mystical_magical_loop": [
+      "calm",
+      "cute",
+      "groove"
+    ],
+    "fn_neva_play_loop": [
+      "swagger",
+      "idol",
+      "hype"
+    ],
+    "fn_new_woman_loop": [
+      "sassy",
+      "idol",
+      "groove"
+    ],
+    "fn_no_money_loop": [
+      "rave",
+      "hype",
+      "bouncy"
+    ],
+    "fn_no_tears_loop": [
+      "sassy",
+      "calm",
+      "groove"
+    ],
+    "fn_nuthin_but_a_g_thang_loop": [
+      "swagger",
+      "retro",
+      "groove",
+      "bouncy"
+    ],
+    "fn_oblivion_loop": [
+      "rave",
+      "groove",
+      "bouncy"
+    ],
+    "fn_oh_shhh_loop": [
+      "idol",
+      "swagger",
+      "sassy"
+    ],
+    "fn_oki_doki_loop": [
+      "groove",
+      "sassy",
+      "bouncy"
+    ],
+    "fn_omote_loop": [
+      "idol",
+      "groove",
+      "bouncy"
+    ],
+    "fn_on_the_run_loop": [
+      "hype",
+      "bouncy",
+      "groove"
+    ],
+    "fn_options_loop": [
+      "swagger",
+      "calm",
+      "groove"
+    ],
+    "fn_outlaw_loop": [
+      "swagger",
+      "hype",
+      "bouncy"
+    ],
+    "fn_over_the_moon_loop": [
+      "idol",
+      "bouncy",
+      "groove"
+    ],
+    "fn_peligrosa_loop": [
+      "hype",
+      "groove",
+      "bouncy"
+    ],
+    "fn_pink_pony_club_loop": [
+      "sassy",
+      "hype",
+      "bouncy",
+      "retro"
+    ],
+    "fn_point_and_strut_loop": [
+      "sassy",
+      "swagger",
+      "groove"
+    ],
+    "fn_pop_muzik_loop": [
+      "retro",
+      "rave",
+      "goofy"
+    ],
+    "fn_pop_n_lockdown_loop": [
+      "retro",
+      "swagger",
+      "groove"
+    ],
+    "fn_r_u_mine_loop": [
+      "headbang",
+      "hype",
+      "bouncy"
+    ],
+    "fn_rain_check_loop": [
+      "groove",
+      "hype",
+      "bouncy"
+    ],
+    "fn_ransom_loop": [
+      "swagger",
+      "bouncy",
+      "groove"
+    ],
+    "fn_ratatata_loop": [
+      "headbang",
+      "rave",
+      "hype"
+    ],
+    "fn_rather_lie_loop": [
+      "swagger",
+      "groove",
+      "sassy"
+    ],
+    "fn_rebellious_loop": [
+      "swagger",
+      "bouncy",
+      "hype"
+    ],
+    "fn_rhyme_dust_loop": [
+      "rave",
+      "groove",
+      "bouncy"
+    ],
+    "fn_riches_loop": [
+      "swagger",
+      "calm",
+      "groove"
+    ],
+    "fn_roar_loop": [
+      "hype",
+      "bouncy",
+      "idol"
+    ],
+    "fn_roll_call_loop": [
+      "hype",
+      "bouncy",
+      "swagger"
+    ],
+    "fn_royals_loop": [
+      "groove",
+      "sassy",
+      "bouncy"
+    ],
+    "fn_sao_paulo_loop": [
+      "groove",
+      "rave",
+      "swagger"
+    ],
+    "fn_shake_ah_loop": [
+      "swagger",
+      "groove",
+      "bouncy"
+    ],
+    "fn_shape_up_loop": [
+      "sassy",
+      "bouncy",
+      "groove"
+    ],
+    "fn_shaq_shimmy_loop": [
+      "goofy",
+      "calm",
+      "groove"
+    ],
+    "fn_she_bugging_whatchu_gonna_do_loop": [
+      "swagger",
+      "bouncy",
+      "goofy"
+    ],
+    "fn_show_ya_loop": [
+      "groove",
+      "bouncy",
+      "sassy"
+    ],
+    "fn_side_step_loop": [
+      "groove",
+      "bouncy",
+      "swagger"
+    ],
+    "fn_skyward_loop": [
+      "cute",
+      "idol",
+      "groove"
+    ],
+    "fn_smitten_loop": [
+      "cute",
+      "idol",
+      "bouncy"
+    ],
+    "fn_smooth_operator_loop": [
+      "retro",
+      "groove",
+      "calm",
+      "sassy"
+    ],
+    "fn_smooth_slide_loop": [
+      "swagger",
+      "groove",
+      "bouncy"
+    ],
+    "fn_snapshot_swagger_loop": [
+      "swagger",
+      "calm",
+      "sassy"
+    ],
+    "fn_snoops_walk_loop": [
+      "swagger",
+      "groove",
+      "calm"
+    ],
+    "fn_snow_mix_loop": [
+      "rave",
+      "hype",
+      "bouncy"
+    ],
+    "fn_soar_above_loop": [
+      "hype",
+      "rave",
+      "bouncy"
+    ],
+    "fn_social_climber_loop": [
+      "calm",
+      "swagger",
+      "groove"
+    ],
+    "fn_somebody_that_i_used_to_know_loop": [
+      "groove",
+      "sassy",
+      "calm"
+    ],
+    "fn_song_2_loop": [
+      "headbang",
+      "hype",
+      "bouncy"
+    ],
+    "fn_spicy_start_loop": [
+      "sassy",
+      "groove",
+      "bouncy"
+    ],
+    "fn_stargazing_loop": [
+      "hype",
+      "bouncy",
+      "swagger"
+    ],
+    "fn_start_you_up_loop": [
+      "headbang",
+      "retro",
+      "hype",
+      "groove"
+    ],
+    "fn_starting_prance_loop": [
+      "goofy",
+      "bouncy",
+      "groove"
+    ],
+    "fn_still_into_you_loop": [
+      "headbang",
+      "hype",
+      "bouncy"
+    ],
+    "fn_sucker_loop": [
+      "bouncy",
+      "cute",
+      "groove"
+    ],
+    "fn_supermarket_loop": [
+      "groove",
+      "sassy",
+      "calm"
+    ],
+    "fn_swag_shuffle_loop": [
+      "swagger",
+      "groove",
+      "bouncy"
+    ],
+    "fn_swag_surfin_loop": [
+      "swagger",
+      "groove",
+      "bouncy"
+    ],
+    "fn_sweet_step_loop": [
+      "cute",
+      "groove",
+      "bouncy"
+    ],
+    "fn_swing_my_way_loop": [
+      "retro",
+      "swagger",
+      "groove"
+    ],
+    "fn_syphers_strut_loop": [
+      "swagger",
+      "sassy",
+      "calm"
+    ],
+    "fn_ta_ok_loop": [
+      "groove",
+      "hype",
+      "bouncy"
+    ],
+    "fn_take_it_slow_loop": [
+      "calm",
+      "groove",
+      "sassy"
+    ],
+    "fn_take_me_thru_dere_loop": [
+      "swagger",
+      "groove",
+      "calm"
+    ],
+    "fn_take_on_me_loop": [
+      "retro",
+      "hype",
+      "bouncy"
+    ],
+    "fn_take_the_l_loop": [
+      "goofy",
+      "hype",
+      "bouncy"
+    ],
+    "fn_tangled_up_lokee_remix_loop": [
+      "retro",
+      "rave",
+      "hype",
+      "bouncy"
+    ],
+    "fn_taste_loop": [
+      "sassy",
+      "idol",
+      "groove"
+    ],
+    "fn_texas_primadonna_loop": [
+      "sassy",
+      "retro",
+      "groove"
+    ],
+    "fn_thats_so_true_loop": [
+      "groove",
+      "cute",
+      "bouncy"
+    ],
+    "fn_the_largest_loop": [
+      "swagger",
+      "groove",
+      "sassy"
+    ],
+    "fn_the_rakai_emote_loop": [
+      "swagger",
+      "bouncy",
+      "groove"
+    ],
+    "fn_the_squabble_loop": [
+      "swagger",
+      "groove",
+      "bouncy"
+    ],
+    "fn_the_tylil_dance_loop": [
+      "swagger",
+      "calm",
+      "groove"
+    ],
+    "fn_the_viper_loop": [
+      "sassy",
+      "bouncy",
+      "groove"
+    ],
+    "fn_there_she_goes_loop": [
+      "cute",
+      "groove",
+      "bouncy"
+    ],
+    "fn_tik_tok_loop": [
+      "hype",
+      "rave",
+      "sassy"
+    ],
+    "fn_timeless_loop": [
+      "swagger",
+      "hype",
+      "bouncy"
+    ],
+    "fn_to_the_beat_loop": [
+      "bouncy",
+      "groove",
+      "idol"
+    ],
+    "fn_too_sweet_loop": [
+      "groove",
+      "retro",
+      "sassy"
+    ],
+    "fn_touch_loop": [
+      "idol",
+      "cute",
+      "bouncy",
+      "groove"
+    ],
+    "fn_touching_the_sky_loop": [
+      "bouncy",
+      "groove",
+      "hype"
+    ],
+    "fn_tribulations_loop": [
+      "rave",
+      "retro",
+      "groove"
+    ],
+    "fn_two_loop": [
+      "hype",
+      "bouncy",
+      "groove"
+    ],
+    "fn_wake_me_up_loop": [
+      "rave",
+      "groove",
+      "bouncy"
+    ],
+    "fn_what_you_want_loop": [
+      "idol",
+      "swagger",
+      "groove"
+    ],
+    "fn_where_is_my_husband_loop": [
+      "retro",
+      "sassy",
+      "groove",
+      "bouncy"
+    ],
+    "fn_whiplash_loop": [
+      "idol",
+      "sassy",
+      "rave"
+    ],
+    "fn_woke_up_loop": [
+      "swagger",
+      "idol",
+      "hype"
+    ],
+    "fn_x_loop": [
+      "swagger",
+      "groove",
+      "sassy"
+    ],
+    "fn_xo_only_if_you_say_yes_loop": [
+      "idol",
+      "cute",
+      "bouncy"
+    ],
+    "fn_yes_baby_loop": [
+      "rave",
+      "sassy",
+      "groove"
+    ],
+    "fn_you_should_see_me_in_a_crown_loop": [
+      "swagger",
+      "hype",
+      "headbang"
+    ],
+    "fn_bring_it_around_loop": [
+      "goofy",
+      "groove",
+      "calm"
+    ],
+    "fn_bye_bye_bye_loop": [
+      "idol",
+      "retro",
+      "bouncy",
+      "hype"
+    ],
+    "fn_committed_loop": [
+      "idol",
+      "cute",
+      "bouncy",
+      "groove"
+    ],
+    "fn_disco_surf_curse_loop": [
+      "bouncy",
+      "hype",
+      "retro",
+      "goofy"
+    ],
+    "fn_feel_it_loop": [
+      "groove",
+      "calm",
+      "rave",
+      "sassy"
+    ],
+    "fn_groove_destroyer_loop": [
+      "retro",
+      "groove",
+      "sassy",
+      "hype"
+    ],
+    "fn_heartbreak_shuffle_loop": [
+      "sassy",
+      "groove",
+      "cute",
+      "bouncy"
+    ],
+    "fn_moongazer_loop": [
+      "bouncy",
+      "hype",
+      "idol",
+      "rave"
+    ],
+    "fn_beggin_loop": [
+      "goofy",
+      "hype",
+      "headbang",
+      "bouncy"
+    ],
+    "fn_distraction_dance_loop": [
+      "goofy",
+      "bouncy",
+      "retro"
+    ],
+    "fn_im_a_mystery_loop": [
+      "sassy",
+      "groove",
+      "swagger"
+    ],
+    "fn_signature_shuffle_loop": [
+      "rave",
+      "retro",
+      "bouncy"
+    ],
+    "fn_boogie_down_loop": [
+      "retro",
+      "groove",
+      "hype"
+    ],
+    "fn_hula_loop": [
+      "calm",
+      "groove",
+      "cute"
+    ],
+    "fn_true_heart_loop": [
+      "idol",
+      "cute",
+      "bouncy"
+    ],
+    "fn_breakdown_loop": [
+      "swagger",
+      "groove",
+      "hype"
+    ],
+    "fn_disco_fever_loop": [
+      "retro",
+      "groove",
+      "swagger"
+    ],
+    "fn_squat_kick_loop": [
+      "goofy",
+      "bouncy",
+      "hype"
+    ],
+    "fn_fresh_loop": [
+      "retro",
+      "goofy",
+      "bouncy"
+    ],
+    "fn_reanimated_loop": [
+      "goofy",
+      "groove",
+      "retro"
+    ],
+    "fn_breakin_loop": [
+      "hype",
+      "swagger",
+      "retro"
+    ],
+    "fn_daydream_loop": [
+      "groove",
+      "retro",
+      "bouncy"
+    ],
+    "fn_free_flow_loop": [
+      "swagger",
+      "groove",
+      "hype"
+    ],
+    "fn_breakneck_loop": [
+      "hype",
+      "swagger",
+      "bouncy"
+    ],
+    "fn_surfin_bird_loop": [
+      "goofy",
+      "retro",
+      "hype"
+    ],
+    "fn_flashback_breakdown_loop": [
+      "retro",
+      "groove",
+      "bouncy"
+    ],
+    "fn_pay_it_off_loop": [
+      "swagger",
+      "groove",
+      "sassy"
+    ],
+    "fn_sweet_shot_loop": [
+      "cute",
+      "idol",
+      "bouncy"
+    ],
+    "fn_vibrant_vibin_loop": [
+      "groove",
+      "bouncy",
+      "sassy"
+    ],
+    "fn_buckle_up_loop": [
+      "retro",
+      "bouncy",
+      "groove"
+    ],
+    "fn_bhangra_boogie_loop": [
+      "bouncy",
+      "hype",
+      "groove"
+    ],
+    "fn_bold_stance_loop": [
+      "groove",
+      "swagger",
+      "bouncy"
+    ],
+    "fn_freemix_loop": [
+      "retro",
+      "bouncy",
+      "groove"
+    ],
+    "fn_jitterbug_loop": [
+      "retro",
+      "bouncy",
+      "groove"
+    ],
+    "fn_work_it_loop": [
+      "swagger",
+      "groove",
+      "sassy"
+    ],
+    "fn_billy_bounce_loop": [
+      "bouncy",
+      "groove",
+      "goofy"
+    ],
+    "fn_lavish_loop": [
+      "groove",
+      "sassy",
+      "swagger"
+    ],
+    "fn_deep_end_loop": [
+      "goofy",
+      "calm",
+      "groove"
+    ],
+    "fn_switchstep_loop": [
+      "groove",
+      "swagger",
+      "bouncy"
+    ],
+    "fn_dream_feet_loop": [
+      "bouncy",
+      "retro",
+      "groove"
+    ],
+    "fn_showstopper_loop": [
+      "sassy",
+      "swagger",
+      "hype"
+    ],
+    "fn_headbanger_loop": [
+      "headbang",
+      "hype"
+    ],
+    "fn_running_man_loop": [
+      "retro",
+      "bouncy",
+      "groove"
+    ],
+    "fn_infinite_dab_loop": [
+      "goofy",
+      "bouncy",
+      "swagger"
+    ],
+    "fn_living_large_loop": [
+      "swagger",
+      "groove",
+      "bouncy"
+    ],
+    "fn_pumpernickel_loop": [
+      "goofy",
+      "bouncy",
+      "groove"
+    ],
+    "fn_twist_loop": [
+      "retro",
+      "bouncy",
+      "groove"
+    ],
+    "fn_swipe_it_loop": [
+      "groove",
+      "swagger",
+      "bouncy"
+    ],
+    "fn_hype_loop": [
+      "hype",
+      "bouncy",
+      "swagger"
+    ],
+    "fn_tidy_loop": [
+      "swagger",
+      "groove",
+      "calm"
+    ],
+    "fn_wiggle_loop": [
+      "goofy",
+      "groove",
+      "bouncy"
+    ],
+    "fn_flapper_loop": [
+      "retro",
+      "bouncy",
+      "groove"
+    ],
+    "fn_jubilation_loop": [
+      "goofy",
+      "bouncy",
+      "hype"
+    ],
+    "fn_pirouette_loop": [
+      "calm",
+      "retro"
+    ],
+    "fn_get_griddy_loop": [
+      "groove",
+      "bouncy",
+      "swagger"
+    ],
+    "fn_electro_swing_loop": [
+      "retro",
+      "bouncy",
+      "groove"
+    ],
+    "fn_conga_loop": [
+      "retro",
+      "bouncy",
+      "groove"
+    ],
+    "fn_scenario_loop": [
+      "idol",
+      "cute",
+      "groove"
+    ],
+    "fn_celebrate_me_loop": [
+      "hype",
+      "sassy",
+      "groove"
+    ],
+    "fn_say_so_loop": [
+      "sassy",
+      "groove",
+      "cute"
+    ],
+    "fn_rambunctious_loop": [
+      "goofy",
+      "hype",
+      "bouncy"
+    ],
+    "fn_fanciful_loop": [
+      "retro",
+      "bouncy",
+      "goofy"
+    ],
+    "fn_pick_it_up_loop": [
+      "retro",
+      "bouncy",
+      "groove"
+    ],
+    "fn_freestylin_loop": [
+      "groove",
+      "swagger",
+      "bouncy"
+    ],
+    "fn_knee_slapper_loop": [
+      "retro",
+      "goofy",
+      "bouncy"
+    ],
+    "fn_slick_loop": [
+      "retro",
+      "swagger",
+      "groove"
+    ],
+    "fn_i_aint_afraid_loop": [
+      "retro",
+      "goofy",
+      "groove"
+    ],
+    "fn_scouse_stepper_loop": [
+      "swagger",
+      "hype",
+      "groove"
+    ],
+    "fn_crazy_feet_loop": [
+      "hype",
+      "bouncy",
+      "goofy"
+    ],
+    "fn_get_funky_loop": [
+      "groove",
+      "retro",
+      "swagger"
+    ],
+    "fn_dab_loop": [
+      "goofy",
+      "swagger"
+    ],
+    "fn_the_worm_loop": [
+      "goofy",
+      "hype"
+    ],
+    "fn_the_robot_loop": [
+      "retro",
+      "goofy",
+      "groove"
+    ],
+    "fn_go_mufasa_loop": [
+      "hype",
+      "swagger",
+      "bouncy"
+    ],
+    "fn_hips_dont_lie_loop": [
+      "sassy",
+      "groove"
+    ],
+    "fn_miku_miku_ni_shite_ageru_loop": [
+      "idol",
+      "cute",
+      "bouncy"
+    ],
+    "fn_pinky_up_loop": [
+      "sassy",
+      "groove",
+      "swagger"
+    ],
+    "fn_redred_loop": [
+      "hype",
+      "swagger",
+      "groove"
+    ],
+    "fn_she_did_it_again_loop": [
+      "sassy",
+      "idol",
+      "groove"
+    ],
+    "fn_what_you_saying_loop": [
+      "swagger",
+      "groove",
+      "hype"
+    ],
+    "fn_xo_tour_llif3_loop": [
+      "hype",
+      "swagger",
+      "headbang"
+    ],
+    "fn_ask_me_loop": [
+      "sassy",
+      "groove",
+      "bouncy"
+    ],
+    "fn_bim_bam_boom_loop": [
+      "cute",
+      "bouncy",
+      "idol"
+    ],
+    "fn_blinding_lights_loop": [
+      "retro",
+      "bouncy",
+      "hype"
+    ],
+    "fn_bounce_wit_it_loop": [
+      "groove",
+      "bouncy",
+      "swagger"
+    ],
+    "fn_boys_a_liar_loop": [
+      "cute",
+      "sassy",
+      "bouncy"
+    ],
+    "fn_copines_loop": [
+      "sassy",
+      "groove",
+      "swagger"
+    ],
+    "fn_crazyboy_loop": [
+      "hype",
+      "swagger",
+      "groove"
+    ],
+    "fn_dance_monkey_loop": [
+      "bouncy",
+      "goofy",
+      "groove"
+    ],
+    "fn_dirtbike_challenge_loop": [
+      "goofy",
+      "hype",
+      "bouncy"
+    ],
+    "fn_dynamic_shuffle_loop": [
+      "rave",
+      "bouncy",
+      "retro"
+    ],
+    "fn_fast_feet_loop": [
+      "bouncy",
+      "hype",
+      "groove"
+    ],
+    "fn_fishin_loop": [
+      "goofy",
+      "bouncy",
+      "groove"
+    ],
+    "fn_get_gone_loop": [
+      "swagger",
+      "groove",
+      "hype"
+    ],
+    "fn_gloss_loop": [
+      "sassy",
+      "cute",
+      "groove"
+    ],
+    "fn_goated_loop": [
+      "swagger",
+      "hype",
+      "groove"
+    ],
+    "fn_gunslinger_smokeshow_loop": [
+      "swagger",
+      "hype",
+      "groove"
+    ],
+    "fn_hang_loose_celebration_loop": [
+      "cute",
+      "bouncy",
+      "goofy"
+    ],
+    "fn_head_banger_loop": [
+      "headbang",
+      "hype"
+    ],
+    "fn_hooray_loop": [
+      "cute",
+      "bouncy",
+      "goofy"
+    ],
+    "fn_i_like_to_move_it_loop": [
+      "goofy",
+      "bouncy",
+      "retro"
+    ],
+    "fn_in_da_party_loop": [
+      "hype",
+      "groove",
+      "swagger"
+    ],
+    "fn_jump_around_loop": [
+      "hype",
+      "bouncy",
+      "retro"
+    ],
+    "fn_lazer_blast_loop": [
+      "rave",
+      "hype",
+      "bouncy"
+    ],
+    "fn_leave_the_door_open_loop": [
+      "calm",
+      "retro",
+      "groove"
+    ],
+    "fn_marsh_walk_loop": [
+      "rave",
+      "bouncy",
+      "goofy"
+    ],
+    "fn_monster_mash_loop": [
+      "goofy",
+      "retro",
+      "bouncy"
+    ],
+    "fn_night_out_loop": [
+      "groove",
+      "swagger",
+      "retro"
+    ],
+    "fn_ninja_style_loop": [
+      "hype",
+      "bouncy",
+      "goofy"
+    ],
+    "fn_onda_onda_loop": [
+      "bouncy",
+      "groove",
+      "hype"
+    ],
+    "fn_out_west_loop": [
+      "swagger",
+      "groove",
+      "hype"
+    ],
+    "fn_poki_loop": [
+      "cute",
+      "idol",
+      "bouncy"
+    ],
+    "fn_pump_up_the_jam_loop": [
+      "retro",
+      "rave",
+      "bouncy"
+    ],
+    "fn_real_slim_shady_loop": [
+      "goofy",
+      "swagger",
+      "retro"
+    ],
+    "fn_roller_vibes_loop": [
+      "retro",
+      "groove",
+      "calm"
+    ],
+    "fn_run_it_down_loop": [
+      "hype",
+      "swagger",
+      "groove"
+    ],
+    "fn_rushin_around_loop": [
+      "goofy",
+      "retro",
+      "bouncy"
+    ],
+    "fn_shout_loop": [
+      "retro",
+      "hype",
+      "bouncy"
+    ],
+    "fn_side_shuffle_loop": [
+      "bouncy",
+      "groove",
+      "retro"
+    ],
+    "fn_slide_stride_loop": [
+      "groove",
+      "swagger",
+      "cute"
+    ],
+    "fn_smeeze_loop": [
+      "goofy",
+      "groove",
+      "swagger"
+    ],
+    "fn_squash_stretch_loop": [
+      "goofy",
+      "retro",
+      "bouncy"
+    ],
+    "fn_start_it_up_loop": [
+      "hype",
+      "swagger",
+      "groove"
+    ],
+    "fn_the_airplane_loop": [
+      "goofy",
+      "bouncy",
+      "calm"
+    ],
+    "fn_the_dance_laroi_loop": [
+      "groove",
+      "hype",
+      "swagger"
+    ],
+    "fn_the_flow_loop": [
+      "groove",
+      "sassy",
+      "swagger"
+    ],
+    "fn_the_pollo_dance_loop": [
+      "goofy",
+      "bouncy",
+      "retro"
+    ],
+    "fn_the_quick_style_loop": [
+      "hype",
+      "swagger",
+      "groove"
+    ],
+    "fn_triumphant_loop": [
+      "hype",
+      "swagger",
+      "bouncy"
+    ],
+    "fn_wanna_see_me_loop": [
+      "cute",
+      "bouncy",
+      "groove"
+    ],
+    "fn_without_you_loop": [
+      "calm",
+      "groove",
+      "idol"
+    ],
+    "fn_youre_a_winner_loop": [
+      "cute",
+      "hype",
+      "bouncy"
+    ],
+    "fn_air_shredder_loop": [
+      "headbang",
+      "hype",
+      "goofy"
+    ],
+    "fn_whys_this_dealer_loop": [
+      "goofy",
+      "bouncy"
+    ]
+  },
+  "dance_looks": {
+    "fn_california_girls_loop": "side-to-side steps with forward arm punches and overhead reaches",
+    "fn_stride_loop": "crossing runway steps with hip turns and hand-on-hip accents",
+    "fn_moonwalk_loop": "alternating heel lifts and backward foot slides in place",
+    "fn_caramelldansen_loop": "both hands bounce beside the head as the hips sway side to side",
+    "anm_min_eve_type00_dance01_loop": "both hands up, waving, big grin",
+    "anm_min_eve_type00_dance05_loop": "one-arm fist pump",
+    "anm_min_eve_type00_dance09_loop": "fists at chest, swaying",
+    "anm_min_eve_type00_dance11_loop": "hands out to the sides, gentle sway",
+    "anm_min_eve_type00_dance13_loop": "arms down, small sway",
+    "anm_min_eve_type00_dance14_loop": "hands together at chest, leaning side to side",
+    "anm_min_eve_type00_dance15_loop": "little fists at the hips, sway",
+    "anm_min_eve_type00_music01_loop": "arms swinging side to side, happy",
+    "anm_min_eve_type00_music02_loop": "arms out, bouncy twisting step",
+    "anm_min_eve_type00_music03_loop": "headbang",
+    "anm_min_eve_type00_music04_loop": "side shuffle, arms down, head swaying",
+    "anm_min_eve_type00_music05_loop": "arms out, quick little hops",
+    "anm_min_eve_type00_music06_loop": "alternating arm pumps",
+    "anm_min_eve_type00_music07_loop": "hands on hips, head nod",
+    "anm_min_eve_type00_music08_loop": "idol routine: turns, leans, kicks (6.3 s)",
+    "anm_min_eve_type00_music09_loop": "idol routine: punches and twists (5.2 s)",
+    "anm_min_stage_cir_type00_03_501_loop": "idol stage show: the circle live's full centre routine (110 s)",
+    "fn_build_up_loop": "EDM build-up and drop, jumping arm pumps",
+    "fn_chicken_wing_it_loop": "flapping chicken-wing arms with a strut",
+    "fn_crossbounce_loop": "bouncing cross-step shuffle",
+    "fn_dont_start_now_loop": "disco-pop routine",
+    "fn_everybody_loves_me_loop": "pop routine, confident poses",
+    "fn_feel_the_flow_loop": "smooth hip-hop flow",
+    "fn_freedom_wheels_loop": "rolling arm wheels, disco",
+    "fn_frolic_loop": "happy skipping",
+    "fn_gangnam_style_loop": "horse-riding dance",
+    "fn_hit_it_loop": "the Quan, hip-hop",
+    "fn_im_diamond_loop": "pop routine",
+    "fn_its_dynamite_loop": "K-pop routine",
+    "fn_jabba_switchway_loop": "drill-style switch steps",
+    "fn_jiggle_jiggle_loop": "meme rap shuffle",
+    "fn_leilt_elmor_loop": "Arabic pop sway",
+    "fn_lunar_party_loop": "festive party dance",
+    "fn_made_you_look_loop": "pop routine, sassy poses",
+    "fn_maximum_bounce_loop": "big bouncing jumps",
+    "fn_never_gonna_loop": "Rick Astley's sway",
+    "fn_popular_vibe_loop": "laid-back pop groove",
+    "fn_pull_up_loop": "hip-hop steps",
+    "fn_pump_me_up_loop": "arm pumps, EDM",
+    "fn_rollie_loop": "UK rap dance",
+    "fn_savage_loop": "TikTok hip-hop routine",
+    "fn_socks_loop": "goofy stomping",
+    "fn_starlit_loop": "soft pop routine",
+    "fn_steady_loop": "steady sway",
+    "fn_stuck_loop": "bouncy, playful",
+    "fn_the_macarena_loop": "the Macarena",
+    "fn_the_renegade_loop": "TikTok hip-hop routine",
+    "fn_toosie_slide_loop": "Drake's slide",
+    "fn_tootsee_loop": "the Tootsee Roll",
+    "fn_wake_up_loop": "energetic hip-hop",
+    "fn_walkin_pretty_loop": "strutting walk",
+    "fn_wind_up_loop": "arm windmills",
+    "fn_the_spark_loop": "pointing, fist pumps and a spin",
+    "fn_orange_justice_loop": "swinging arms and hips",
+    "fn_criss_cross_loop": "side-to-side arm swings, crossing feet",
+    "fn_back_on_74_loop": "loose side steps with sweeping arms and alternating reaches",
+    "fn_billie_jean_loop": "quick heel-and-toe footwork, hand flicks and a turning step",
+    "fn_bpm_breakdown_loop": "springy side-to-side steps and chest-high arm pumps",
+    "fn_great_asset_loop": "repeating small bobs with both hands raised beside the chest",
+    "fn_interstellar_bass_loop": "pulsing knees with alternating low and shoulder-high arm sweeps",
+    "fn_moonlit_mystery_loop": "overhead reach, turning steps and wide arm accents",
+    "fn_scrubbed_loop": "fast grounded steps and alternating cross-body hand sweeps",
+    "fn_torture_dance_loop": "exaggerated sideways leans, bent knees and angular arm hits",
+    "fn_two_phut_hon_loop": "hands beside the cheeks with a quick alternating sway",
+    "fn_watch_me_loop": "Whip and Nae Nae gestures, with shoulder dips and sideways weight shifts",
+    "fn_wotagei_windmill_loop": "brisk side-to-side turns with wide spinning windmill arm swings",
+    "fn_wotagei_oad_loop": "wide lunging side leans, sweeping overhead waves and double-hand claps",
+    "fn_wotagei_romance_loop": "deep diagonal side-to-side leans with sweeping skyward wotagei arm arcs",
+    "fn_wotagei_rosario_loop": "fast wide-stance crouches bursting into overhead cross-arm punches",
+    "fn_low_cortisol_loop": "hands on hips with a steady side-to-side hip sway and gentle head tilts",
+    "fn_100_pure_love_loop": "diagonal arm reaches and head-framing bends between wide side steps",
+    "fn_12_to_12_loop": "open-arm swings and short alternating side steps",
+    "fn_15_minutes_loop": "compact bent-elbow pulses and a restrained side-to-side sway",
+    "fn_360_loop": "overhead hand shapes, side points and sharp pose changes",
+    "fn_6_foot_7_foot_loop": "shoulder-height arm hits over a steady knee and hip rock",
+    "fn_a_bar_song_loop": "raised-arm swings and lively lifted-knee steps",
+    "fn_a_tear_in_space_airlock_loop": "alternating chest-level reaches with rolling weight shifts",
+    "fn_agora_hills_loop": "barely raised arms and a small, steady hip sway",
+    "fn_aint_it_fun_loop": "diagonal arm throws and wide steps with bent-knee rebounds",
+    "fn_all_about_that_bass_loop": "playful shoulder-level hand accents over short hip shifts",
+    "fn_all_i_want_for_christmas_is_you_loop": "light steps, broad open-arm gestures and festive overhead reaches",
+    "fn_all_red_loop": "bent-knee drops and sharp alternating arm strikes",
+    "fn_ambitious_loop": "quick elbow switches and springy lifted knees",
+    "fn_aperture_loop": "big alternating reaches and quick traveling steps",
+    "fn_apt_loop": "bright call-and-response arm throws, turns and knee pops",
+    "fn_around_the_world_loop": "compact repeating elbow rolls over a grounded pulse",
+    "fn_assumptions_loop": "low alternating knee dips and a loose side sweep",
+    "fn_atmosphere_loop": "alternating arm hits and jumps that tuck the legs under",
+    "fn_attraction_loop": "measured side reaches and broad, grounded weight shifts",
+    "fn_bad_guy_loop": "crooked poses, side kicks and head-low knee bends",
+    "fn_baila_loop": "alternating body leans with hands held low near the hips",
+    "fn_baile_inolvidable_loop": "swaying steps, outward arm fans and overhead flourishes",
+    "fn_barbaras_rhabarberbar_loop": "short bent-arm mime gestures and an even hip rock",
+    "fn_bb_belt_loop": "strutting foot lifts with short hand hits and an overhead pose",
+    "fn_bed_chem_loop": "compact hand flourishes near the face and a gentle hip rock",
+    "fn_bend_back_loop": "low knee flexes and loose bent-arm gestures while the chest rocks back",
+    "fn_best_mates_loop": "running-in-place high knees with elbows held out",
+    "fn_bet_loop": "opening side reach builds into raised hands and a broad arm fan",
+    "fn_big_dawgs_loop": "repeated chest-height forearm thrusts and planted shoulder pulses",
+    "fn_big_feeling_loop": "big opening arm spread followed by small steps and alternating hand accents",
+    "fn_big_guy_from_the_spongebob_movie_search_for_squarepants_loop": "bent-elbow side rocks and exaggerated shoulder gestures",
+    "fn_bittersweet_loop": "hands rise overhead, open at the shoulders and finish with a side lean",
+    "fn_bizcochito_loop": "quick open-arm steps, turns and sharp one-sided accents",
+    "fn_blah_blah_blah_loop": "alternating upward punches and a low, angled knee dip",
+    "fn_bodies_loop": "sharp arm jabs followed by deep forward crouches and a rebound",
+    "fn_boneless_loop": "floppy alternating elbows over fast high-knee footwork",
+    "fn_boney_bounce_loop": "loose arm flicks with crooked alternating knees and side pivots",
+    "fn_bood_up_groove_loop": "playful chest-level arm changes and small rotating steps",
+    "fn_boom_boom_bass_loop": "shoulder rolls and deep knee pulses under tight arm hits",
+    "fn_bouncy_loop": "syncopated knee bounces with arm sweeps and a diagonal reach",
+    "fn_bratty_loop": "restrained hips and small hand gestures that lift into a high pose",
+    "fn_brokenhearted_loop": "lively arm fans and chest-level turns over springy steps",
+    "fn_buddy_holly_loop": "angled hand flourishes, a side crouch and quick rock-show poses",
+    "fn_buzzin_loop": "pronounced lifted knees and side punches over a rolling stance",
+    "fn_caffeinated_loop": "hands flip near the shoulders as a narrow stance rocks side to side",
+    "fn_cairo_loop": "wide arm sweeps and quick alternating leg extensions",
+    "fn_california_love_loop": "loose one-arm extensions and a relaxed side-to-side step",
+    "fn_cant_get_enough_loop": "broad diagonal punches and quick changes between narrow and wide stance",
+    "fn_carefree_loop": "relaxed shoulder accents, soft dips and light toe steps",
+    "fn_challenge_loop": "small chest-level hand cuts and understated bent-knee weight shifts",
+    "fn_chase_me_down_loop": "alternating raised forearms with a lift-and-dip step",
+    "fn_che_che_loop": "face-level forearm hits over a compact alternating knee pulse",
+    "fn_classy_loop": "angular arm frames over the head with wide turns and side reaches",
+    "fn_cliche_loop": "turned-out step taps with quick chest-level gestures",
+    "fn_clix_groove_loop": "repeated elbows-up pulses in a wide, grounded stance",
+    "fn_coffin_loop": "one-sided arm cuts, short dips and a repeating shoulder rock",
+    "fn_come_baby_come_loop": "wide side steps with alternating sweeps and a two-arm lift",
+    "fn_come_inside_of_my_heart_loop": "cross-steps punctuated by face-level and overhead hand shapes",
+    "fn_come_n_go_loop": "quick knee switches under long, level arm reaches",
+    "fn_criminals_loop": "planted hip shifts with alternating shoulder and cheek gestures",
+    "fn_cry_for_me_loop": "wide side lunges and crisply framed arm positions at shoulder height",
+    "fn_da_dip_loop": "bent-knee side dips with hands alternating between hips and outward reaches",
+    "fn_dancery_loop": "quick side-stepping with loose alternating elbow flicks",
+    "fn_dancin_domino_loop": "brisk knee switches under raised elbows, with brief profile turns",
+    "fn_denial_is_a_river_loop": "speech-like hand flourishes and a high one-sided accent",
+    "fn_desirable_loop": "short step taps and rotating weight shifts with compact arm flicks",
+    "fn_destroy_me_loop": "spread-arm hits and overhead hand shapes over a steady knee pulse",
+    "fn_diet_pepsi_loop": "broad traveling steps, tilted poses and a big overhead reach",
+    "fn_dimensional_loop": "lifted-knee steps with quick diagonal hand strikes and turns",
+    "fn_down_loop": "wide traveling steps and a quick duck under an arm sweep",
+    "fn_dracula_loop": "bent-knee leanbacks with raised-elbow gestures and outward points",
+    "fn_dreamy_keys_loop": "light diagonal steps and hands moving close across the torso",
+    "fn_dust_your_boots_off_loop": "alternating heel steps and profile turns with loose hands",
+    "fn_earthquake_loop": "repeating face-framing arm hits and small, controlled foot shifts",
+    "fn_electro_shuffle_loop": "fast shuffle with knee lifts, pivots and wide elbow accents",
+    "fn_empty_out_your_pockets_loop": "low arm swings and chest-height gestures over a tight side rock",
+    "fn_entranced_loop": "angular shoulder-height arm swings with repeated wide side strides",
+    "fn_evil_plan_loop": "small plotting hand shapes rising overhead into a one-knee hop",
+    "fn_fame_is_a_gun_loop": "angular face frames and sharp side-steps with knee drops",
+    "fn_fantasy_faceoff_loop": "squared elbow accents repeating over quick weight shifts",
+    "fn_fashion_loop": "high arm slashes and side leans punctuate quick runway-style steps",
+    "fn_fast_flex_loop": "brisk knee pulses and turned-out steps with relaxed swinging arms",
+    "fn_fast_slow_disco_loop": "disco-style overhead circles, then a loose pivot with the arms down",
+    "fn_feelin_royal_loop": "restrained hip sway opening into both arms raised overhead",
+    "fn_femininomenon_loop": "cheer-like bent-arm accents with quick jumps and knee lifts",
+    "fn_firework_loop": "bent-knee hops under face-level hits and two-armed flashes",
+    "fn_fly_to_tokyo_loop": "small shoulder bobs and face-level gestures that bloom into high arm poses",
+    "fn_futw_loop": "powerful overhead V shapes, sharp elbow hits and wide footwork",
+    "fn_gabriela_loop": "overhead head-framing poses and controlled twisting steps with hip accents",
+    "fn_gangsta_walk_loop": "strutting steps with knee pops and alternating arm leads",
+    "fn_geek_time_loop": "rapid shifting steps with shoulder twists and compact punches",
+    "fn_get_h_o_t_loop": "repeated overhead circles and big arm spreads over a small foot pulse",
+    "fn_ggum_loop": "punchy lifted knees and tucked elbows with a hand-to-head accent",
+    "fn_gnarly_loop": "angular open elbows and sharp kicks punctuate a grounded stance",
+    "fn_go_live_loop": "back-facing shoulder hits with small arm pulses and very little travel",
+    "fn_go_loop": "broad arm hits and big directional changes through knees and hips",
+    "fn_go_with_the_flow_loop": "compact shoulder strokes and a springy step that opens into overhead poses",
+    "fn_good_4_u_loop": "wide pop-punk steps with sweeping arm accents and an upward punch",
+    "fn_good_luck_babe_loop": "low backward lean and turned-in steps with quick hand flourishes",
+    "fn_groove_out_loop": "raised arms drop into a pronounced forward fold before an overhead recovery",
+    "fn_haute_couture_loop": "overhead hand frames and repeated knee dips with a runway attitude",
+    "fn_havana_loop": "compressed chest-level gestures opening into long overhead diagonals",
+    "fn_hear_me_now_loop": "mild knee dips threaded with side points and upward arm flicks",
+    "fn_heel_click_breakdown_loop": "close heel-and-toe accents with low, spare swinging arms",
+    "fn_hell_again_loop": "loose arm throws over a deep forward fold and a strong upright rebound",
+    "fn_hello_morning_loop": "bright outward arm swings over small, springy steps",
+    "fn_i_lied_im_sorry_loop": "swaying knee bends with quick one-handed outward flicks",
+    "fn_im_out_loop": "planted shoulder rolls punctuated by short one-arm gestures",
+    "fn_im_so_atl_loop": "repeating chest-height hand ticks over small knee and shoulder shifts",
+    "fn_image_loop": "paired face-framing gestures and overhead hand shapes",
+    "fn_in_ha_mood_loop": "pronounced forward dip, side stops and loose raised elbows",
+    "fn_independence_loop": "profile hops opening out into overhead circles and side reaches",
+    "fn_its_me_loop": "alternating elbow poses and lateral toe taps with a pronounced hip rock",
+    "fn_its_ok_im_ok_loop": "wide crouched steps lead into angular hands above the head",
+    "fn_its_true_loop": "overhead hand frame, sideways kick and quick alternating elbow hits",
+    "fn_jt_coming_loop": "sharp high knees, twisting shoulders and close chest-level punches",
+    "fn_jubi_slide_loop": "side-on running glide with repeating heel switches and steady elbows",
+    "fn_jump_loop": "jumping steps punctuated by overhead V poses and diagonal arm throws",
+    "fn_just_a_girl_loop": "knee lifts and turns with bent-arm rock gestures",
+    "fn_just_dance_2_loop": "sharp diagonal reach above a springy knee dip, followed by side steps",
+    "fn_keep_it_mello_loop": "compact alternating knee lifts with arms held wide at shoulder height",
+    "fn_keep_me_satisfied_loop": "quick skater steps and cross-body jabs with head-level arm arcs",
+    "fn_kehlani_loop": "loose hip rolls and playful one-sided gestures with bent knees",
+    "fn_kindness_punk_loop": "angular overhead reaches carried through repeated wide diagonal lunges",
+    "fn_koi_dance_loop": "repeating heart-like hand frames and upbeat little steps",
+    "fn_la_chona_loop": "quick heel lifts and side steps with elbows held low and close",
+    "fn_larger_than_life_loop": "overhead boy-band flourish followed by a deep side lunge and big arm hits",
+    "fn_latata_loop": "sweeping overhead gesture punctuates bent-knee turns and chest-level accents",
+    "fn_latch_loop": "repeating hip roll and low sway with elbows pulled into the waist",
+    "fn_lets_get_it_started_loop": "shoulder-level punches over a skipping step with one high arm accent",
+    "fn_lets_go_back_loop": "little knee bends and alternating side gestures in a relaxed pocket",
+    "fn_liar_loop": "small side hops, turns and a sequence of two-arm overhead fans",
+    "fn_lighter_loop": "side jabs, bent-knee leanbacks and springy outward steps",
+    "fn_like_jennie_loop": "fast wide footwork, bent-arm hits and abrupt directional changes",
+    "fn_line_dancin_loop": "compact line steps with bent elbows and a brief overhead flourish",
+    "fn_lo_fi_headbang_loop": "relaxed head and shoulder bobbing with loose one-arm reaches",
+    "fn_lollipop_loop": "slow hip weight changes and small off-centre elbow accents",
+    "fn_look_at_me_loop": "cheek-level hand frames and outward points over short knee bends",
+    "fn_looking_good_loop": "raised-arm accents alternate with cross-steps and bent-knee turns",
+    "fn_love_me_not_loop": "close side steps with expressive arm gestures around the head and shoulders",
+    "fn_lucid_dreams_loop": "loose shoulder pulse and short elbow ticks, with a late diagonal reach",
+    "fn_lush_life_loop": "fast side lunges and extended arm lines give way to lifted elbows",
+    "fn_maggots_for_brains_loop": "big lateral steps and sweeping arms punctuated by an overhead pose",
+    "fn_make_some_waves_loop": "gentle step-touches and alternating hand waves from waist to overhead",
+    "fn_malamente_cap_1_augurio_loop": "measured flat-footed turns with alternating elbow and wrist flourishes",
+    "fn_man_i_need_loop": "buoyant lateral steps open into a large two-handed lift",
+    "fn_manchild_loop": "playful shoulder-height flicks around a series of compact profile turns",
+    "fn_mantra_loop": "sweeping overhead accents and crisp arm hits over a wide, shifting stance",
+    "fn_maps_loop": "steady in-place hip sway and low alternating arm pulses",
+    "fn_mask_off_loop": "restrained knee bounce with relaxed shoulder-level hand accents",
+    "fn_midnight_sun_loop": "one-sided head frames and high arm fans over angled weight shifts",
+    "fn_miku_miku_beam_loop": "playful beam-like side reaches with a one-knee pop and small turns",
+    "fn_mind_reader_loop": "short cross-steps with tight head-level and shoulder-height hand hits",
+    "fn_mine_loop": "loose turns and side-rocks linked by big diagonal arm sweeps",
+    "fn_mona_lisa_loop": "soft side steps with alternating bent-elbow flicks and a lifted diagonal accent",
+    "fn_move_adapted_loop": "low cross-steps and twisting hip changes with short bent-arm punches",
+    "fn_moving_like_berney_loop": "limp arm swings and a deliberately off-centre leaning walk",
+    "fn_mr_brightside_loop": "broad shoulder hits grow into a two-arm overhead throw over bent knees",
+    "fn_mystical_magical_loop": "tiny side-to-side knee bends with the hands kept low",
+    "fn_neva_play_loop": "squared shoulder-level punches and sharp wide leg reaches",
+    "fn_new_woman_loop": "low knee pulses and body turns with hand frames around the head",
+    "fn_no_money_loop": "high jumps and an overhead V give way to loose, fast side steps",
+    "fn_no_tears_loop": "small face-level gestures over a steady understated hip sway",
+    "fn_nuthin_but_a_g_thang_loop": "loose old-school arm sweeps with crossing steps and lowered knees",
+    "fn_oblivion_loop": "alternating one-arm gestures over a small lifted-knee step and shoulder roll",
+    "fn_oh_shhh_loop": "repeated side arm hits, wide stances and a high head-framing pose",
+    "fn_oki_doki_loop": "alternating shallow bends build to a pronounced low side lunge",
+    "fn_omote_loop": "switching profile turns and overhead hits with a light knee bounce",
+    "fn_on_the_run_loop": "quick hopping steps and an overhead hand pose between compact arm swings",
+    "fn_options_loop": "relaxed close-stance knee pulses under repeated one-handed pulls",
+    "fn_outlaw_loop": "wide knee bends alternate with quick lifted kicks and open elbows",
+    "fn_over_the_moon_loop": "tilted reaches and alternating knee lifts build to a deep side lean",
+    "fn_peligrosa_loop": "fast profile turns and knee drives with sharp alternating arm lines",
+    "fn_pink_pony_club_loop": "big traveling steps and flamboyant head-level arm flourishes",
+    "fn_point_and_strut_loop": "outward points alternate with a strutting knee pulse and hands at the torso",
+    "fn_pop_muzik_loop": "stiff side points, a deep bent-knee dip and overhead new-wave poses",
+    "fn_pop_n_lockdown_loop": "crisply locked shoulder-height reaches and a lightly rocking stance",
+    "fn_r_u_mine_loop": "forceful rock steps and jumps under broad arm swings and overhead shapes",
+    "fn_rain_check_loop": "high diagonal slashes and pitched shoulder hits with a quick knee lift",
+    "fn_ransom_loop": "repeated profile knee dips under tight rotating hand flicks",
+    "fn_ratatata_loop": "short right-left head-level strikes over a steady planted pulse",
+    "fn_rather_lie_loop": "body tilt and wide side step with shifting overhead hand accents",
+    "fn_rebellious_loop": "shoulder-level hits give way to isolated knee lifts and a deep drop",
+    "fn_rhyme_dust_loop": "high arm punches and quick bent-knee pivots over a house step",
+    "fn_riches_loop": "measured knee lifts with a high one-arm accent and low hand ticks",
+    "fn_roar_loop": "raised elbows and repeated knee lifts with full two-arm fans",
+    "fn_roll_call_loop": "driving high knees, braced elbows and long side-arm hits",
+    "fn_royals_loop": "backward knee leans and arcing shoulder-level and overhead gestures",
+    "fn_sao_paulo_loop": "compact side-to-side shuffles with alternating half-raised forearms",
+    "fn_shake_ah_loop": "big diagonal reaches transition into grounded weight shifts and side points",
+    "fn_shape_up_loop": "quick low side bend under a sequence of overhead and chest-high arm shapes",
+    "fn_shaq_shimmy_loop": "very small shoulder shimmies with almost still feet and low hanging hands",
+    "fn_she_bugging_whatchu_gonna_do_loop": "repeating high-knee step with loose arms and alternating shoulder leads",
+    "fn_show_ya_loop": "shoulder accents and occasional raised elbows over sprightly side steps",
+    "fn_side_step_loop": "repeated side step and knee lift set against compact horizontal arm hits",
+    "fn_skyward_loop": "small buoyant steps with outward shoulder flicks and a brief high hand frame",
+    "fn_smitten_loop": "hands lift above the head during a quick squat before playful arm spreads",
+    "fn_smooth_operator_loop": "smooth low side steps with bent elbows and understated wrist flicks",
+    "fn_smooth_slide_loop": "a smooth traveling shuffle with alternating straight and bent arms",
+    "fn_snapshot_swagger_loop": "short stop-and-pose steps and a held diagonal arm spread",
+    "fn_snoops_walk_loop": "relaxed stepping pulse with almost fixed arms at shoulder height",
+    "fn_snow_mix_loop": "buoyant cross-steps with elbows opening up and out",
+    "fn_soar_above_loop": "alternating long arm lines and energetic light-footed jumps",
+    "fn_social_climber_loop": "loose upright knee rock with occasional squared raised elbows",
+    "fn_somebody_that_i_used_to_know_loop": "small sways under angular shoulder gestures and a high two-handed pose",
+    "fn_song_2_loop": "high punches and big rock stances with a late jump",
+    "fn_spicy_start_loop": "bent-arm switches and small wide-knee dips with a side reach",
+    "fn_stargazing_loop": "knee pops and sharp outward arm accents interrupted by an overhead frame",
+    "fn_start_you_up_loop": "rock strut with big diagonal swings, knee bends and sudden kicks",
+    "fn_starting_prance_loop": "prancing knee lifts grow into long stepping reaches and open arms",
+    "fn_still_into_you_loop": "emphatic shoulder-height jabs and a high reach over quick side steps",
+    "fn_sucker_loop": "lifted elbows and a playful two-arm fan over bent-knee steps",
+    "fn_supermarket_loop": "loose head-level hand accents interrupted by a forward-leaning step",
+    "fn_swag_shuffle_loop": "repeating close cross-steps with compact horizontal arm pumps",
+    "fn_swag_surfin_loop": "low side leans with rolling shoulders and alternating open forearms",
+    "fn_sweet_step_loop": "light alternating knee lifts and soft rising hand flicks",
+    "fn_swing_my_way_loop": "old-school shoulder-height elbow hits and relaxed side steps",
+    "fn_syphers_strut_loop": "measured strut with controlled outward points and a double-elbow pose",
+    "fn_ta_ok_loop": "sharp face-level gestures and quick twisting steps over a steady pulse",
+    "fn_take_it_slow_loop": "long reaches trace overhead and sideways around a soft knee rock",
+    "fn_take_me_thru_dere_loop": "shoulder roll with low step taps and occasional one-arm head accents",
+    "fn_take_on_me_loop": "big side lunges and alternating hand-to-head poses with a high reach",
+    "fn_take_the_l_loop": "rapid alternating kicks and hops under a hand held at the forehead",
+    "fn_tangled_up_lokee_remix_loop": "fast electro-swing foot switches with arms opening horizontally",
+    "fn_taste_loop": "alternating arm flourishes frame the face and shoulders over side steps",
+    "fn_texas_primadonna_loop": "country-pop sway with short bent-arm gestures and easy weight changes",
+    "fn_thats_so_true_loop": "conversational elbow gestures and small knee bounces with a late reach",
+    "fn_the_largest_loop": "head-level hand accents switch into hip poses and a step-touch",
+    "fn_the_rakai_emote_loop": "alternating knee lifts with tight chest and shoulder hits",
+    "fn_the_squabble_loop": "rapid shuffling knee changes under folded, close-set arms",
+    "fn_the_tylil_dance_loop": "unhurried alternating heel lifts and side pivots with loose arms",
+    "fn_the_viper_loop": "repeating small hand accents grow into high diagonal reaches and a knee lift",
+    "fn_there_she_goes_loop": "soft side steps with outward hand flicks and a little kick",
+    "fn_tik_tok_loop": "sharp upper-body flicks build into deeper rocking knee bends",
+    "fn_timeless_loop": "quick alternating knee lifts and diagonally upward arm hits",
+    "fn_to_the_beat_loop": "stepping side to side with a hand-over-head accent and a wide arm fan",
+    "fn_too_sweet_loop": "alternating hand-to-head gestures and laid-back long side steps",
+    "fn_touch_loop": "compact hand hits open into playful wide side lunges and an arm spread",
+    "fn_touching_the_sky_loop": "quick heel lifts and outward arm accents build to a diagonal reach",
+    "fn_tribulations_loop": "angular disco-style arm fans and overhead gestures over compact steps",
+    "fn_two_loop": "big skipping steps and bent-arm punches with alternating kicked feet",
+    "fn_wake_me_up_loop": "raised arm positions and buoyant knee bends over a club-style step",
+    "fn_what_you_want_loop": "loose shoulder-level swings with wide stance changes and a knee pop",
+    "fn_where_is_my_husband_loop": "showy raised elbows, face frames and quick turned-in knee bends",
+    "fn_whiplash_loop": "precisely angled overhead reaches and outward hand strokes over bent knees",
+    "fn_woke_up_loop": "angular chest hits alternate with wide low steps and strong outward points",
+    "fn_x_loop": "cool rolling arm hits and controlled shoulder shifts over a measured step",
+    "fn_xo_only_if_you_say_yes_loop": "overhead and cheek-level hand shapes threaded through light side steps",
+    "fn_yes_baby_loop": "repeating low knee pulses with a single high overhead hand shape",
+    "fn_you_should_see_me_in_a_crown_loop": "wide low groove and aggressive shoulder hits with fast pivots",
+    "fn_bring_it_around_loop": "tight chest-height arm circles and a small bent-knee body sway",
+    "fn_bye_bye_bye_loop": "sharp puppet-arm snaps, chest pops and high overhead reaches over buoyant steps",
+    "fn_committed_loop": "playful cheek-level hand frames and quick alternating arm waves over bouncy side steps",
+    "fn_disco_surf_curse_loop": "wide overhead two-arm raises, horizontal arm spreads and loose upright bounces",
+    "fn_feel_it_loop": "smooth shoulder-height hand sways that lift into a weightless mid-air float and gentle landing",
+    "fn_groove_destroyer_loop": "wide low disco stances, sweeping diagonal reaches and an energetic overhead leap",
+    "fn_heartbreak_shuffle_loop": "jaunty upright shuffle steps with crisp shoulder-level accents and a quick quarter-turn pivot",
+    "fn_moongazer_loop": "fast high-reaching arm sweeps, lively side kicks and a quick mid-loop spin",
+    "fn_beggin_loop": "dramatic kneeling shuffle in place with raised pleading hands and steady bobbing knees",
+    "fn_distraction_dance_loop": "perky elbow pumps and a compact side-to-side bounce",
+    "fn_im_a_mystery_loop": "crossing steps, alternating reaches and shoulder rolls",
+    "fn_signature_shuffle_loop": "diagonal arm flourishes, overhead reaches and shuffle footwork",
+    "fn_boogie_down_loop": "fast alternating disco arms and springy side steps",
+    "fn_hula_loop": "soft hip sways and sweeping hula hands",
+    "fn_true_heart_loop": "playful hand poses and bright overhead idol gestures",
+    "fn_breakdown_loop": "low hip-hop steps with sharp crossed arms and forward pushes",
+    "fn_disco_fever_loop": "disco points, arm circles and upright steps",
+    "fn_squat_kick_loop": "alternating low Cossack kicks and a rolling drop",
+    "fn_fresh_loop": "loose swinging arms and a bouncy side-to-side groove",
+    "fn_reanimated_loop": "zombie reaches, a deep forward fold and loose staccato arm gestures",
+    "fn_breakin_loop": "upright opening into a series of inverted breakdance spins",
+    "fn_daydream_loop": "big overhead waves and alternating dips",
+    "fn_free_flow_loop": "relaxed hip-hop footwork with shoulder hits and open arms",
+    "fn_breakneck_loop": "fast handstands, floor sweeps and a spinning recovery",
+    "fn_surfin_bird_loop": "rapid little hops with overhead and flapping arms",
+    "fn_flashback_breakdown_loop": "long retro phrase with arm hits, spins and step changes",
+    "fn_pay_it_off_loop": "confident hip leans with posed hands and shoulder accents",
+    "fn_sweet_shot_loop": "quick hand gestures, arm extensions and lively bounces",
+    "fn_vibrant_vibin_loop": "alternating forearm waves and pulsing upright footwork",
+    "fn_buckle_up_loop": "compact line-dance steps and alternating forearm pumps",
+    "fn_bhangra_boogie_loop": "raised hands, alternating knee lifts and quick bhangra bounces",
+    "fn_bold_stance_loop": "low sideways groove with broad opposing arm swings",
+    "fn_freemix_loop": "quick steps under open and crossed retro arm patterns",
+    "fn_jitterbug_loop": "springy swing kicks and high alternating arms",
+    "fn_work_it_loop": "upright hip-hop groove with a turn into a deep drop",
+    "fn_billy_bounce_loop": "repeating lateral bobs and loose alternating hand accents",
+    "fn_lavish_loop": "expressive hand poses with quick steps and diagonal reaches",
+    "fn_deep_end_loop": "playful swimming strokes while stepping in place",
+    "fn_switchstep_loop": "quick alternating steps with one elbow up",
+    "fn_dream_feet_loop": "side-to-side footwork alternating with upright breaks",
+    "fn_showstopper_loop": "strong hip shifts and broad showy arm accents",
+    "fn_headbanger_loop": "repeated head drops over a wide braced stance",
+    "fn_running_man_loop": "running-in-place steps and a relaxed alternating arm swing",
+    "fn_infinite_dab_loop": "one right and one left dab with two hip dips per loop",
+    "fn_living_large_loop": "confident upright bounces with loose hands and wide gestures",
+    "fn_pumpernickel_loop": "rapid bounces and exaggerated wrist-led arm gestures",
+    "fn_twist_loop": "repeating hip twists with short bent-arm pulses",
+    "fn_swipe_it_loop": "side steps and abrupt cross-body swipes",
+    "fn_hype_loop": "fast single-arm pumps with a lifted knee and springy landings",
+    "fn_tidy_loop": "compact brush-off gestures with a laid-back sway",
+    "fn_wiggle_loop": "repeating shoulder and hip wiggles with loose elbows",
+    "fn_flapper_loop": "charleston-style kicks and alternating arm sweeps",
+    "fn_jubilation_loop": "overhead victory arms with small excited jumps",
+    "fn_pirouette_loop": "upright ballet turns with one raised knee and staged arm positions",
+    "fn_get_griddy_loop": "alternating heel steps, forward bounces and hands raised to the face",
+    "fn_electro_swing_loop": "springy kicks and broad, alternating swing arms",
+    "fn_conga_loop": "alternating conga steps on the spot with diagonal arm reaches",
+    "fn_scenario_loop": "K-pop routine with side sways, arm waves and a raised-arm point",
+    "fn_celebrate_me_loop": "arms-up celebration with overhead hand flourishes and hip sways",
+    "fn_say_so_loop": "the Say So routine: hand rolls, hip pops and a forward body lean",
+    "fn_rambunctious_loop": "wild arm flails with stomping side lunges",
+    "fn_fanciful_loop": "aerobic-style arm swings and leg kicks",
+    "fn_pick_it_up_loop": "running-man-style steps with alternating arm pumps",
+    "fn_freestylin_loop": "freestyle hip-hop footwork with arm waves",
+    "fn_knee_slapper_loop": "country hoedown knee slaps and heel kicks",
+    "fn_slick_loop": "jazz-hands showtime steps with spins",
+    "fn_i_aint_afraid_loop": "Ghostbusters strut with pointing and fist pumps",
+    "fn_scouse_stepper_loop": "Scouse shuffle stepping with arm swings",
+    "fn_crazy_feet_loop": "fast shuffling footwork with arms waving overhead",
+    "fn_get_funky_loop": "funky side steps with arm sweeps and disco points",
+    "fn_dab_loop": "a single sharp dab and back",
+    "fn_the_worm_loop": "drops to the floor and does the worm on the spot",
+    "fn_the_robot_loop": "stiff robotic arm moves and locking turns",
+    "fn_go_mufasa_loop": "bouncy steps with raised, swaying arms",
+    "fn_hips_dont_lie_loop": "rhythmic hip sways and shimmies with expressive arm waves",
+    "fn_miku_miku_ni_shite_ageru_loop": "idol bounce with bright arm waves and energetic side steps",
+    "fn_pinky_up_loop": "attitude-heavy hip-hop groove with pinky-up gestures and body rolls",
+    "fn_redred_loop": "high-energy hip-hop choreography with sharp arm hits and footwork",
+    "fn_she_did_it_again_loop": "pop-diva choreography with crisp hip pops and hair-flip accents",
+    "fn_what_you_saying_loop": "relaxed bounce with rhythmic shoulder pops and expressive hand gestures",
+    "fn_xo_tour_llif3_loop": "trap rock bounce with heavy head nods and rhythmic arm swings",
+    "fn_ask_me_loop": "upbeat pop groove with snappy arm gestures and side-to-side steps",
+    "fn_bim_bam_boom_loop": "playful pop dance with finger points, hops, and snappy arm swings",
+    "fn_blinding_lights_loop": "80s synthwave footwork with quick side steps and rhythmic arm pumps",
+    "fn_bounce_wit_it_loop": "bouncy hip-hop groove with knee dips and rhythmic shoulder rolls",
+    "fn_boys_a_liar_loop": "lighthearted TikTok-style pop bounce with cute hand accents",
+    "fn_copines_loop": "smooth Afro-pop hip sway with fluid arm waves",
+    "fn_crazyboy_loop": "fast street-dance footwork with sharp torso pops and arm cuts",
+    "fn_dance_monkey_loop": "quirky rhythmic bounce with dramatic arm swings and knee bends",
+    "fn_dirtbike_challenge_loop": "handlebars-revving groove with leaning steps and playful bounce",
+    "fn_dynamic_shuffle_loop": "fast cutting-shapes shuffle with crisp foot slides and arm balance",
+    "fn_fast_feet_loop": "rapid toe-heel footwork with pumping arms and light hops",
+    "fn_fishin_loop": "playful reeling-in motions paired with bouncy side steps",
+    "fn_get_gone_loop": "smooth hip-hop sway with sweeping arm waves and rhythmic steps",
+    "fn_gloss_loop": "confident pop-sass routine with hand flicks and hip accents",
+    "fn_goated_loop": "confident hip-hop bounce with chest pops and emphatic gestures",
+    "fn_gunslinger_smokeshow_loop": "western-swagger choreography with finger-gun flourishes and stomps",
+    "fn_hang_loose_celebration_loop": "cheerful shaka-hand sway with laid-back bouncy steps",
+    "fn_head_banger_loop": "intense rhythmic headbanging with heavy shoulder drive",
+    "fn_hooray_loop": "celebratory arm raises with joyful hops and side sways",
+    "fn_i_like_to_move_it_loop": "energetic 90s Eurodance bounce with wide hip sways and arm pumps",
+    "fn_in_da_party_loop": "party hip-hop bounce with upbeat shoulder dips and footwork",
+    "fn_jump_around_loop": "90s hip-hop pogo jumps with high energy and pumping fists",
+    "fn_lazer_blast_loop": "EDM rave bounce with sweeping laser-beam arm points",
+    "fn_leave_the_door_open_loop": "silky 70s R&B slow groove with smooth glides and crooner gestures",
+    "fn_marsh_walk_loop": "bouncy EDM festival shuffle with upbeat hops and arm swings",
+    "fn_monster_mash_loop": "campy monster-claw stomp and sway with classic retro bounce",
+    "fn_night_out_loop": "club-ready disco-funk groove with smooth steps and arm rolls",
+    "fn_ninja_style_loop": "high-energy hype dance with snappy arms and rapid footwork",
+    "fn_onda_onda_loop": "lively Brazilian-pop wave groove with rhythmic hip rolls",
+    "fn_out_west_loop": "viral hip-hop routine with shoulder dips and rhythmic hand slides",
+    "fn_poki_loop": "cute bubbly pop sway with cheerful gestures and light hops",
+    "fn_pump_up_the_jam_loop": "90s house-dance groove with pumping arms and classic club steps",
+    "fn_real_slim_shady_loop": "cheeky 2000s hip-hop bounce with expressive hand gestures",
+    "fn_roller_vibes_loop": "smooth roller-disco glide with swaying hips and flowing arms",
+    "fn_run_it_down_loop": "driving hip-hop groove with sharp arm punches and rhythmic steps",
+    "fn_rushin_around_loop": "lively Cossack-inspired kicks and claps with upbeat folk bounce",
+    "fn_shout_loop": "classic party rock-and-roll shimmy with low dips and big arm raises",
+    "fn_side_shuffle_loop": "crisp lateral shuffle steps with rhythmic arm swings",
+    "fn_slide_stride_loop": "smooth sliding footwork with breezy arm sweeps",
+    "fn_smeeze_loop": "Bay Area slinky shoulder-and-hip groove with playful lean",
+    "fn_squash_stretch_loop": "rubber-hose cartoon bounce with exaggerated knee bends and arm swings",
+    "fn_start_it_up_loop": "upbeat hip-hop groove with driving shoulder pops and footwork",
+    "fn_the_airplane_loop": "arms-out airplane banking sway with playful gliding steps",
+    "fn_the_dance_laroi_loop": "modern pop-rap groove with fluid arm waves and bouncy footwork",
+    "fn_the_flow_loop": "smooth rhythmic hip-hop flow with crisp torso isolations",
+    "fn_the_pollo_dance_loop": "playful chicken-wing flap and hop routine",
+    "fn_the_quick_style_loop": "tight precision urban choreography with sharp hits and syncopated steps",
+    "fn_triumphant_loop": "victorious fist-pumping groove with energetic bounce",
+    "fn_wanna_see_me_loop": "playful upbeat pop dance with snappy arm flourishes",
+    "fn_without_you_loop": "emotional mid-tempo pop sway with expressive sweeping arms",
+    "fn_youre_a_winner_loop": "cheerful celebratory victory bounce with upbeat arm waves",
+    "fn_air_shredder_loop": "air guitar strums with a rocking lean and head bob, picking hand thrown up high",
+    "fn_whys_this_dealer_loop": "stands still and snaps tall and thin, then short and wide, every beat, leaning side to side like the stretching car meme"
+  },
+  "dance_bpm": {
+    "fn_stride_loop": 115.7,
+    "_note": "Bounce tempo for dances score_data.py's hip detector misreads (the Fortnite ones drift, so it finds the loop, not the bounce): the emote's song tempo where known, else the stronger of the drift-removed hip bounce and whole-body motion rhythm.",
+    "fn_build_up_loop": 89.6,
+    "fn_chicken_wing_it_loop": 68,
+    "fn_criss_cross_loop": 98.7,
+    "fn_crossbounce_loop": 64.1,
+    "fn_dont_start_now_loop": 124,
+    "fn_everybody_loves_me_loop": 82.8,
+    "fn_feel_the_flow_loop": 108.5,
+    "fn_freedom_wheels_loop": 106,
+    "fn_frolic_loop": 79.5,
+    "fn_gangnam_style_loop": 132,
+    "fn_hit_it_loop": 82.7,
+    "fn_im_diamond_loop": 59.8,
+    "fn_its_dynamite_loop": 114,
+    "fn_jabba_switchway_loop": 64.9,
+    "fn_jiggle_jiggle_loop": 101.5,
+    "fn_leilt_elmor_loop": 70,
+    "fn_lunar_party_loop": 124.7,
+    "fn_made_you_look_loop": 145,
+    "fn_maximum_bounce_loop": 85.3,
+    "fn_never_gonna_loop": 113,
+    "fn_orange_justice_loop": 76.4,
+    "fn_popular_vibe_loop": 99,
+    "fn_pull_up_loop": 59,
+    "fn_pump_me_up_loop": 64.8,
+    "fn_rollie_loop": 74.7,
+    "fn_savage_loop": 67.5,
+    "fn_socks_loop": 68.5,
+    "fn_starlit_loop": 77,
+    "fn_steady_loop": 65,
+    "fn_stuck_loop": 86,
+    "fn_the_macarena_loop": 103,
+    "fn_the_renegade_loop": 80,
+    "fn_the_spark_loop": 188.2,
+    "fn_toosie_slide_loop": 81,
+    "fn_tootsee_loop": 67.7,
+    "fn_wake_up_loop": 71.8,
+    "fn_walkin_pretty_loop": 84,
+    "fn_wind_up_loop": 102.1,
+    "fn_miku_live_loop": 127.4,
+    "fn_its_a_vibe_xiv_loop": 90,
+    "fn_please_please_please_loop": 107,
+    "fn_smooth_moves_loop": 100,
+    "fn_deep_explorer_loop": 150,
+    "fn_lover_girl_loop": 88.2,
+    "fn_eagle_loop": 103.3,
+    "fn_no_cure_loop": 117.6,
+    "fn_fireball_loop": 123,
+    "fn_passinho_do_jamal_loop": 90.1,
+    "fn_scuba_juke_loop": 164.6,
+    "fn_sugar_on_my_tongue_loop": 126,
+    "fn_childlike_things_loop": 122,
+    "fn_shake_it_loop": 150.4,
+    "fn_humble_loop": 74.6,
+    "fn_shimmy_wiggle_loop": 130.1,
+    "fn_birdbrain_loop": 160.2,
+    "fn_luxe_fit_loop": 115,
+    "fn_push_2_start_loop": 93.9,
+    "fn_bubblegum_loop": 118.5,
+    "fn_bubblegum_2_loop": 157.1,
+    "fn_dare_loop": 120,
+    "fn_floss_loop": 112.5,
+    "fn_forget_me_not_loop": 112.9,
+    "fn_hey_mama_loop": 109.3,
+    "fn_victory_dance_70_loop": 95.3,
+    "fn_roll_n_rock_loop": 112,
+    "fn_specialist_loop": 112,
+    "fn_toothless_dance_loop": 118.7,
+    "fn_victory_dance_114_loop": 112.5,
+    "fn_victory_dance_122_loop": 120,
+    "fn_victory_dance_132_loop": 111.5,
+    "fn_victory_dance_135_loop": 80.7,
+    "fn_hype_boy_1_loop": 112.3,
+    "fn_hype_boy_2_loop": 112.5,
+    "fn_whiplash_1_loop": 110,
+    "fn_whiplash_2_loop": 110.3,
+    "fn_supernova_1_loop": 120,
+    "fn_supernova_2_loop": 120,
+    "fn_omg_loop": 111,
+    "fn_poppy_loop": 110,
+    "fn_toca_dance_loop": 126.3,
+    "fn_ograyrei_twerk_loop": 130.9,
+    "fn_dancing_maraschino_step_loop": 148.5,
+    "fn_dancing_loop": 74.1,
+    "fn_hip_hop_dancing_loop": 135.8,
+    "fn_hip_hop_dancing_2_loop": 104.6,
+    "fn_locking_hip_hop_dance_loop": 117.1,
+    "fn_rumba_dancing_loop": 101.4,
+    "fn_samba_dancing_loop": 109.1,
+    "fn_shuffling_loop": 128,
+    "fn_silly_dancing_loop": 125.2,
+    "fn_swing_dancing_loop": 106.9,
+    "fn_thriller_part_3_loop": 116.9,
+    "fn_bibbidiba_loop": 117.5,
+    "fn_woman_loop": 107.9,
+    "fn_wotagei_windmill_loop": 140,
+    "fn_wotagei_oad_loop": 160,
+    "fn_wotagei_romance_loop": 165,
+    "fn_wotagei_rosario_loop": 170,
+    "fn_torture_dance_loop": 107,
+    "fn_low_cortisol_loop": 128,
+    "fn_bye_bye_bye_loop": 86.7,
+    "fn_committed_loop": 77,
+    "fn_disco_surf_curse_loop": 87,
+    "fn_feel_it_loop": 121,
+    "fn_groove_destroyer_loop": 118,
+    "fn_heartbreak_shuffle_loop": 116.6,
+    "fn_moongazer_loop": 163.6,
+    "fn_beggin_loop": 129.7,
+    "fn_distraction_dance_loop": 131.7,
+    "fn_im_a_mystery_loop": 115.6,
+    "fn_signature_shuffle_loop": 120.5,
+    "fn_boogie_down_loop": 109.9,
+    "fn_hula_loop": 100.5,
+    "fn_true_heart_loop": 125.8,
+    "fn_breakdown_loop": 116.1,
+    "fn_disco_fever_loop": 124.1,
+    "fn_squat_kick_loop": 124.1,
+    "fn_fresh_loop": 95.4,
+    "fn_reanimated_loop": 100.7,
+    "fn_breakin_loop": 115.7,
+    "fn_daydream_loop": 100.3,
+    "fn_free_flow_loop": 122,
+    "fn_breakneck_loop": 116.6,
+    "fn_surfin_bird_loop": 199.1,
+    "fn_flashback_breakdown_loop": 127.4,
+    "fn_pay_it_off_loop": 77.6,
+    "fn_sweet_shot_loop": 130.3,
+    "fn_vibrant_vibin_loop": 120.3,
+    "fn_buckle_up_loop": 81.8,
+    "fn_bhangra_boogie_loop": 177.8,
+    "fn_bold_stance_loop": 127.4,
+    "fn_freemix_loop": 121.5,
+    "fn_jitterbug_loop": 112.5,
+    "fn_work_it_loop": 110.5,
+    "fn_billy_bounce_loop": 171.4,
+    "fn_lavish_loop": 102.9,
+    "fn_deep_end_loop": 78.7,
+    "fn_switchstep_loop": 130.9,
+    "fn_dream_feet_loop": 156.5,
+    "fn_showstopper_loop": 130.3,
+    "fn_headbanger_loop": 150.8,
+    "fn_running_man_loop": 129.3,
+    "fn_infinite_dab_loop": 124.1,
+    "fn_living_large_loop": 117.1,
+    "fn_pumpernickel_loop": 137.1,
+    "fn_twist_loop": 175.1,
+    "fn_swipe_it_loop": 139.8,
+    "fn_hype_loop": 137.1,
+    "fn_tidy_loop": 92.7,
+    "fn_wiggle_loop": 151.6,
+    "fn_flapper_loop": 133.3,
+    "fn_jubilation_loop": 82.8,
+    "fn_pirouette_loop": 83.9,
+    "fn_get_griddy_loop": 159.1,
+    "fn_electro_swing_loop": 120.5,
+    "fn_conga_loop": 114.9,
+    "fn_scenario_loop": 118.5,
+    "fn_celebrate_me_loop": 97.3,
+    "fn_say_so_loop": 111,
+    "fn_rambunctious_loop": 132.1,
+    "fn_fanciful_loop": 136.7,
+    "fn_pick_it_up_loop": 156.5,
+    "fn_freestylin_loop": 173.3,
+    "fn_knee_slapper_loop": 138.9,
+    "fn_slick_loop": 128,
+    "fn_i_aint_afraid_loop": 115.7,
+    "fn_scouse_stepper_loop": 144.4,
+    "fn_crazy_feet_loop": 92,
+    "fn_get_funky_loop": 112.1,
+    "fn_dab_loop": 92,
+    "fn_the_worm_loop": 105.9,
+    "fn_the_robot_loop": 110,
+    "fn_go_mufasa_loop": 127.4,
+    "fn_100_pure_love_loop": 158.1,
+    "fn_12_to_12_loop": 123.6,
+    "fn_15_minutes_loop": 127.7,
+    "fn_6_foot_7_foot_loop": 160.4,
+    "fn_a_bar_song_loop": 80.9,
+    "fn_a_tear_in_space_airlock_loop": 93.8,
+    "fn_agora_hills_loop": 70.8,
+    "fn_all_about_that_bass_loop": 134.6,
+    "fn_all_i_want_for_christmas_is_you_loop": 150.3,
+    "fn_all_red_loop": 70.9,
+    "fn_ambitious_loop": 103.6,
+    "fn_aperture_loop": 128.0,
+    "fn_apt_loop": 148.8,
+    "fn_assumptions_loop": 87.8,
+    "fn_atmosphere_loop": 125.2,
+    "fn_attraction_loop": 130.4,
+    "fn_back_on_74_loop": 72.7,
+    "fn_baile_inolvidable_loop": 90.0,
+    "fn_barbaras_rhabarberbar_loop": 115.2,
+    "fn_bb_belt_loop": 137.1,
+    "fn_bed_chem_loop": 107.1,
+    "fn_bend_back_loop": 99.0,
+    "fn_bet_loop": 124.1,
+    "fn_big_feeling_loop": 71.6,
+    "fn_billie_jean_loop": 114.6,
+    "fn_bittersweet_loop": 110.3,
+    "fn_bizcochito_loop": 117.1,
+    "fn_blah_blah_blah_loop": 131.5,
+    "fn_bodies_loop": 136.5,
+    "fn_bood_up_groove_loop": 112.9,
+    "fn_boom_boom_bass_loop": 119.5,
+    "fn_bouncy_loop": 132.7,
+    "fn_bratty_loop": 126.3,
+    "fn_brokenhearted_loop": 132.1,
+    "fn_buddy_holly_loop": 120.5,
+    "fn_buzzin_loop": 78.0,
+    "fn_cairo_loop": 115.2,
+    "fn_california_love_loop": 91.5,
+    "fn_cant_get_enough_loop": 104.3,
+    "fn_carefree_loop": 71.8,
+    "fn_challenge_loop": 116.1,
+    "fn_classy_loop": 136.5,
+    "fn_come_inside_of_my_heart_loop": 98.1,
+    "fn_come_n_go_loop": 71.6,
+    "fn_criminals_loop": 135.1,
+    "fn_da_dip_loop": 132.1,
+    "fn_dancin_domino_loop": 75.4,
+    "fn_denial_is_a_river_loop": 92.9,
+    "fn_desirable_loop": 72.9,
+    "fn_destroy_me_loop": 121.0,
+    "fn_diet_pepsi_loop": 93.5,
+    "fn_dimensional_loop": 81.8,
+    "fn_down_loop": 123.1,
+    "fn_dracula_loop": 73.0,
+    "fn_dreamy_keys_loop": 115.7,
+    "fn_dust_your_boots_off_loop": 107.1,
+    "fn_earthquake_loop": 126.9,
+    "fn_electro_shuffle_loop": 114.3,
+    "fn_empty_out_your_pockets_loop": 115.0,
+    "fn_entranced_loop": 125.2,
+    "fn_fame_is_a_gun_loop": 138.1,
+    "fn_fantasy_faceoff_loop": 122.0,
+    "fn_fashion_loop": 154.8,
+    "fn_fast_flex_loop": 105.5,
+    "fn_fast_slow_disco_loop": 114.1,
+    "fn_feelin_royal_loop": 72.5,
+    "fn_futw_loop": 71.5,
+    "fn_ggum_loop": 123.1,
+    "fn_go_live_loop": 111.0,
+    "fn_go_loop": 75.1,
+    "fn_good_4_u_loop": 165.9,
+    "fn_good_luck_babe_loop": 115.7,
+    "fn_groove_out_loop": 131.8,
+    "fn_haute_couture_loop": 84.4,
+    "fn_havana_loop": 104.7,
+    "fn_hell_again_loop": 134.9,
+    "fn_im_so_atl_loop": 154.8,
+    "fn_in_ha_mood_loop": 140.5,
+    "fn_interstellar_bass_loop": 128.6,
+    "fn_its_ok_im_ok_loop": 86.4,
+    "fn_its_true_loop": 130.3,
+    "fn_jt_coming_loop": 82.8,
+    "fn_just_a_girl_loop": 107.9,
+    "fn_just_dance_2_loop": 126.9,
+    "fn_keep_me_satisfied_loop": 120.0,
+    "fn_larger_than_life_loop": 101.8,
+    "fn_latata_loop": 137.5,
+    "fn_lets_get_it_started_loop": 105.1,
+    "fn_lets_go_back_loop": 89.3,
+    "fn_liar_loop": 85.7,
+    "fn_lighter_loop": 105.1,
+    "fn_like_jennie_loop": 130.3,
+    "fn_lollipop_loop": 149.3,
+    "fn_looking_good_loop": 77.4,
+    "fn_lush_life_loop": 99.1,
+    "fn_make_some_waves_loop": 128.6,
+    "fn_malamente_cap_1_augurio_loop": 97.3,
+    "fn_man_i_need_loop": 120.0,
+    "fn_manchild_loop": 72.7,
+    "fn_mantra_loop": 117.1,
+    "fn_maps_loop": 118.3,
+    "fn_midnight_sun_loop": 94.5,
+    "fn_miku_miku_beam_loop": 96.0,
+    "fn_mind_reader_loop": 112.9,
+    "fn_mine_loop": 115.0,
+    "fn_mona_lisa_loop": 139.5,
+    "fn_moonlit_mystery_loop": 128.0,
+    "fn_move_adapted_loop": 129.7,
+    "fn_mr_brightside_loop": 150.0,
+    "fn_neva_play_loop": 80.0,
+    "fn_new_woman_loop": 76.3,
+    "fn_no_money_loop": 125.2,
+    "fn_nuthin_but_a_g_thang_loop": 94.4,
+    "fn_oh_shhh_loop": 144.0,
+    "fn_oki_doki_loop": 100.7,
+    "fn_omote_loop": 85.0,
+    "fn_outlaw_loop": 104.0,
+    "fn_over_the_moon_loop": 100.7,
+    "fn_pink_pony_club_loop": 107.1,
+    "fn_point_and_strut_loop": 129.7,
+    "fn_pop_muzik_loop": 108.9,
+    "fn_pop_n_lockdown_loop": 91.1,
+    "fn_rather_lie_loop": 132.7,
+    "fn_rebellious_loop": 94.1,
+    "fn_riches_loop": 127.2,
+    "fn_roar_loop": 90.6,
+    "fn_roll_call_loop": 137.5,
+    "fn_royals_loop": 85.2,
+    "fn_sao_paulo_loop": 128.8,
+    "fn_scrubbed_loop": 134.6,
+    "fn_shape_up_loop": 110.8,
+    "fn_shaq_shimmy_loop": 90.3,
+    "fn_show_ya_loop": 105.1,
+    "fn_side_step_loop": 126.9,
+    "fn_skyward_loop": 135.6,
+    "fn_smitten_loop": 71.6,
+    "fn_smooth_operator_loop": 117.1,
+    "fn_smooth_slide_loop": 88.9,
+    "fn_snapshot_swagger_loop": 112.1,
+    "fn_snoops_walk_loop": 92.9,
+    "fn_snow_mix_loop": 87.8,
+    "fn_soar_above_loop": 154.8,
+    "fn_social_climber_loop": 129.2,
+    "fn_somebody_that_i_used_to_know_loop": 128.6,
+    "fn_spicy_start_loop": 139.8,
+    "fn_start_you_up_loop": 137.8,
+    "fn_starting_prance_loop": 81.6,
+    "fn_still_into_you_loop": 136.5,
+    "fn_sucker_loop": 134.6,
+    "fn_supermarket_loop": 130.6,
+    "fn_swag_shuffle_loop": 70.9,
+    "fn_swag_surfin_loop": 71.3,
+    "fn_sweet_step_loop": 155.7,
+    "fn_swing_my_way_loop": 139.8,
+    "fn_ta_ok_loop": 129.2,
+    "fn_take_it_slow_loop": 101.4,
+    "fn_take_me_thru_dere_loop": 133.3,
+    "fn_take_on_me_loop": 168.4,
+    "fn_tangled_up_lokee_remix_loop": 126.0,
+    "fn_taste_loop": 113.1,
+    "fn_the_largest_loop": 132.1,
+    "fn_tik_tok_loop": 122.0,
+    "fn_to_the_beat_loop": 137.8,
+    "fn_touch_loop": 83.2,
+    "fn_wake_me_up_loop": 125.9,
+    "fn_watch_me_loop": 141.6,
+    "fn_where_is_my_husband_loop": 72.4,
+    "fn_whiplash_loop": 121.0,
+    "fn_woke_up_loop": 148.1,
+    "fn_x_loop": 71.1,
+    "fn_xo_only_if_you_say_yes_loop": 72.7,
+    "fn_you_should_see_me_in_a_crown_loop": 151.3,
+    "anm_min_stage_cir_type00_03_501_loop": 85,
+    "fn_hips_dont_lie_loop": 100,
+    "fn_air_shredder_loop": 135.8,
+    "fn_whys_this_dealer_loop": 135
+  }
+}

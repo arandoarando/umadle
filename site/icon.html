@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>uma3d app icon</title>
+<style>
+  body { margin: 16px; font: 14px system-ui, sans-serif; background: #fff; }
+  #out { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  #out figure { margin: 0; font-size: 11px; text-align: center; }
+  #out img { display: block; border-radius: 8px; }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+<div id="status">Loading...</div>
+<div id="out"></div>
+<script type="module">
+// Dev-only page (not deployed) that renders the art for the installed app's icon: an uma mid-dance
+// next to the home screen's jukebox, on the stage's pink wash, square. tools/app_icon.py then adds
+// the music notes and cuts the icon sizes (icons/app-*.png). Open it from the local server:
+//   ?sheet             a contact sheet of dance moments to choose from (DANCES x TIMES below)
+//   ?dance=<anim>&t=<seconds>  that moment at full size, saved as thumbs/_icon-art.webp
+//   &model=<model>     the uma (default Daiwa Scarlet, as on the share card)
+//   &half=<metres>     half the square's height (0.8; 1.05 for the maskable icon's safe zone)
+//   &out=<name>        save as thumbs/<name>.webp instead (tools/app_icon.py reads _icon-art and _icon-art-maskable)
+import * as THREE from "three";
+import { GLTFLoader } from "./vendor/three/GLTFLoader.js";
+import { addOutline, loadUmac, prepareJukebox, prepareModel } from "./umac.js";
+
+const params = new URLSearchParams(location.search);
+const MODEL = params.get("model") ?? "1009 Daiwa Scarlet - Tracen Academy Uniform (Summer)";
+const DANCES = ["anm_min_eve_type00_music01_loop", "anm_min_eve_type00_music03_loop", "anm_min_eve_type00_music05_loop",
+                "anm_min_eve_type00_music07_loop", "anm_min_eve_type00_dance05_loop", "anm_min_eve_type00_dance11_loop"];
+const TIMES = [0.4, 1.1, 1.8, 2.5, 3.2, 3.9];
+const status = document.getElementById("status"), out = document.getElementById("out");
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, stencil: true });
+renderer.setPixelRatio(1);
+const scene = new THREE.Scene();
+// The stage's light wash (--wash-top / --wash-bottom), a little richer so it reads on a home screen.
+{
+  const c = Object.assign(document.createElement("canvas"), { width: 4, height: 256 });
+  const g = c.getContext("2d"), wash = g.createLinearGradient(0, 0, 0, 256);
+  wash.addColorStop(0, "#fff3f8");
+  wash.addColorStop(1, "#ffd3e6");
+  g.fillStyle = wash;
+  g.fillRect(0, 0, 4, 256);
+  scene.background = new THREE.CanvasTexture(c);
+  scene.background.colorSpace = THREE.SRGBColorSpace;
+}
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
+const loader = new GLTFLoader();
+
+// The jukebox as on the page (index.html), lamps pink.
+const jukeboxModel = (await loader.loadAsync("props/jukebox.glb")).scene;
+prepareJukebox(jukeboxModel, 5);
+addOutline(jukeboxModel);
+const jukebox = new THREE.Group().add(jukeboxModel);
+jukebox.position.set(-0.6, 0, -0.35);
+jukebox.rotation.y = THREE.MathUtils.degToRad(28);
+jukebox.scale.setScalar(0.66);
+scene.add(jukebox);
+const popIn = new THREE.AnimationMixer(jukeboxModel); // its pop-in, run to the end: where it rests
+const pop = popIn.clipAction(await loadUmac("props/jukebox_in.umac"));
+pop.setLoop(THREE.LoopOnce).clampWhenFinished = true;
+pop.play();
+popIn.update(10);
+
+// Her soft blob shadow, as on the page.
+{
+  const c = Object.assign(document.createElement("canvas"), { width: 128, height: 128 });
+  const g = c.getContext("2d"), grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grad.addColorStop(0, "#c4c4c4");
+  grad.addColorStop(1, "#fff");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 128, 128);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.36), new THREE.MeshBasicMaterial({
+    map: new THREE.CanvasTexture(c), blending: THREE.MultiplyBlending, premultipliedAlpha: true, transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.position.y = 0.002;
+  scene.add(shadow);
+}
+
+const uma = addOutline(prepareModel((await loader.loadAsync(`models/${encodeURIComponent(MODEL)}.glb`)).scene));
+uma.rotation.y = THREE.MathUtils.degToRad(-12); // a touch toward the jukebox
+scene.add(uma);
+const mixer = new THREE.AnimationMixer(uma);
+const clips = {};
+async function pose(dance, t) {
+  clips[dance] ??= await loadUmac(`anims/${dance}.umac`);
+  mixer.stopAllAction();
+  mixer.clipAction(clips[dance]).play();
+  mixer.setTime(t);
+  uma.userData.updateFace();
+  uma.updateMatrixWorld(true);
+}
+
+// Framed square on the two of them, with room round the edge for an adaptive icon's mask.
+const CENTER = new THREE.Vector3(-0.3, 0.6, 0), HALF = +params.get("half") || 0.8;
+camera.position.copy(CENTER).add(new THREE.Vector3(0, 0.05, 1).normalize().multiplyScalar(HALF / Math.tan(THREE.MathUtils.degToRad(15))));
+camera.lookAt(CENTER);
+
+async function snap(size, type = "image/png") {
+  renderer.setSize(size, size, false);
+  renderer.render(scene, camera);
+  return new Promise(r => renderer.domElement.toBlob(r, type, 1));
+}
+const show = (blob, label, px) => out.append(Object.assign(document.createElement("figure"), {
+  innerHTML: `<img width="${px}" height="${px}" src="${URL.createObjectURL(blob)}"><figcaption>${label}</figcaption>` }));
+
+if (params.has("sheet")) {
+  for (const dance of DANCES) for (const t of TIMES) {
+    await pose(dance, t);
+    show(await snap(256), `${dance.replace("anm_min_eve_type00_", "")} ${t}`, 160);
+  }
+  status.textContent = "Done: pick one, then open ?dance=<anim>&t=<seconds>";
+} else {
+  const dance = params.get("dance") ?? "anm_min_eve_type00_music05_loop", t = +(params.get("t") ?? 0.4);
+  await pose(dance, t);
+  const blob = await snap(1024, "image/webp"); // quality 1: lossless
+  show(blob, `${dance} ${t}`, 512);
+  const name = `thumbs/${params.get("out") ?? "_icon-art"}.webp`;
+  const res = await fetch(name, { method: "PUT", body: blob });
+  status.textContent = res.ok ? `Saved ${name}` : `Saving failed: ${res.status}`;
+}
+</script>
+</body>
+</html>

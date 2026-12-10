@@ -1,0 +1,33 @@
+[package]
+name = "umadle"
+version = "0.1.0"
+description = "Umadle free mode, with your own music"
+edition = "2021"
+rust-version = "1.92"
+
+[lib]
+name = "umadle_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[features]
+# Set for release builds (cargo tauri build does it): embeds dist-core instead of reading site/.
+custom-protocol = ["tauri/custom-protocol"]
+
+[dependencies]
+tauri = { version = "2.13", features = [] }
+tauri-plugin-dialog = "2"
+umadle-audio = { path = "../audio" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rayon = "1"
+walkdir = "2"
+lofty = "0.22"
+base64 = "0.22"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-webpki-roots", "http2"] }
+tokio = { version = "1", features = ["fs", "io-util", "sync", "rt"] }
+percent-encoding = "2"
+mime_guess = "2"
+cpal = "0.15"

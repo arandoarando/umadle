@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" class="songs-page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Song changelog · Umadle</title>
+<link rel="icon" href="icons/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="./style.css?v=ac784ade">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem("uma-theme") ?? "light"; } catch {}
+</script>
+</head>
+<body>
+<main>
+  <a href="./">Back to Umadle</a>
+  <h1 id="update-date">Song changelog</h1>
+  <section class="song-search" aria-label="Song library">
+    <label for="song-search">Search the song library</label>
+    <input id="song-search" type="search" placeholder="Artist or song title" autocomplete="off" disabled>
+    <p id="search-status" role="status">Loading the song library…</p>
+    <a id="suggest-song" href="./?suggest=song" hidden>Suggest a song</a>
+    <ul id="search-results" translate="no" hidden></ul>
+  </section>
+  <section aria-labelledby="added-heading">
+    <h2 id="added-heading">Songs added</h2>
+    <p id="update-status" role="status">Loading the song changelog…</p>
+    <ul id="added-songs" translate="no" hidden></ul>
+  </section>
+</main>
+<script type="module">
+import { lang, LOCALE, t } from "./i18n.js?v=9b5b15c1";
+import { catalogNames, catalogSongs, resolveSong } from "./song-filename.mjs?v=7b9c4876";
+
+const heading = document.getElementById("update-date");
+const input = document.getElementById("song-search");
+const searchStatus = document.getElementById("search-status");
+const suggest = document.getElementById("suggest-song");
+const results = document.getElementById("search-results");
+const updateStatus = document.getElementById("update-status");
+const added = document.getElementById("added-songs");
+document.title = `${t("Song changelog")} · Umadle`;
+
+const byName = new Intl.Collator("en", { numeric: true, sensitivity: "base" }).compare;
+const title = name => name.replace(/\.[^.]+$/, "");
+const searchable = name => name.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
+
+function showSongs(list, songs) {
+  list.replaceChildren(...songs.map(song => {
+    const item = document.createElement("li");
+    item.textContent = song;
+    return item;
+  }));
+  list.hidden = songs.length === 0;
+}
+
+async function readJson(url) {
+  const response = await fetch(url, { cache: "no-cache" });
+  if (!response.ok) throw new Error(`Could not load ${url}`);
+  return response.json();
+}
+
+const library = readJson("./manifest.json");
+library.then(manifest => {
+  const names = catalogNames(manifest, title);
+  const songs = catalogSongs(manifest).map(song => ({ name: title(song), search: searchable(names(song)) }))
+    .sort((a, b) => byName(a.name, b.name));
+  function search() {
+    const query = searchable(input.value.trim());
+    const matches = query ? songs.filter(song => song.search.includes(query)).map(song => song.name) : [];
+    searchStatus.textContent = query ? (matches.length ? "Already in the game" : "No matching songs in the game.") : "";
+    suggest.hidden = !query || matches.length > 0;
+    showSongs(results, matches);
+  }
+  input.addEventListener("input", search);
+  input.disabled = false;
+  search();
+}).catch(() => { searchStatus.textContent = "Could not load the song library."; });
+
+const requested = new URLSearchParams(location.search).get("d");
+Promise.all([readJson("./song-changelog.json"), library.catch(() => null)]).then(([updates, manifest]) => {
+  const date = requested ?? Object.keys(updates).sort().at(-1);
+  if (!date || !Object.hasOwn(updates, date)) {
+    updateStatus.textContent = requested === null ? "No song updates recorded yet." : "No song update recorded for this date.";
+    return;
+  }
+  heading.textContent = new Intl.DateTimeFormat(LOCALE[lang], {
+    dateStyle: "long", timeZone: "UTC",
+  }).format(new Date(`${date}T00:00:00Z`));
+  const music = new Set(manifest?.music);
+  const names = updates[date].map(name => {
+    const current = resolveSong(name, music, manifest?.renamed);
+    return title(manifest?.duplicates?.[current] ?? (music.has(current) ? current : name));
+  });
+  showSongs(added, [...new Set(names)].sort(byName));
+  updateStatus.hidden = true;
+}).catch(() => { updateStatus.textContent = "Could not load the song changelog."; });
+</script>
+</body>
+</html>

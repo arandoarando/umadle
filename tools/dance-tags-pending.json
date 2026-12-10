@@ -1,0 +1,271 @@
+{
+ "fn_bubblegum_loop": {
+  "styles": [
+   "sassy",
+   "goofy",
+   "bouncy"
+  ],
+  "looks": ""
+ },
+ "fn_bubblegum_2_loop": {
+  "styles": [
+   "rave",
+   "calm",
+   "cute"
+  ],
+  "looks": ""
+ },
+ "fn_dare_loop": {
+  "styles": [
+   "idol",
+   "cute",
+   "rave",
+   "groove"
+  ],
+  "looks": ""
+ },
+ "fn_floss_loop": {
+  "styles": [
+   "hype",
+   "goofy",
+   "swagger",
+   "sassy"
+  ],
+  "looks": ""
+ },
+ "fn_forget_me_not_loop": {
+  "styles": [
+   "retro",
+   "calm",
+   "groove"
+  ],
+  "looks": ""
+ },
+ "fn_hey_mama_loop": {
+  "styles": [
+   "cute",
+   "idol"
+  ],
+  "looks": ""
+ },
+ "fn_victory_dance_70_loop": {
+  "styles": [
+   "goofy",
+   "retro"
+  ],
+  "looks": ""
+ },
+ "fn_roll_n_rock_loop": {
+  "styles": [
+   "swagger",
+   "groove",
+   "rave"
+  ],
+  "looks": ""
+ },
+ "fn_specialist_loop": {
+  "styles": [
+   "rave",
+   "swagger",
+   "groove"
+  ],
+  "looks": ""
+ },
+ "fn_toothless_dance_loop": {
+  "styles": [
+   "goofy",
+   "bouncy",
+   "cute"
+  ],
+  "looks": ""
+ },
+ "fn_victory_dance_114_loop": {
+  "styles": [
+   "cute",
+   "sassy"
+  ],
+  "looks": ""
+ },
+ "fn_victory_dance_122_loop": {
+  "styles": [
+   "goofy",
+   "bouncy",
+   "rave"
+  ],
+  "looks": ""
+ },
+ "fn_victory_dance_132_loop": {
+  "styles": [
+   "idol",
+   "retro",
+   "bouncy"
+  ],
+  "looks": ""
+ },
+ "fn_victory_dance_135_loop": {
+  "styles": [
+   "idol",
+   "cute"
+  ],
+  "looks": ""
+ },
+ "fn_hype_boy_1_loop": {
+  "styles": [
+   "bouncy",
+   "rave",
+   "goofy"
+  ],
+  "looks": ""
+ },
+ "fn_hype_boy_2_loop": {
+  "styles": [
+   "bouncy",
+   "rave",
+   "swagger",
+   "idol"
+  ],
+  "looks": ""
+ },
+ "fn_whiplash_1_loop": {
+  "styles": [
+   "idol",
+   "sassy"
+  ],
+  "looks": ""
+ },
+ "fn_whiplash_2_loop": {
+  "styles": [
+   "idol",
+   "sassy",
+   "swagger"
+  ],
+  "looks": ""
+ },
+ "fn_supernova_1_loop": {
+  "styles": [
+   "rave",
+   "sassy"
+  ],
+  "looks": ""
+ },
+ "fn_supernova_2_loop": {
+  "styles": [
+   "sassy",
+   "idol",
+   "cute"
+  ],
+  "looks": ""
+ },
+ "fn_omg_loop": {
+  "styles": [
+   "idol",
+   "cute",
+   "swagger"
+  ],
+  "looks": ""
+ },
+ "fn_poppy_loop": {
+  "styles": [
+   "idol",
+   "cute",
+   "sassy"
+  ],
+  "looks": ""
+ },
+ "fn_toca_dance_loop": {
+  "styles": [
+   "bouncy",
+   "headbang",
+   "idol",
+   "cute"
+  ],
+  "looks": ""
+ },
+ "fn_ograyrei_twerk_loop": {
+  "styles": [
+   "goofy"
+  ],
+  "looks": ""
+ },
+ "fn_dancing_maraschino_step_loop": {
+  "styles": [
+   "goofy",
+   "retro"
+  ],
+  "looks": ""
+ },
+ "fn_dancing_loop": {
+  "styles": [
+   "goofy"
+  ],
+  "looks": ""
+ },
+ "fn_hip_hop_dancing_loop": {
+  "styles": [
+   "swagger",
+   "groove",
+   "retro"
+  ],
+  "looks": ""
+ },
+ "fn_hip_hop_dancing_2_loop": {
+  "styles": [
+   "rave",
+   "swagger"
+  ],
+  "looks": ""
+ },
+ "fn_locking_hip_hop_dance_loop": {
+  "styles": [
+   "swagger",
+   "retro"
+  ],
+  "looks": ""
+ },
+ "fn_rumba_dancing_loop": {
+  "styles": [
+   "groove",
+   "calm"
+  ],
+  "looks": ""
+ },
+ "fn_samba_dancing_loop": {
+  "styles": [
+   "groove",
+   "calm",
+   "cute"
+  ],
+  "looks": ""
+ },
+ "fn_shuffling_loop": {
+  "styles": [
+   "swagger",
+   "groove",
+   "retro"
+  ],
+  "looks": ""
+ },
+ "fn_silly_dancing_loop": {
+  "styles": [
+   "swagger",
+   "goofy",
+   "bouncy"
+  ],
+  "looks": ""
+ },
+ "fn_swing_dancing_loop": {
+  "styles": [
+   "groove",
+   "calm"
+  ],
+  "looks": ""
+ },
+ "fn_thriller_part_3_loop": {
+  "styles": [
+   "retro",
+   "swagger",
+   "groove"
+  ],
+  "looks": ""
+ }
+}

@@ -1,0 +1,1506 @@
+{
+ "categories": [
+  {
+   "id": "furniture",
+   "name": "Furniture"
+  },
+  {
+   "id": "food",
+   "name": "Food & Drink"
+  },
+  {
+   "id": "music",
+   "name": "Music"
+  },
+  {
+   "id": "sports",
+   "name": "Sports"
+  },
+  {
+   "id": "animals",
+   "name": "Animals"
+  },
+  {
+   "id": "toys",
+   "name": "Toys & Plushies"
+  },
+  {
+   "id": "decor",
+   "name": "Decor & Flowers"
+  },
+  {
+   "id": "outdoor",
+   "name": "Outdoors & Beach"
+  },
+  {
+   "id": "gadgets",
+   "name": "Gadgets & School"
+  },
+  {
+   "id": "seasonal",
+   "name": "Seasonal"
+  },
+  {
+   "id": "trophies",
+   "name": "Trophies & Statues"
+  }
+ ],
+ "props": [
+  {
+   "id": "shogi-table",
+   "name": "Shogi Table",
+   "category": "furniture",
+   "prefab": "3d/chara/prop/prop1045_00/pfb_chr_prop1045_00",
+   "kind": "chara"
+  },
+  {
+   "id": "cardboard-box",
+   "name": "Cardboard Box",
+   "category": "furniture",
+   "prefab": "3d/chara/prop/prop1118_00/pfb_chr_prop1118_00",
+   "kind": "chara"
+  },
+  {
+   "id": "wooden-crate",
+   "name": "Wooden Crate",
+   "category": "furniture",
+   "prefab": "3d/chara/prop/prop1197_00/pfb_chr_prop1197_00",
+   "kind": "chara"
+  },
+  {
+   "id": "wastebasket",
+   "name": "Wastebasket",
+   "category": "furniture",
+   "prefab": "3d/chara/prop/prop1239_00/pfb_chr_prop1239_00",
+   "kind": "chara"
+  },
+  {
+   "id": "ornate-mirror",
+   "name": "Ornate Mirror",
+   "category": "furniture",
+   "prefab": "3d/chara/prop/prop1263_00/pfb_chr_prop1263_00",
+   "kind": "chara"
+  },
+  {
+   "id": "easel",
+   "name": "Easel",
+   "category": "furniture",
+   "prefab": "3d/chara/prop/prop1373_00/pfb_chr_prop1373_00",
+   "kind": "chara"
+  },
+  {
+   "id": "stacked-boxes",
+   "name": "Stacked Boxes",
+   "category": "furniture",
+   "prefab": "3d/chara/prop/prop1452_00/pfb_chr_prop1452_00",
+   "kind": "chara"
+  },
+  {
+   "id": "crate-tower",
+   "name": "Crate Tower",
+   "category": "furniture",
+   "prefab": "3d/chara/prop/prop1562_00/pfb_chr_prop1562_00",
+   "kind": "chara"
+  },
+  {
+   "id": "pillow",
+   "name": "Pillow",
+   "category": "furniture",
+   "prefab": "3d/chara/prop/prop1638_00/pfb_chr_prop1638_00",
+   "kind": "chara"
+  },
+  {
+   "id": "open-box",
+   "name": "Open Box",
+   "category": "furniture",
+   "prefab": "3d/chara/prop/prop1738_00/pfb_chr_prop1738_00",
+   "kind": "chara"
+  },
+  {
+   "id": "kitchen-counter",
+   "name": "Kitchen Counter",
+   "category": "furniture",
+   "prefab": "3d/chara/prop/prop4021_00/pfb_chr_prop4021_00",
+   "kind": "chara"
+  },
+  {
+   "id": "kitchen-sink",
+   "name": "Kitchen Sink",
+   "category": "furniture",
+   "prefab": "3d/chara/prop/prop4022_00/pfb_chr_prop4022_00",
+   "kind": "chara"
+  },
+  {
+   "id": "treasure-chest",
+   "name": "Treasure Chest",
+   "category": "furniture",
+   "prefab": "3d/chara/richprop/rich_prop1002_00/pfb_rich_prop1002_00",
+   "kind": "chara"
+  },
+  {
+   "id": "green-sofa",
+   "name": "Green Sofa",
+   "category": "furniture",
+   "prefab": "3d/env/mini/mini10005/main/pfb_env_mini10005_main000_000_sofa_a",
+   "kind": "env"
+  },
+  {
+   "id": "carrot-sofa",
+   "name": "Carrot Sofa",
+   "category": "furniture",
+   "prefab": "3d/env/mini/mini10005/main/pfb_env_mini10005_main000_000_sofa_b",
+   "kind": "env"
+  },
+  {
+   "id": "low-table",
+   "name": "Low Table",
+   "category": "furniture",
+   "prefab": "3d/env/mini/mini10005/main/pfb_env_mini10005_main000_000_table_a",
+   "kind": "env"
+  },
+  {
+   "id": "whiteboard",
+   "name": "Whiteboard",
+   "category": "furniture",
+   "prefab": "3d/env/mini/mini10005/main/pfb_env_mini10005_main000_000_white_board",
+   "kind": "env"
+  },
+  {
+   "id": "water-bottle",
+   "name": "Water Bottle",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1001_00/pfb_chr_prop1001_00",
+   "kind": "chara"
+  },
+  {
+   "id": "cola-bottle",
+   "name": "Cola Bottle",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1001_05/pfb_chr_prop1001_05",
+   "kind": "chara"
+  },
+  {
+   "id": "cat-mug",
+   "name": "Cat Mug",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1006_00/pfb_chr_prop1006_00",
+   "kind": "chara"
+  },
+  {
+   "id": "teacup",
+   "name": "Teacup",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1023_00/pfb_chr_prop1023_00",
+   "kind": "chara"
+  },
+  {
+   "id": "ramen-tray",
+   "name": "Ramen Tray",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1028_00/pfb_chr_prop1028_00",
+   "kind": "chara"
+  },
+  {
+   "id": "hamburger",
+   "name": "Hamburger",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1032_00/pfb_chr_prop1032_00",
+   "kind": "chara"
+  },
+  {
+   "id": "coffee-cup",
+   "name": "Coffee Cup",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1064_00/pfb_chr_prop1064_00",
+   "kind": "chara"
+  },
+  {
+   "id": "banana",
+   "name": "Banana",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1085_00/pfb_chr_prop1085_00",
+   "kind": "chara"
+  },
+  {
+   "id": "soft-serve",
+   "name": "Soft Serve",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1117_00/pfb_chr_prop1117_00",
+   "kind": "chara"
+  },
+  {
+   "id": "tropical-drink",
+   "name": "Tropical Drink",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1128_00/pfb_chr_prop1128_00",
+   "kind": "chara"
+  },
+  {
+   "id": "donut",
+   "name": "Donut",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1135_00/pfb_chr_prop1135_00",
+   "kind": "chara"
+  },
+  {
+   "id": "drumstick",
+   "name": "Drumstick",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1145_00/pfb_chr_prop1145_00",
+   "kind": "chara"
+  },
+  {
+   "id": "yakisoba",
+   "name": "Yakisoba",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1166_00/pfb_chr_prop1166_00",
+   "kind": "chara"
+  },
+  {
+   "id": "lava-cake",
+   "name": "Lava Cake",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1190_00/pfb_chr_prop1190_00",
+   "kind": "chara"
+  },
+  {
+   "id": "carrot",
+   "name": "Carrot",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1207_00/pfb_chr_prop1207_00",
+   "kind": "chara"
+  },
+  {
+   "id": "parfait",
+   "name": "Parfait",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1229_00/pfb_chr_prop1229_00",
+   "kind": "chara"
+  },
+  {
+   "id": "carrot-soda",
+   "name": "Carrot Soda",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1238_00/pfb_chr_prop1238_00",
+   "kind": "chara"
+  },
+  {
+   "id": "strawberry-parfait",
+   "name": "Strawberry Parfait",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1302_00/pfb_chr_prop1302_00",
+   "kind": "chara"
+  },
+  {
+   "id": "apple",
+   "name": "Apple",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1308_00/pfb_chr_prop1308_00",
+   "kind": "chara"
+  },
+  {
+   "id": "tower-burger",
+   "name": "Tower Burger",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1346_00/pfb_chr_prop1346_00",
+   "kind": "chara"
+  },
+  {
+   "id": "triple-scoop",
+   "name": "Triple Scoop",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1354_00/pfb_chr_prop1354_00",
+   "kind": "chara"
+  },
+  {
+   "id": "watermelon",
+   "name": "Watermelon",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1364_00/pfb_chr_prop1364_00",
+   "kind": "chara"
+  },
+  {
+   "id": "watermelon-slice",
+   "name": "Watermelon Slice",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1365_00/pfb_chr_prop1365_00",
+   "kind": "chara"
+  },
+  {
+   "id": "shaved-ice",
+   "name": "Shaved Ice",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1371_00/pfb_chr_prop1371_00",
+   "kind": "chara"
+  },
+  {
+   "id": "candy-apple",
+   "name": "Candy Apple",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1381_00/pfb_chr_prop1381_00",
+   "kind": "chara"
+  },
+  {
+   "id": "popcorn",
+   "name": "Popcorn",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1403_00/pfb_chr_prop1403_00",
+   "kind": "chara"
+  },
+  {
+   "id": "curry-rice",
+   "name": "Curry Rice",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1486_00/pfb_chr_prop1486_00",
+   "kind": "chara"
+  },
+  {
+   "id": "hamburg-steak",
+   "name": "Hamburg Steak",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1496_00/pfb_chr_prop1496_00",
+   "kind": "chara"
+  },
+  {
+   "id": "pizza-slice",
+   "name": "Pizza Slice",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1506_00/pfb_chr_prop1506_00",
+   "kind": "chara"
+  },
+  {
+   "id": "strawberry",
+   "name": "Strawberry",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1512_00/pfb_chr_prop1512_00",
+   "kind": "chara"
+  },
+  {
+   "id": "vegetable-basket",
+   "name": "Vegetable Basket",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1517_00/pfb_chr_prop1517_00",
+   "kind": "chara"
+  },
+  {
+   "id": "onigiri",
+   "name": "Onigiri",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1527_00/pfb_chr_prop1527_00",
+   "kind": "chara"
+  },
+  {
+   "id": "milk-carton",
+   "name": "Milk Carton",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1672_00/pfb_chr_prop1672_00",
+   "kind": "chara"
+  },
+  {
+   "id": "mont-blanc",
+   "name": "Mont Blanc",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1705_00/pfb_chr_prop1705_00",
+   "kind": "chara"
+  },
+  {
+   "id": "ramen-mountain",
+   "name": "Ramen Mountain",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1763_00/pfb_chr_prop1763_00",
+   "kind": "chara"
+  },
+  {
+   "id": "pizza",
+   "name": "Pizza",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1787_00/pfb_chr_prop1787_00",
+   "kind": "chara"
+  },
+  {
+   "id": "layer-cake",
+   "name": "Layer Cake",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop1793_00/pfb_chr_prop1793_00",
+   "kind": "chara"
+  },
+  {
+   "id": "fruit-cake",
+   "name": "Fruit Cake",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop7007_00/pfb_chr_prop7007_00",
+   "kind": "chara"
+  },
+  {
+   "id": "ramen-bowl",
+   "name": "Ramen Bowl",
+   "category": "food",
+   "prefab": "3d/chara/prop/prop7011_00/pfb_chr_prop7011_00",
+   "kind": "chara"
+  },
+  {
+   "id": "omurice",
+   "name": "Omurice",
+   "category": "food",
+   "prefab": "3d/chara/toonprop/toon_prop1030_00/pfb_toon_prop1030_00",
+   "kind": "chara"
+  },
+  {
+   "id": "okonomiyaki",
+   "name": "Okonomiyaki",
+   "category": "food",
+   "prefab": "3d/chara/toonprop/toon_prop1035_00/pfb_toon_prop1035_00",
+   "kind": "chara"
+  },
+  {
+   "id": "pudding",
+   "name": "Pudding",
+   "category": "food",
+   "prefab": "3d/chara/toonprop/toon_prop1038_00/pfb_toon_prop1038_00",
+   "kind": "chara"
+  },
+  {
+   "id": "microphone",
+   "name": "Microphone",
+   "category": "music",
+   "prefab": "3d/chara/prop/prop1024_00/pfb_chr_prop1024_00",
+   "kind": "chara"
+  },
+  {
+   "id": "violin",
+   "name": "Violin",
+   "category": "music",
+   "prefab": "3d/chara/prop/prop1269_00/pfb_chr_prop1269_00",
+   "kind": "chara"
+  },
+  {
+   "id": "keyboard",
+   "name": "Keyboard",
+   "category": "music",
+   "prefab": "3d/chara/prop/prop1396_00/pfb_chr_prop1396_00",
+   "kind": "chara"
+  },
+  {
+   "id": "accordion",
+   "name": "Accordion",
+   "category": "music",
+   "prefab": "3d/chara/prop/prop1422_00/pfb_chr_prop1422_00",
+   "kind": "chara"
+  },
+  {
+   "id": "dj-booth",
+   "name": "DJ Booth",
+   "category": "music",
+   "prefab": "3d/chara/prop/prop1480_00/pfb_chr_prop1480_00",
+   "kind": "chara"
+  },
+  {
+   "id": "electric-guitar",
+   "name": "Electric Guitar",
+   "category": "music",
+   "prefab": "3d/chara/prop/prop1561_00/pfb_chr_prop1561_00",
+   "kind": "chara"
+  },
+  {
+   "id": "bass-guitar",
+   "name": "Bass Guitar",
+   "category": "music",
+   "prefab": "3d/chara/prop/prop1563_00/pfb_chr_prop1563_00",
+   "kind": "chara"
+  },
+  {
+   "id": "snare-drum",
+   "name": "Snare Drum",
+   "category": "music",
+   "prefab": "3d/chara/prop/prop1564_00/pfb_chr_prop1564_00",
+   "kind": "chara"
+  },
+  {
+   "id": "floor-tom",
+   "name": "Floor Tom",
+   "category": "music",
+   "prefab": "3d/chara/prop/prop1577_00/pfb_chr_prop1577_00",
+   "kind": "chara"
+  },
+  {
+   "id": "bass-drum",
+   "name": "Bass Drum",
+   "category": "music",
+   "prefab": "3d/chara/prop/prop1578_00/pfb_chr_prop1578_00",
+   "kind": "chara"
+  },
+  {
+   "id": "tom-drum",
+   "name": "Tom Drum",
+   "category": "music",
+   "prefab": "3d/chara/prop/prop1579_00/pfb_chr_prop1579_00",
+   "kind": "chara"
+  },
+  {
+   "id": "cymbal-stand",
+   "name": "Cymbal Stand",
+   "category": "music",
+   "prefab": "3d/chara/prop/prop1581_00/pfb_chr_prop1581_00",
+   "kind": "chara"
+  },
+  {
+   "id": "hi-hat",
+   "name": "Hi-Hat",
+   "category": "music",
+   "prefab": "3d/chara/prop/prop1583_00/pfb_chr_prop1583_00",
+   "kind": "chara"
+  },
+  {
+   "id": "trumpet",
+   "name": "Trumpet",
+   "category": "music",
+   "prefab": "3d/chara/prop/prop1661_00/pfb_chr_prop1661_00",
+   "kind": "chara"
+  },
+  {
+   "id": "harmonica",
+   "name": "Harmonica",
+   "category": "music",
+   "prefab": "3d/chara/prop/prop1753_00/pfb_chr_prop1753_00",
+   "kind": "chara"
+  },
+  {
+   "id": "mic-stand",
+   "name": "Mic Stand",
+   "category": "music",
+   "prefab": "3d/chara/prop/prop1778_00/pfb_chr_prop1778_00",
+   "kind": "chara"
+  },
+  {
+   "id": "grand-piano",
+   "name": "Grand Piano",
+   "category": "music",
+   "prefab": "3d/chara/toonprop/toon_prop1021_00/pfb_toon_prop1021_00",
+   "kind": "chara"
+  },
+  {
+   "id": "tambourine",
+   "name": "Tambourine",
+   "category": "music",
+   "prefab": "3d/chara/toonprop/toon_prop1114_00/pfb_toon_prop1114_00",
+   "kind": "chara"
+  },
+  {
+   "id": "love-fan",
+   "name": "Love Fan",
+   "category": "music",
+   "prefab": "3d/chara/prop/prop1139_00/pfb_chr_prop1139_00",
+   "kind": "chara"
+  },
+  {
+   "id": "dumbbell",
+   "name": "Dumbbell",
+   "category": "sports",
+   "prefab": "3d/chara/prop/prop1009_00/pfb_chr_prop1009_00",
+   "kind": "chara"
+  },
+  {
+   "id": "volleyball",
+   "name": "Volleyball",
+   "category": "sports",
+   "prefab": "3d/chara/prop/prop1041_00/pfb_chr_prop1041_00",
+   "kind": "chara"
+  },
+  {
+   "id": "punching-bag",
+   "name": "Punching Bag",
+   "category": "sports",
+   "prefab": "3d/chara/prop/prop1050_00/pfb_chr_prop1050_00",
+   "kind": "chara"
+  },
+  {
+   "id": "barbell",
+   "name": "Barbell",
+   "category": "sports",
+   "prefab": "3d/chara/prop/prop1086_00/pfb_chr_prop1086_00",
+   "kind": "chara"
+  },
+  {
+   "id": "snowboard",
+   "name": "Snowboard",
+   "category": "sports",
+   "prefab": "3d/chara/prop/prop1273_00/pfb_chr_prop1273_00",
+   "kind": "chara"
+  },
+  {
+   "id": "basketball",
+   "name": "Basketball",
+   "category": "sports",
+   "prefab": "3d/chara/prop/prop1338_00/pfb_chr_prop1338_00",
+   "kind": "chara"
+  },
+  {
+   "id": "soccer-ball",
+   "name": "Soccer Ball",
+   "category": "sports",
+   "prefab": "3d/chara/prop/prop1378_00/pfb_chr_prop1378_00",
+   "kind": "chara"
+  },
+  {
+   "id": "baseball-bat",
+   "name": "Baseball Bat",
+   "category": "sports",
+   "prefab": "3d/chara/prop/prop1383_01/pfb_chr_prop1383_01",
+   "kind": "chara"
+  },
+  {
+   "id": "high-jump-bar",
+   "name": "High Jump Bar",
+   "category": "sports",
+   "prefab": "3d/chara/prop/prop1447_00/pfb_chr_prop1447_00",
+   "kind": "chara"
+  },
+  {
+   "id": "archery-target",
+   "name": "Archery Target",
+   "category": "sports",
+   "prefab": "3d/chara/prop/prop1450_00/pfb_chr_prop1450_00",
+   "kind": "chara"
+  },
+  {
+   "id": "basketball-hoop",
+   "name": "Basketball Hoop",
+   "category": "sports",
+   "prefab": "3d/chara/prop/prop1465_00/pfb_chr_prop1465_00",
+   "kind": "chara"
+  },
+  {
+   "id": "pitching-target",
+   "name": "Pitching Target",
+   "category": "sports",
+   "prefab": "3d/chara/prop/prop1469_00/pfb_chr_prop1469_00",
+   "kind": "chara"
+  },
+  {
+   "id": "baseball-glove",
+   "name": "Baseball Glove",
+   "category": "sports",
+   "prefab": "3d/chara/prop/prop1470_00/pfb_chr_prop1470_00",
+   "kind": "chara"
+  },
+  {
+   "id": "weight-bench",
+   "name": "Weight Bench",
+   "category": "sports",
+   "prefab": "3d/chara/prop/prop1575_00/pfb_chr_prop1575_00",
+   "kind": "chara"
+  },
+  {
+   "id": "kettlebell",
+   "name": "Kettlebell",
+   "category": "sports",
+   "prefab": "3d/chara/prop/prop1590_00/pfb_chr_prop1590_00",
+   "kind": "chara"
+  },
+  {
+   "id": "tennis-racket",
+   "name": "Tennis Racket",
+   "category": "sports",
+   "prefab": "3d/chara/prop/prop1706_00/pfb_chr_prop1706_00",
+   "kind": "chara"
+  },
+  {
+   "id": "ping-pong-paddle",
+   "name": "Ping Pong Paddle",
+   "category": "sports",
+   "prefab": "3d/chara/prop/prop1718_00/pfb_chr_prop1718_00",
+   "kind": "chara"
+  },
+  {
+   "id": "pom-pom",
+   "name": "Pom-pom",
+   "category": "sports",
+   "prefab": "3d/chara/prop/prop1210_00/pfb_chr_prop1210_00",
+   "kind": "chara"
+  },
+  {
+   "id": "eagle",
+   "name": "Eagle",
+   "category": "animals",
+   "prefab": "3d/chara/prop/prop1014_00/pfb_chr_prop1014_00",
+   "kind": "chara"
+  },
+  {
+   "id": "dolphin",
+   "name": "Dolphin",
+   "category": "animals",
+   "prefab": "3d/chara/prop/prop1092_00/pfb_chr_prop1092_00",
+   "kind": "chara"
+  },
+  {
+   "id": "tuna",
+   "name": "Tuna",
+   "category": "animals",
+   "prefab": "3d/chara/prop/prop1107_00/pfb_chr_prop1107_00",
+   "kind": "chara"
+  },
+  {
+   "id": "bluebird",
+   "name": "Bluebird",
+   "category": "animals",
+   "prefab": "3d/chara/prop/prop1199_00/pfb_chr_prop1199_00",
+   "kind": "chara"
+  },
+  {
+   "id": "doberman",
+   "name": "Doberman",
+   "category": "animals",
+   "prefab": "3d/chara/prop/prop1225_00/pfb_chr_prop1225_00",
+   "kind": "chara"
+  },
+  {
+   "id": "raccoon-dog",
+   "name": "Raccoon Dog",
+   "category": "animals",
+   "prefab": "3d/chara/prop/prop1253_00/pfb_chr_prop1253_00",
+   "kind": "chara"
+  },
+  {
+   "id": "snow-monkey",
+   "name": "Snow Monkey",
+   "category": "animals",
+   "prefab": "3d/chara/prop/prop1415_00/pfb_chr_prop1415_00",
+   "kind": "chara"
+  },
+  {
+   "id": "seagull",
+   "name": "Seagull",
+   "category": "animals",
+   "prefab": "3d/chara/prop/prop1434_00/pfb_chr_prop1434_00",
+   "kind": "chara"
+  },
+  {
+   "id": "black-cat",
+   "name": "Black Cat",
+   "category": "animals",
+   "prefab": "3d/chara/prop/prop1448_00/pfb_chr_prop1448_00",
+   "kind": "chara"
+  },
+  {
+   "id": "red-bird",
+   "name": "Red Bird",
+   "category": "animals",
+   "prefab": "3d/chara/prop/prop1655_00/pfb_chr_prop1655_00",
+   "kind": "chara"
+  },
+  {
+   "id": "ostrich",
+   "name": "Ostrich",
+   "category": "animals",
+   "prefab": "3d/chara/richprop/rich_prop1001_00/pfb_rich_prop1001_00",
+   "kind": "chara"
+  },
+  {
+   "id": "camel",
+   "name": "Camel",
+   "category": "animals",
+   "prefab": "3d/chara/toonprop/toon_prop1053_00/pfb_toon_prop1053_00",
+   "kind": "chara"
+  },
+  {
+   "id": "ice-wolf",
+   "name": "Ice Wolf",
+   "category": "animals",
+   "prefab": "3d/chara/toonprop/toon_prop1094_00/pfb_toon_prop1094_00",
+   "kind": "chara"
+  },
+  {
+   "id": "squirrel",
+   "name": "Squirrel",
+   "category": "animals",
+   "prefab": "3d/chara/toonprop/toon_prop1167_00/pfb_toon_prop1167_00",
+   "kind": "chara"
+  },
+  {
+   "id": "shiba-plush",
+   "name": "Shiba Plush",
+   "category": "toys",
+   "prefab": "3d/chara/prop/prop1205_00/pfb_chr_prop1205_00",
+   "kind": "chara"
+  },
+  {
+   "id": "doll",
+   "name": "Doll",
+   "category": "toys",
+   "prefab": "3d/chara/prop/prop1208_00/pfb_chr_prop1208_00",
+   "kind": "chara"
+  },
+  {
+   "id": "uma-plush",
+   "name": "Uma Plush",
+   "category": "toys",
+   "prefab": "3d/chara/prop/prop1259_00/pfb_chr_prop1259_00",
+   "kind": "chara"
+  },
+  {
+   "id": "paper-plane",
+   "name": "Paper Plane",
+   "category": "toys",
+   "prefab": "3d/chara/prop/prop1405_00/pfb_chr_prop1405_00",
+   "kind": "chara"
+  },
+  {
+   "id": "sheep-plush",
+   "name": "Sheep Plush",
+   "category": "toys",
+   "prefab": "3d/chara/prop/prop1414_00/pfb_chr_prop1414_00",
+   "kind": "chara"
+  },
+  {
+   "id": "bunny-plush",
+   "name": "Bunny Plush",
+   "category": "toys",
+   "prefab": "3d/chara/prop/prop1500_00/pfb_chr_prop1500_00",
+   "kind": "chara"
+  },
+  {
+   "id": "tanuki-plush",
+   "name": "Tanuki Plush",
+   "category": "toys",
+   "prefab": "3d/chara/prop/prop1501_00/pfb_chr_prop1501_00",
+   "kind": "chara"
+  },
+  {
+   "id": "cat-plush",
+   "name": "Cat Plush",
+   "category": "toys",
+   "prefab": "3d/chara/prop/prop1532_00/pfb_chr_prop1532_00",
+   "kind": "chara"
+  },
+  {
+   "id": "dalmatian-plush",
+   "name": "Dalmatian Plush",
+   "category": "toys",
+   "prefab": "3d/chara/prop/prop1548_00/pfb_chr_prop1548_00",
+   "kind": "chara"
+  },
+  {
+   "id": "dragon-plush",
+   "name": "Dragon Plush",
+   "category": "toys",
+   "prefab": "3d/chara/prop/prop1657_00/pfb_chr_prop1657_00",
+   "kind": "chara"
+  },
+  {
+   "id": "turtle-plush",
+   "name": "Turtle Plush",
+   "category": "toys",
+   "prefab": "3d/chara/prop/prop1658_00/pfb_chr_prop1658_00",
+   "kind": "chara"
+  },
+  {
+   "id": "star-ball",
+   "name": "Star Ball",
+   "category": "toys",
+   "prefab": "3d/chara/prop/prop1720_00/pfb_chr_prop1720_00",
+   "kind": "chara"
+  },
+  {
+   "id": "giant-die",
+   "name": "Giant Die",
+   "category": "toys",
+   "prefab": "3d/chara/prop/prop1746_00/pfb_chr_prop1746_00",
+   "kind": "chara"
+  },
+  {
+   "id": "spinning-top",
+   "name": "Spinning Top",
+   "category": "toys",
+   "prefab": "3d/chara/prop/prop1752_00/pfb_chr_prop1752_00",
+   "kind": "chara"
+  },
+  {
+   "id": "chess-pawn",
+   "name": "Chess Pawn",
+   "category": "toys",
+   "prefab": "3d/chara/prop/prop1812_00/pfb_chr_prop1812_00",
+   "kind": "chara"
+  },
+  {
+   "id": "chess-knight",
+   "name": "Chess Knight",
+   "category": "toys",
+   "prefab": "3d/chara/prop/prop1813_00/pfb_chr_prop1813_00",
+   "kind": "chara"
+  },
+  {
+   "id": "chess-king",
+   "name": "Chess King",
+   "category": "toys",
+   "prefab": "3d/chara/prop/prop1814_00/pfb_chr_prop1814_00",
+   "kind": "chara"
+  },
+  {
+   "id": "frog-plush",
+   "name": "Frog Plush",
+   "category": "toys",
+   "prefab": "3d/chara/prop/prop1844_00/pfb_chr_prop1844_00",
+   "kind": "chara"
+  },
+  {
+   "id": "teddy-bear",
+   "name": "Teddy Bear",
+   "category": "toys",
+   "prefab": "3d/chara/toonprop/toon_prop1089_00/pfb_toon_prop1089_00",
+   "kind": "chara"
+  },
+  {
+   "id": "patchwork-pup",
+   "name": "Patchwork Pup",
+   "category": "toys",
+   "prefab": "3d/chara/toonprop/toon_prop1115_00/pfb_toon_prop1115_00",
+   "kind": "chara"
+  },
+  {
+   "id": "big-monster-plush",
+   "name": "Big Monster Plush",
+   "category": "toys",
+   "prefab": "3d/chara/toonprop/toon_prop1149_00/pfb_toon_prop1149_00",
+   "kind": "chara"
+  },
+  {
+   "id": "water-pistol",
+   "name": "Water Pistol",
+   "category": "toys",
+   "prefab": "3d/chara/prop/prop1247_00/pfb_chr_prop1247_00",
+   "kind": "chara"
+  },
+  {
+   "id": "gift-box",
+   "name": "Gift Box",
+   "category": "decor",
+   "prefab": "3d/chara/prop/prop1004_00/pfb_chr_prop1004_00",
+   "kind": "chara"
+  },
+  {
+   "id": "crystal-ball",
+   "name": "Crystal Ball",
+   "category": "decor",
+   "prefab": "3d/chara/prop/prop1019_00/pfb_chr_prop1019_00",
+   "kind": "chara"
+  },
+  {
+   "id": "rose",
+   "name": "Rose",
+   "category": "decor",
+   "prefab": "3d/chara/prop/prop1022_00/pfb_chr_prop1022_00",
+   "kind": "chara"
+  },
+  {
+   "id": "blue-bouquet",
+   "name": "Blue Bouquet",
+   "category": "decor",
+   "prefab": "3d/chara/prop/prop1035_00/pfb_chr_prop1035_00",
+   "kind": "chara"
+  },
+  {
+   "id": "daruma",
+   "name": "Daruma",
+   "category": "decor",
+   "prefab": "3d/chara/prop/prop1113_00/pfb_chr_prop1113_00",
+   "kind": "chara"
+  },
+  {
+   "id": "ema-plaque",
+   "name": "Ema Plaque",
+   "category": "decor",
+   "prefab": "3d/chara/prop/prop1114_00/pfb_chr_prop1114_00",
+   "kind": "chara"
+  },
+  {
+   "id": "flower-bouquet",
+   "name": "Flower Bouquet",
+   "category": "decor",
+   "prefab": "3d/chara/prop/prop1121_00/pfb_chr_prop1121_00",
+   "kind": "chara"
+  },
+  {
+   "id": "pink-bouquet",
+   "name": "Pink Bouquet",
+   "category": "decor",
+   "prefab": "3d/chara/prop/prop1131_00/pfb_chr_prop1131_00",
+   "kind": "chara"
+  },
+  {
+   "id": "golden-fan",
+   "name": "Golden Fan",
+   "category": "decor",
+   "prefab": "3d/chara/prop/prop1272_00/pfb_chr_prop1272_00",
+   "kind": "chara"
+  },
+  {
+   "id": "ruby",
+   "name": "Ruby",
+   "category": "decor",
+   "prefab": "3d/chara/prop/prop1303_00/pfb_chr_prop1303_00",
+   "kind": "chara"
+  },
+  {
+   "id": "lantern",
+   "name": "Lantern",
+   "category": "decor",
+   "prefab": "3d/chara/prop/prop1306_00/pfb_chr_prop1306_00",
+   "kind": "chara"
+  },
+  {
+   "id": "paper-crane",
+   "name": "Paper Crane",
+   "category": "decor",
+   "prefab": "3d/chara/prop/prop1641_00/pfb_chr_prop1641_00",
+   "kind": "chara"
+  },
+  {
+   "id": "heart-cushion",
+   "name": "Heart Cushion",
+   "category": "decor",
+   "prefab": "3d/chara/prop/prop1664_00/pfb_chr_prop1664_00",
+   "kind": "chara"
+  },
+  {
+   "id": "team-banner",
+   "name": "Team Banner",
+   "category": "decor",
+   "prefab": "3d/chara/prop/prop1665_00/pfb_chr_prop1665_00",
+   "kind": "chara"
+  },
+  {
+   "id": "candle",
+   "name": "Candle",
+   "category": "decor",
+   "prefab": "3d/chara/prop/prop1677_00/pfb_chr_prop1677_00",
+   "kind": "chara"
+  },
+  {
+   "id": "spring-bouquet",
+   "name": "Spring Bouquet",
+   "category": "decor",
+   "prefab": "3d/chara/prop/prop1690_00/pfb_chr_prop1690_00",
+   "kind": "chara"
+  },
+  {
+   "id": "red-roses",
+   "name": "Red Roses",
+   "category": "decor",
+   "prefab": "3d/chara/prop/prop1834_00/pfb_chr_prop1834_00",
+   "kind": "chara"
+  },
+  {
+   "id": "balloon",
+   "name": "Balloon",
+   "category": "decor",
+   "prefab": "3d/chara/toonprop/toon_prop1013_00/pfb_toon_prop1013_00",
+   "kind": "chara"
+  },
+  {
+   "id": "garden-gnome",
+   "name": "Garden Gnome",
+   "category": "decor",
+   "prefab": "3d/chara/toonprop/toon_prop1077_00/pfb_toon_prop1077_00",
+   "kind": "chara"
+  },
+  {
+   "id": "raft",
+   "name": "Raft",
+   "category": "outdoor",
+   "prefab": "3d/chara/prop/prop1047_00/pfb_chr_prop1047_00",
+   "kind": "chara"
+  },
+  {
+   "id": "beach-bucket",
+   "name": "Beach Bucket",
+   "category": "outdoor",
+   "prefab": "3d/chara/prop/prop1054_00/pfb_chr_prop1054_00",
+   "kind": "chara"
+  },
+  {
+   "id": "pink-umbrella",
+   "name": "Pink Umbrella",
+   "category": "outdoor",
+   "prefab": "3d/chara/prop/prop1176_00/pfb_chr_prop1176_00",
+   "kind": "chara"
+  },
+  {
+   "id": "lace-parasol",
+   "name": "Lace Parasol",
+   "category": "outdoor",
+   "prefab": "3d/chara/prop/prop1201_00/pfb_chr_prop1201_00",
+   "kind": "chara"
+  },
+  {
+   "id": "giant-shell",
+   "name": "Giant Shell",
+   "category": "outdoor",
+   "prefab": "3d/chara/prop/prop1243_00/pfb_chr_prop1243_00",
+   "kind": "chara"
+  },
+  {
+   "id": "paddle-board",
+   "name": "Paddle Board",
+   "category": "outdoor",
+   "prefab": "3d/chara/prop/prop1332_00/pfb_chr_prop1332_00",
+   "kind": "chara"
+  },
+  {
+   "id": "big-rock",
+   "name": "Big Rock",
+   "category": "outdoor",
+   "prefab": "3d/chara/prop/prop1441_00/pfb_chr_prop1441_00",
+   "kind": "chara"
+  },
+  {
+   "id": "lily-pad",
+   "name": "Lily Pad",
+   "category": "outdoor",
+   "prefab": "3d/chara/prop/prop1492_00/pfb_chr_prop1492_00",
+   "kind": "chara"
+  },
+  {
+   "id": "log",
+   "name": "Log",
+   "category": "outdoor",
+   "prefab": "3d/chara/prop/prop1572_00/pfb_chr_prop1572_00",
+   "kind": "chara"
+  },
+  {
+   "id": "wagasa-parasol",
+   "name": "Wagasa Parasol",
+   "category": "outdoor",
+   "prefab": "3d/chara/prop/prop1592_00/pfb_chr_prop1592_00",
+   "kind": "chara"
+  },
+  {
+   "id": "beach-ball",
+   "name": "Beach Ball",
+   "category": "outdoor",
+   "prefab": "3d/chara/prop/prop1696_00/pfb_chr_prop1696_00",
+   "kind": "chara"
+  },
+  {
+   "id": "camping-lantern",
+   "name": "Camping Lantern",
+   "category": "outdoor",
+   "prefab": "3d/chara/prop/prop1801_00/pfb_chr_prop1801_00",
+   "kind": "chara"
+  },
+  {
+   "id": "picnic-basket",
+   "name": "Picnic Basket",
+   "category": "outdoor",
+   "prefab": "3d/chara/prop/prop1802_00/pfb_chr_prop1802_00",
+   "kind": "chara"
+  },
+  {
+   "id": "beach-parasol",
+   "name": "Beach Parasol",
+   "category": "outdoor",
+   "prefab": "3d/chara/prop/prop1817_00/pfb_chr_prop1817_00",
+   "kind": "chara"
+  },
+  {
+   "id": "watering-can",
+   "name": "Watering Can",
+   "category": "outdoor",
+   "prefab": "3d/chara/prop/prop4004_00/pfb_chr_prop4004_00",
+   "kind": "chara"
+  },
+  {
+   "id": "wheelbarrow",
+   "name": "Wheelbarrow",
+   "category": "outdoor",
+   "prefab": "3d/chara/prop/prop4014_00/pfb_chr_prop4014_00",
+   "kind": "chara"
+  },
+  {
+   "id": "hammock",
+   "name": "Hammock",
+   "category": "outdoor",
+   "prefab": "3d/chara/toonprop/toon_prop1104_00/pfb_toon_prop1104_00",
+   "kind": "chara"
+  },
+  {
+   "id": "swim-ring",
+   "name": "Swim Ring",
+   "category": "outdoor",
+   "prefab": "3d/chara/toonprop/toon_prop1106_00/pfb_toon_prop1106_00",
+   "kind": "chara"
+  },
+  {
+   "id": "smartphone",
+   "name": "Smartphone",
+   "category": "gadgets",
+   "prefab": "3d/chara/prop/prop1002_00/pfb_chr_prop1002_00",
+   "kind": "chara"
+  },
+  {
+   "id": "open-book",
+   "name": "Open Book",
+   "category": "gadgets",
+   "prefab": "3d/chara/prop/prop1003_00/pfb_chr_prop1003_00",
+   "kind": "chara"
+  },
+  {
+   "id": "megaphone",
+   "name": "Megaphone",
+   "category": "gadgets",
+   "prefab": "3d/chara/prop/prop1038_00/pfb_chr_prop1038_00",
+   "kind": "chara"
+  },
+  {
+   "id": "school-bag",
+   "name": "School Bag",
+   "category": "gadgets",
+   "prefab": "3d/chara/prop/prop1076_00/pfb_chr_prop1076_00",
+   "kind": "chara"
+  },
+  {
+   "id": "quiz-buzzer",
+   "name": "Quiz Buzzer",
+   "category": "gadgets",
+   "prefab": "3d/chara/prop/prop1084_00/pfb_chr_prop1084_00",
+   "kind": "chara"
+  },
+  {
+   "id": "laptop",
+   "name": "Laptop",
+   "category": "gadgets",
+   "prefab": "3d/chara/prop/prop1088_01/pfb_chr_prop1088_01",
+   "kind": "chara"
+  },
+  {
+   "id": "backpack",
+   "name": "Backpack",
+   "category": "gadgets",
+   "prefab": "3d/chara/prop/prop1129_00/pfb_chr_prop1129_00",
+   "kind": "chara"
+  },
+  {
+   "id": "robot",
+   "name": "Robot",
+   "category": "gadgets",
+   "prefab": "3d/chara/prop/prop1185_00/pfb_chr_prop1185_00",
+   "kind": "chara"
+  },
+  {
+   "id": "game-controller",
+   "name": "Game Controller",
+   "category": "gadgets",
+   "prefab": "3d/chara/prop/prop1320_00/pfb_chr_prop1320_00",
+   "kind": "chara"
+  },
+  {
+   "id": "binoculars",
+   "name": "Binoculars",
+   "category": "gadgets",
+   "prefab": "3d/chara/prop/prop1385_00/pfb_chr_prop1385_00",
+   "kind": "chara"
+  },
+  {
+   "id": "camera",
+   "name": "Camera",
+   "category": "gadgets",
+   "prefab": "3d/chara/prop/prop1416_00/pfb_chr_prop1416_00",
+   "kind": "chara"
+  },
+  {
+   "id": "drone",
+   "name": "Drone",
+   "category": "gadgets",
+   "prefab": "3d/chara/prop/prop1443_00/pfb_chr_prop1443_00",
+   "kind": "chara"
+  },
+  {
+   "id": "video-camera",
+   "name": "Video Camera",
+   "category": "gadgets",
+   "prefab": "3d/chara/prop/prop1446_00/pfb_chr_prop1446_00",
+   "kind": "chara"
+  },
+  {
+   "id": "retro-camera",
+   "name": "Retro Camera",
+   "category": "gadgets",
+   "prefab": "3d/chara/prop/prop1466_00/pfb_chr_prop1466_00",
+   "kind": "chara"
+  },
+  {
+   "id": "trunk",
+   "name": "Trunk",
+   "category": "gadgets",
+   "prefab": "3d/chara/prop/prop1522_00/pfb_chr_prop1522_00",
+   "kind": "chara"
+  },
+  {
+   "id": "sports-car",
+   "name": "Sports Car",
+   "category": "gadgets",
+   "prefab": "3d/chara/prop/prop1573_00/pfb_chr_prop1573_00",
+   "kind": "chara"
+  },
+  {
+   "id": "mummy-plush",
+   "name": "Mummy Plush",
+   "category": "seasonal",
+   "prefab": "3d/chara/prop/prop1132_00/pfb_chr_prop1132_00",
+   "kind": "chara"
+  },
+  {
+   "id": "bat",
+   "name": "Bat",
+   "category": "seasonal",
+   "prefab": "3d/chara/prop/prop1133_00/pfb_chr_prop1133_00",
+   "kind": "chara"
+  },
+  {
+   "id": "pumpkin-bat",
+   "name": "Pumpkin Bat",
+   "category": "seasonal",
+   "prefab": "3d/chara/prop/prop1134_00/pfb_chr_prop1134_00",
+   "kind": "chara"
+  },
+  {
+   "id": "gingerbread-man",
+   "name": "Gingerbread Man",
+   "category": "seasonal",
+   "prefab": "3d/chara/prop/prop1154_00/pfb_chr_prop1154_00",
+   "kind": "chara"
+  },
+  {
+   "id": "gingerbread-uma",
+   "name": "Gingerbread Uma",
+   "category": "seasonal",
+   "prefab": "3d/chara/prop/prop1155_00/pfb_chr_prop1155_00",
+   "kind": "chara"
+  },
+  {
+   "id": "heart-chocolate",
+   "name": "Heart Chocolate",
+   "category": "seasonal",
+   "prefab": "3d/chara/prop/prop1187_00/pfb_chr_prop1187_00",
+   "kind": "chara"
+  },
+  {
+   "id": "pumpkin-ghost",
+   "name": "Pumpkin Ghost",
+   "category": "seasonal",
+   "prefab": "3d/chara/prop/prop1255_00/pfb_chr_prop1255_00",
+   "kind": "chara"
+  },
+  {
+   "id": "snow-bunny",
+   "name": "Snow Bunny",
+   "category": "seasonal",
+   "prefab": "3d/chara/prop/prop1256_00/pfb_chr_prop1256_00",
+   "kind": "chara"
+  },
+  {
+   "id": "mochi-mortar",
+   "name": "Mochi Mortar",
+   "category": "seasonal",
+   "prefab": "3d/chara/prop/prop1281_00/pfb_chr_prop1281_00",
+   "kind": "chara"
+  },
+  {
+   "id": "mochi-mallet",
+   "name": "Mochi Mallet",
+   "category": "seasonal",
+   "prefab": "3d/chara/prop/prop1282_00/pfb_chr_prop1282_00",
+   "kind": "chara"
+  },
+  {
+   "id": "kagami-mochi",
+   "name": "Kagami Mochi",
+   "category": "seasonal",
+   "prefab": "3d/chara/prop/prop1283_00/pfb_chr_prop1283_00",
+   "kind": "chara"
+  },
+  {
+   "id": "sleigh",
+   "name": "Sleigh",
+   "category": "seasonal",
+   "prefab": "3d/chara/prop/prop4011_00/pfb_chr_prop4011_00",
+   "kind": "chara"
+  },
+  {
+   "id": "mikoshi",
+   "name": "Mikoshi",
+   "category": "seasonal",
+   "prefab": "3d/chara/prop/prop4035_00/pfb_chr_prop4035_00",
+   "kind": "chara"
+  },
+  {
+   "id": "lucky-carrot",
+   "name": "Lucky Carrot",
+   "category": "seasonal",
+   "prefab": "3d/chara/toonprop/toon_prop1125_00/pfb_toon_prop1125_00",
+   "kind": "chara"
+  },
+  {
+   "id": "golden-horseshoe",
+   "name": "Golden Horseshoe",
+   "category": "trophies",
+   "prefab": "3d/chara/prop/prop1115_00/pfb_chr_prop1115_00",
+   "kind": "chara"
+  },
+  {
+   "id": "victory-wreath",
+   "name": "Victory Wreath",
+   "category": "trophies",
+   "prefab": "3d/chara/prop/prop1321_00/pfb_chr_prop1321_00",
+   "kind": "chara"
+  },
+  {
+   "id": "triumphal-arch",
+   "name": "Triumphal Arch",
+   "category": "trophies",
+   "prefab": "3d/chara/prop/prop1369_00/pfb_chr_prop1369_00",
+   "kind": "chara"
+  },
+  {
+   "id": "uma-statue",
+   "name": "Uma Statue",
+   "category": "trophies",
+   "prefab": "3d/chara/prop/prop1637_00/pfb_chr_prop1637_00",
+   "kind": "chara"
+  },
+  {
+   "id": "goddess-statue",
+   "name": "Goddess Statue",
+   "category": "trophies",
+   "prefab": "3d/chara/prop/prop1642_00/pfb_chr_prop1642_00",
+   "kind": "chara"
+  },
+  {
+   "id": "horseshoe-trophy",
+   "name": "Horseshoe Trophy",
+   "category": "trophies",
+   "prefab": "3d/chara/prop/prop1662_00/pfb_chr_prop1662_00",
+   "kind": "chara"
+  },
+  {
+   "id": "shadow-knight",
+   "name": "Shadow Knight",
+   "category": "trophies",
+   "prefab": "3d/chara/toonprop/toon_prop1134_00/pfb_toon_prop1134_00",
+   "kind": "chara"
+  },
+  {
+   "id": "silver-cup",
+   "name": "Silver Cup",
+   "category": "trophies",
+   "prefab": "3d/env/mini/mini10001/prop/pfb_env_mini10001_prop000_000",
+   "kind": "env"
+  },
+  {
+   "id": "trophy-plaque",
+   "name": "Trophy Plaque",
+   "category": "trophies",
+   "prefab": "3d/env/mini/mini10001/prop/pfb_env_mini10001_prop001_000",
+   "kind": "env"
+  }
+ ]
+}

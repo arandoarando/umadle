@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" class="songs-page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dance changelog · Umadle</title>
+<link rel="icon" href="icons/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="./style.css?v=ac784ade">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem("uma-theme") ?? "light"; } catch {}
+</script>
+</head>
+<body>
+<main>
+  <a href="./">Back to Umadle</a>
+  <h1 id="update-date">Dance changelog</h1>
+  <section class="song-search" aria-label="Dance library">
+    <label for="dance-search">Search the dance library</label>
+    <input id="dance-search" type="search" placeholder="Dance name" autocomplete="off" disabled>
+    <p id="search-status" role="status">Loading the dance library…</p>
+    <ul id="search-results" class="dance-list" translate="no" hidden></ul>
+  </section>
+  <section aria-labelledby="added-heading">
+    <h2 id="added-heading">Dances added</h2>
+    <p id="update-status" role="status">Loading the dance changelog…</p>
+    <ul id="added-dances" class="dance-list" translate="no" hidden></ul>
+  </section>
+</main>
+<script type="module">
+import { lang, LOCALE, t } from "./i18n.js?v=9b5b15c1";
+
+const heading = document.getElementById("update-date");
+const input = document.getElementById("dance-search");
+const searchStatus = document.getElementById("search-status");
+const results = document.getElementById("search-results");
+const updateStatus = document.getElementById("update-status");
+const added = document.getElementById("added-dances");
+document.title = `${t("Dance changelog")} · Umadle`;
+
+const byName = new Intl.Collator("en", { numeric: true, sensitivity: "base" }).compare;
+const searchable = name => name.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
+
+function showDances(list, dances) {
+  list.replaceChildren(...dances.map(({ id, name }) => {
+    const item = document.createElement("li");
+    const img = Object.assign(document.createElement("img"), { src: `thumbs/dances/${id}.webp`, alt: "", loading: "lazy", width: 40, height: 40 });
+    img.onerror = () => img.remove();
+    item.append(img, name);
+    return item;
+  }));
+  list.hidden = dances.length === 0;
+}
+
+async function readJson(url) {
+  const response = await fetch(url, { cache: "no-cache" });
+  if (!response.ok) throw new Error(`Could not load ${url}`);
+  return response.json();
+}
+
+// Same names as the game: anims/names.json, else "Dance N" by position among the _loop clips.
+const library = Promise.all([readJson("./anims/index.json"), readJson("./anims/names.json").catch(() => ({}))])
+  .then(([anims, names]) => {
+    const loops = anims.filter(a => a.endsWith("_loop"));
+    return new Map(loops.map((id, i) => [id, names[id] ?? `Dance ${i + 1}`]));
+  });
+library.then(dances => {
+  const all = [...dances].map(([id, name]) => ({ id, name, search: searchable(name) })).sort((a, b) => byName(a.name, b.name));
+  function search() {
+    const query = searchable(input.value.trim());
+    const matches = query ? all.filter(d => d.search.includes(query)) : [];
+    searchStatus.textContent = query ? (matches.length ? "Already in the game" : "No matching dances in the game.") : "";
+    showDances(results, matches);
+  }
+  input.addEventListener("input", search);
+  input.disabled = false;
+  search();
+}).catch(() => { searchStatus.textContent = "Could not load the dance library."; });
+
+const requested = new URLSearchParams(location.search).get("d");
+Promise.all([readJson("./dance-changelog.json"), library]).then(([updates, dances]) => {
+  const date = requested ?? Object.keys(updates).sort().at(-1);
+  if (!date || !Object.hasOwn(updates, date)) {
+    updateStatus.textContent = requested === null ? "No dance updates recorded yet." : "No dance update recorded for this date.";
+    return;
+  }
+  heading.textContent = new Intl.DateTimeFormat(LOCALE[lang], {
+    dateStyle: "long", timeZone: "UTC",
+  }).format(new Date(`${date}T00:00:00Z`));
+  const list = updates[date].filter(id => dances.has(id)).map(id => ({ id, name: dances.get(id) }));
+  showDances(added, list.sort((a, b) => byName(a.name, b.name)));
+  updateStatus.hidden = true;
+}).catch(() => { updateStatus.textContent = "Could not load the dance changelog."; });
+</script>
+</body>
+</html>

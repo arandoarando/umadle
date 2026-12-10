@@ -1,0 +1,346 @@
+[
+  {
+    "id": "standing-idle",
+    "name": "Standing Idle",
+    "file": "anims/emotes/standing-idle.umac",
+    "tallFile": "anims/tall/emotes/standing-idle.umac",
+    "idle": true,
+    "duration": 2.0,
+    "tallDuration": 2.3333333333333335,
+    "source": "anm_min_eve_chr1108_00_idle01_loop",
+    "tallSource": "anm_eve_type00_homestand13_loop",
+    "expression": null
+  },
+  {
+    "id": "sitting-idle",
+    "name": "Sitting Idle",
+    "file": "anims/emotes/sitting-idle.umac",
+    "tallFile": "anims/tall/emotes/sitting-idle.umac",
+    "idle": true,
+    "duration": 1.3333333333333333,
+    "tallDuration": 2.0,
+    "source": "anm_min_eve_type00_chair01_loop",
+    "tallSource": "anm_eve_type00_sitdown01_loop",
+    "expression": null
+  },
+  {
+    "id": "clap",
+    "name": "Clap",
+    "file": "anims/emotes/clap.umac",
+    "tallFile": "anims/tall/emotes/clap.umac",
+    "idle": false,
+    "duration": 2.8666666666666667,
+    "tallDuration": 3.9,
+    "source": "anm_min_eve_type00_clap01_loop",
+    "tallSource": "anm_eve_type00_clap01_loop",
+    "expression": "Open Smile",
+    "loop": [
+      0.7666666666666667,
+      2.3666666666666667
+    ],
+    "tallLoop": [
+      1.8,
+      3.4
+    ]
+  },
+  {
+    "id": "nod",
+    "name": "Nod",
+    "file": "anims/emotes/nod.umac",
+    "tallFile": "anims/tall/emotes/nod.umac",
+    "idle": false,
+    "duration": 1.0,
+    "tallDuration": 1.0,
+    "source": "anm_eve_type00_yesb_plus",
+    "tallSource": "anm_eve_type00_yesb_plus",
+    "expression": "Neutral",
+    "loop": [
+      0.0,
+      1.0
+    ],
+    "tallLoop": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "id": "wave",
+    "name": "Wave",
+    "file": "anims/emotes/wave.umac",
+    "tallFile": "anims/tall/emotes/wave.umac",
+    "idle": false,
+    "duration": 1.9333333333333333,
+    "tallDuration": 1.9333333333333333,
+    "source": "anm_min_eve_type00_byebye01",
+    "tallSource": "anm_eve_type00_byebye01",
+    "expression": "Smile",
+    "loop": [
+      0.8,
+      1.3
+    ],
+    "tallLoop": [
+      0.8,
+      1.3
+    ]
+  },
+  {
+    "id": "cheer",
+    "name": "Cheer",
+    "file": "anims/emotes/cheer.umac",
+    "tallFile": "anims/tall/emotes/cheer.umac",
+    "idle": false,
+    "duration": 2.3,
+    "tallDuration": 4.1,
+    "source": "anm_min_eve_type00_yell01_loop",
+    "tallSource": "anm_eve_type00_yell01_loop",
+    "expression": "Hype",
+    "loop": [
+      0.8,
+      1.8
+    ],
+    "tallLoop": [
+      1.6,
+      3.6
+    ]
+  },
+  {
+    "id": "bow",
+    "name": "Bow",
+    "file": "anims/emotes/bow.umac",
+    "tallFile": "anims/tall/emotes/bow.umac",
+    "idle": false,
+    "duration": 2.533333333333333,
+    "tallDuration": 3.5,
+    "source": "anm_min_eve_type00_bow02_loop",
+    "tallSource": "anm_eve_type00_bow02_loop",
+    "expression": "Closed-Eye Smile",
+    "loop": [
+      0.6666666666666666,
+      1.8666666666666667
+    ],
+    "tallLoop": [
+      1.1333333333333333,
+      2.3333333333333335
+    ]
+  },
+  {
+    "id": "fist-pump",
+    "name": "Fist Pump",
+    "file": "anims/emotes/fist-pump.umac",
+    "tallFile": "anims/tall/emotes/fist-pump.umac",
+    "idle": false,
+    "duration": 2.8333333333333335,
+    "tallDuration": 2.8333333333333335,
+    "source": "anm_min_eve_type00_gatts03_loop",
+    "tallSource": "anm_eve_type00_gatts03_loop",
+    "expression": "Fired Up",
+    "loop": [
+      0.6666666666666666,
+      2.3333333333333335
+    ],
+    "tallLoop": [
+      0.6666666666666666,
+      2.3333333333333335
+    ]
+  },
+  {
+    "id": "happy",
+    "name": "Happy",
+    "file": "anims/emotes/happy.umac",
+    "tallFile": "anims/tall/emotes/happy.umac",
+    "idle": false,
+    "duration": 4.033333333333333,
+    "tallDuration": 4.033333333333333,
+    "source": "anm_min_eve_type00_happy03_loop",
+    "tallSource": "anm_eve_type00_happy03_loop",
+    "expression": "Happy",
+    "loop": [
+      0.8666666666666667,
+      3.533333333333333
+    ],
+    "tallLoop": [
+      0.8666666666666667,
+      3.533333333333333
+    ]
+  },
+  {
+    "id": "laugh",
+    "name": "Laugh",
+    "file": "anims/emotes/laugh.umac",
+    "tallFile": "anims/tall/emotes/laugh.umac",
+    "idle": false,
+    "duration": 4.166666666666667,
+    "tallDuration": 4.166666666666667,
+    "source": "anm_min_eve_type00_laugh02_loop",
+    "tallSource": "anm_eve_type00_laugh02_loop",
+    "expression": "Beam",
+    "loop": [
+      1.5333333333333334,
+      3.6666666666666665
+    ],
+    "tallLoop": [
+      1.5333333333333334,
+      3.6666666666666665
+    ]
+  },
+  {
+    "id": "surprised",
+    "name": "Surprised",
+    "file": "anims/emotes/surprised.umac",
+    "tallFile": "anims/tall/emotes/surprised.umac",
+    "idle": false,
+    "duration": 2.1666666666666665,
+    "tallDuration": 2.466666666666667,
+    "source": "anm_min_eve_type00_surprise01_loop",
+    "tallSource": "anm_eve_type00_surprise01_loop",
+    "expression": "Shocked",
+    "loop": [
+      0.3333333333333333,
+      1.6666666666666667
+    ],
+    "tallLoop": [
+      0.7333333333333333,
+      2.066666666666667
+    ]
+  },
+  {
+    "id": "idea",
+    "name": "Lightbulb Moment",
+    "file": "anims/emotes/idea.umac",
+    "tallFile": "anims/tall/emotes/idea.umac",
+    "idle": false,
+    "duration": 2.966666666666667,
+    "tallDuration": 3.1666666666666665,
+    "source": "anm_min_eve_type00_idea01_loop",
+    "tallSource": "anm_eve_type00_idea01_loop",
+    "expression": "Starry-Eyed",
+    "loop": [
+      0.8,
+      2.466666666666667
+    ],
+    "tallLoop": [
+      1.0,
+      2.6666666666666665
+    ]
+  },
+  {
+    "id": "peace-sign",
+    "name": "Peace Sign",
+    "file": "anims/emotes/peace-sign.umac",
+    "tallFile": "anims/tall/emotes/peace-sign.umac",
+    "idle": false,
+    "duration": 3.0,
+    "tallDuration": 3.3333333333333335,
+    "source": "anm_min_eve_type00_peace02_loop",
+    "tallSource": "anm_eve_type00_peace02_loop",
+    "expression": "Wink",
+    "loop": [
+      0.6666666666666666,
+      2.3333333333333335
+    ],
+    "tallLoop": [
+      1.0,
+      2.6666666666666665
+    ]
+  },
+  {
+    "id": "arms-crossed",
+    "name": "Cross Arms",
+    "file": "anims/emotes/arms-crossed.umac",
+    "tallFile": "anims/tall/emotes/arms-crossed.umac",
+    "idle": false,
+    "duration": 3.6666666666666665,
+    "tallDuration": 3.6666666666666665,
+    "source": "anm_min_eve_type00_udekumi02_loop",
+    "tallSource": "anm_eve_type00_udekumi02_loop",
+    "expression": "Cool",
+    "loop": [
+      1.5,
+      3.1666666666666665
+    ],
+    "tallLoop": [
+      1.5,
+      3.1666666666666665
+    ]
+  },
+  {
+    "id": "bashful",
+    "name": "Bashful",
+    "file": "anims/emotes/bashful.umac",
+    "tallFile": "anims/tall/emotes/bashful.umac",
+    "idle": false,
+    "duration": 2.2333333333333334,
+    "tallDuration": 3.066666666666667,
+    "source": "anm_min_eve_type00_shy01_loop",
+    "tallSource": "anm_eve_type00_shy01_loop",
+    "expression": "Flustered",
+    "loop": [
+      0.4,
+      1.7333333333333334
+    ],
+    "tallLoop": [
+      1.3333333333333333,
+      2.6666666666666665
+    ]
+  },
+  {
+    "id": "hands-on-hips",
+    "name": "Hands on Hips",
+    "file": "anims/emotes/hands-on-hips.umac",
+    "tallFile": "anims/tall/emotes/hands-on-hips.umac",
+    "idle": false,
+    "duration": 2.9,
+    "tallDuration": 3.566666666666667,
+    "source": "anm_min_eve_type00_koshiate01_loop",
+    "tallSource": "anm_eve_type00_koshiate01_loop",
+    "expression": "Confident",
+    "loop": [
+      0.7333333333333333,
+      2.4
+    ],
+    "tallLoop": [
+      1.4,
+      3.066666666666667
+    ]
+  },
+  {
+    "id": "exasperated",
+    "name": "Exasperated",
+    "file": "anims/emotes/exasperated.umac",
+    "tallFile": "anims/tall/emotes/exasperated.umac",
+    "idle": false,
+    "duration": 2.6666666666666665,
+    "tallDuration": 2.8666666666666667,
+    "source": "anm_min_eve_type00_akire02_loop",
+    "tallSource": "anm_eve_type00_akire02_loop",
+    "expression": "Annoyed",
+    "loop": [
+      0.5,
+      2.1666666666666665
+    ],
+    "tallLoop": [
+      0.7,
+      2.3666666666666667
+    ]
+  },
+  {
+    "id": "tired",
+    "name": "Tired",
+    "file": "anims/emotes/tired.umac",
+    "tallFile": "anims/tall/emotes/tired.umac",
+    "idle": false,
+    "duration": 3.0,
+    "tallDuration": 3.1666666666666665,
+    "source": "anm_min_eve_type00_tired01_loop",
+    "tallSource": "anm_eve_type00_tired01_loop",
+    "expression": "Sleepy",
+    "loop": [
+      0.8333333333333334,
+      2.5
+    ],
+    "tallLoop": [
+      1.1666666666666667,
+      2.6666666666666665
+    ]
+  }
+]

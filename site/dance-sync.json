@@ -1,0 +1,3913 @@
+{
+  "version": 1,
+  "dances": {
+    "anm_min_eve_type00_dance01_loop": {
+      "n": 2,
+      "low": 0.4091,
+      "hit": 0,
+      "t": 0.4091,
+      "slower": 0.28,
+      "faster": 0.8,
+      "energy": 0.18
+    },
+    "anm_min_eve_type00_dance05_loop": {
+      "n": 2,
+      "low": 0.3933,
+      "hit": 0,
+      "t": 0.3933,
+      "slower": 0.4,
+      "faster": 0.6,
+      "energy": 0.16
+    },
+    "anm_min_eve_type00_dance09_loop": {
+      "n": 4,
+      "low": 0.1155,
+      "hit": 0,
+      "t": 0.1155,
+      "slower": 0.3,
+      "faster": 0.4,
+      "energy": 0.04
+    },
+    "anm_min_eve_type00_dance11_loop": {
+      "n": 2,
+      "low": 0.5544,
+      "hit": 0,
+      "t": 0.5544,
+      "slower": 0.2,
+      "faster": 0.8,
+      "energy": 0.02
+    },
+    "anm_min_eve_type00_dance13_loop": {
+      "n": 2,
+      "low": 0.573,
+      "hit": 0,
+      "t": 0.573,
+      "slower": 0.1,
+      "faster": 0.8,
+      "energy": 0.01
+    },
+    "anm_min_eve_type00_dance14_loop": {
+      "n": 2,
+      "low": 0.8705,
+      "hit": 0,
+      "t": 0.8705,
+      "slower": 0.3,
+      "faster": 0.35,
+      "energy": 0.03
+    },
+    "anm_min_eve_type00_dance15_loop": {
+      "n": 2,
+      "low": 0.331,
+      "hit": 1,
+      "t": 1.4476,
+      "slower": 0.2,
+      "faster": 0.1,
+      "energy": 0
+    },
+    "anm_min_eve_type00_music01_loop": {
+      "n": 2,
+      "low": 0.9858,
+      "hit": 0,
+      "t": 0.9858,
+      "slower": 0.15,
+      "faster": 0.5,
+      "energy": 0.02
+    },
+    "anm_min_eve_type00_music02_loop": {
+      "n": 4,
+      "low": 0.0169,
+      "hit": 2,
+      "t": 0.7169,
+      "slower": 0.25,
+      "faster": 0.7,
+      "energy": 0.16
+    },
+    "anm_min_eve_type00_music03_loop": {
+      "n": 1,
+      "low": 0.7153,
+      "hit": 0,
+      "t": 0.7153,
+      "slower": 0.4,
+      "faster": 0.8,
+      "energy": 0.09
+    },
+    "anm_min_eve_type00_music04_loop": {
+      "n": 2,
+      "low": 0.6241,
+      "hit": 1,
+      "t": 1.3075,
+      "slower": 0.26,
+      "faster": 0.37,
+      "energy": 0.05
+    },
+    "anm_min_eve_type00_music05_loop": {
+      "n": 1,
+      "low": 0.1384,
+      "hit": 0,
+      "t": 0.1384,
+      "slower": 0.1,
+      "faster": 0.2,
+      "energy": 0.05
+    },
+    "anm_min_eve_type00_music06_loop": {
+      "n": 2,
+      "low": 0.0848,
+      "hit": 1,
+      "t": 1.0014,
+      "slower": 0.26,
+      "faster": 0.59,
+      "energy": 0.02
+    },
+    "anm_min_eve_type00_music07_loop": {
+      "n": 1,
+      "low": 0.2029,
+      "hit": 0,
+      "t": 0.2029,
+      "slower": 0.2,
+      "faster": 0.11,
+      "energy": 0
+    },
+    "anm_min_eve_type00_music08_loop": {
+      "n": 21,
+      "low": 0.2348,
+      "hit": 5,
+      "t": 1.7348,
+      "slower": 0.1,
+      "faster": 0.25,
+      "energy": 0.36
+    },
+    "anm_min_eve_type00_music09_loop": {
+      "n": 19,
+      "low": 0.2459,
+      "hit": 6,
+      "t": 1.8775,
+      "slower": 0.17,
+      "faster": 0.15,
+      "energy": 0.15
+    },
+    "anm_min_stage_cir_type00_03_501_loop": {
+      "n": 156,
+      "low": 0.0362,
+      "hit": 109,
+      "t": 76.9884,
+      "energy": 0.26
+    },
+    "fn_100_pure_love_loop": {
+      "n": 44,
+      "low": 0.3496,
+      "hit": 20,
+      "t": 7.9405,
+      "energy": 0.82
+    },
+    "fn_12_to_12_loop": {
+      "n": 16,
+      "low": 0.1827,
+      "hit": 12,
+      "t": 6.0077,
+      "energy": 0.64
+    },
+    "fn_15_minutes_loop": {
+      "n": 32,
+      "low": 0.1023,
+      "hit": 31,
+      "t": 14.6658,
+      "energy": 0.21
+    },
+    "fn_360_loop": {
+      "n": 8,
+      "low": 0.4511,
+      "hit": 4,
+      "t": 4.4511,
+      "energy": 0.62
+    },
+    "fn_6_foot_7_foot_loop": {
+      "n": 90,
+      "low": 0.0163,
+      "hit": 42,
+      "t": 15.7274,
+      "energy": 0.16
+    },
+    "fn_a_bar_song_loop": {
+      "n": 16,
+      "low": 0.297,
+      "hit": 10,
+      "t": 7.7136,
+      "energy": 0.48
+    },
+    "fn_a_tear_in_space_airlock_loop": {
+      "n": 16,
+      "low": 0.2713,
+      "hit": 12,
+      "t": 7.9463,
+      "energy": 0.32
+    },
+    "fn_agora_hills_loop": {
+      "n": 16,
+      "low": 0.7131,
+      "hit": 8,
+      "t": 7.4965,
+      "energy": 0.01
+    },
+    "fn_aint_it_fun_loop": {
+      "n": 9,
+      "low": 0.4814,
+      "hit": 1,
+      "t": 1.5703,
+      "energy": 0.73
+    },
+    "fn_air_shredder_loop": {
+      "n": 12,
+      "low": 0.0254,
+      "hit": 0,
+      "t": 0.0254,
+      "energy": 0.5
+    },
+    "fn_all_about_that_bass_loop": {
+      "n": 16,
+      "low": 0.0151,
+      "hit": 11,
+      "t": 4.9192,
+      "energy": 0.58
+    },
+    "fn_all_i_want_for_christmas_is_you_loop": {
+      "n": 80,
+      "low": 0.371,
+      "hit": 75,
+      "t": 30.3085,
+      "energy": 0.18
+    },
+    "fn_all_red_loop": {
+      "n": 8,
+      "low": 0.1402,
+      "hit": 3,
+      "t": 2.6777,
+      "energy": 0.6
+    },
+    "fn_ambitious_loop": {
+      "n": 16,
+      "low": 0.4371,
+      "hit": 8,
+      "t": 5.0704,
+      "energy": 0.29
+    },
+    "fn_aperture_loop": {
+      "n": 16,
+      "low": 0.0487,
+      "hit": 8,
+      "t": 3.7987,
+      "energy": 0.89
+    },
+    "fn_apt_loop": {
+      "n": 32,
+      "low": 0.192,
+      "hit": 3,
+      "t": 1.4013,
+      "energy": 0.74
+    },
+    "fn_around_the_world_loop": {
+      "n": 8,
+      "low": 0.7721,
+      "hit": 6,
+      "t": 6.6971,
+      "energy": 0.08
+    },
+    "fn_ask_me_loop": {
+      "n": 1,
+      "low": 2.9427,
+      "hit": 0,
+      "t": 2.9427,
+      "energy": 0.72
+    },
+    "fn_assumptions_loop": {
+      "n": 3,
+      "low": 0.0186,
+      "hit": 0,
+      "t": 0.0186,
+      "energy": 0.51
+    },
+    "fn_atmosphere_loop": {
+      "n": 32,
+      "low": 0.1993,
+      "hit": 31,
+      "t": 15.0535,
+      "energy": 0.97
+    },
+    "fn_attraction_loop": {
+      "n": 20,
+      "low": 0.29,
+      "hit": 4,
+      "t": 2.13,
+      "energy": 0.34
+    },
+    "fn_back_on_74_loop": {
+      "n": 8,
+      "low": 0.337,
+      "hit": 4,
+      "t": 3.637,
+      "slower": 0.12,
+      "faster": 0.37,
+      "energy": 0.71
+    },
+    "fn_bad_guy_loop": {
+      "n": 18,
+      "low": 0.381,
+      "hit": 0,
+      "t": 0.381,
+      "energy": 0.57
+    },
+    "fn_baila_loop": {
+      "n": 18,
+      "low": 0.0985,
+      "hit": 1,
+      "t": 0.53,
+      "energy": 0.53
+    },
+    "fn_baile_inolvidable_loop": {
+      "n": 32,
+      "low": 0.5517,
+      "hit": 4,
+      "t": 3.2183,
+      "energy": 0.72
+    },
+    "fn_barbaras_rhabarberbar_loop": {
+      "n": 16,
+      "low": 0.3406,
+      "hit": 10,
+      "t": 5.5489,
+      "energy": 0.74
+    },
+    "fn_bb_belt_loop": {
+      "n": 16,
+      "low": 0.1932,
+      "hit": 12,
+      "t": 5.4432,
+      "energy": 0.24
+    },
+    "fn_bed_chem_loop": {
+      "n": 36,
+      "low": 0.5434,
+      "hit": 28,
+      "t": 16.2286,
+      "energy": 0.31
+    },
+    "fn_beggin_loop": {
+      "n": 16,
+      "low": 0.0463,
+      "hit": 14,
+      "t": 6.5213,
+      "energy": 0.11
+    },
+    "fn_bend_back_loop": {
+      "n": 16,
+      "low": 0.2857,
+      "hit": 12,
+      "t": 7.5607,
+      "energy": 0.09
+    },
+    "fn_best_mates_loop": {
+      "n": 2,
+      "low": 0.0438,
+      "hit": 0,
+      "t": 0.0438,
+      "energy": 0.97
+    },
+    "fn_bet_loop": {
+      "n": 16,
+      "low": 0.1903,
+      "hit": 12,
+      "t": 5.9903,
+      "energy": 0.64
+    },
+    "fn_bhangra_boogie_loop": {
+      "n": 32,
+      "low": 0.1255,
+      "hit": 12,
+      "t": 4.1755,
+      "energy": 0.88
+    },
+    "fn_bibbidiba_loop": {
+      "n": 38,
+      "low": 0.4119,
+      "hit": 16,
+      "t": 8.5523,
+      "slower": 0.07,
+      "faster": 0.34,
+      "auto": 37,
+      "override": true,
+      "energy": 0.2
+    },
+    "fn_big_dawgs_loop": {
+      "n": 16,
+      "low": 0.1196,
+      "hit": 0,
+      "t": 0.1196,
+      "energy": 0.19
+    },
+    "fn_big_feeling_loop": {
+      "n": 24,
+      "low": 0.1291,
+      "hit": 0,
+      "t": 0.1291,
+      "energy": 0.65
+    },
+    "fn_big_guy_from_the_spongebob_movie_search_for_squarepants_loop": {
+      "n": 18,
+      "low": 0.0322,
+      "hit": 16,
+      "t": 7.7952,
+      "energy": 0.22
+    },
+    "fn_billie_jean_loop": {
+      "n": 17,
+      "low": 0.2632,
+      "hit": 8,
+      "t": 4.4514,
+      "slower": 0.06,
+      "faster": 0.5,
+      "energy": 0.26
+    },
+    "fn_billy_bounce_loop": {
+      "n": 32,
+      "low": 0.1004,
+      "hit": 16,
+      "t": 5.7004,
+      "energy": 0.78
+    },
+    "fn_bim_bam_boom_loop": {
+      "n": 16,
+      "low": 0.224,
+      "hit": 0,
+      "t": 0.224,
+      "energy": 0.31
+    },
+    "fn_birdbrain_loop": {
+      "n": 64,
+      "low": 0.3391,
+      "hit": 11,
+      "t": 4.4584,
+      "slower": 0.25,
+      "faster": 0.25,
+      "auto": 27,
+      "override": true,
+      "energy": 0.22
+    },
+    "fn_bittersweet_loop": {
+      "n": 16,
+      "low": 0.1406,
+      "hit": 12,
+      "t": 6.6656,
+      "energy": 0.56
+    },
+    "fn_bizcochito_loop": {
+      "n": 32,
+      "low": 0.1333,
+      "hit": 0,
+      "t": 0.1333,
+      "energy": 0.68
+    },
+    "fn_blah_blah_blah_loop": {
+      "n": 16,
+      "low": 0.4079,
+      "hit": 7,
+      "t": 3.6017,
+      "energy": 0.42
+    },
+    "fn_blinding_lights_loop": {
+      "n": 1,
+      "low": 7.8677,
+      "hit": 0,
+      "t": 7.8677,
+      "energy": 0.27
+    },
+    "fn_bodies_loop": {
+      "n": 16,
+      "low": 0.4269,
+      "hit": 11,
+      "t": 5.2623,
+      "energy": 0.29
+    },
+    "fn_bold_stance_loop": {
+      "n": 8,
+      "low": 0.0892,
+      "hit": 0,
+      "t": 0.0892,
+      "energy": 0.83
+    },
+    "fn_boneless_loop": {
+      "n": 11,
+      "low": 0.0875,
+      "hit": 8,
+      "t": 2.3905,
+      "energy": 1
+    },
+    "fn_boney_bounce_loop": {
+      "n": 15,
+      "low": 0.1637,
+      "hit": 9,
+      "t": 5.2237,
+      "energy": 0.5
+    },
+    "fn_bood_up_groove_loop": {
+      "n": 16,
+      "low": 0.4168,
+      "hit": 4,
+      "t": 2.5418,
+      "energy": 0.35
+    },
+    "fn_boogie_down_loop": {
+      "n": 8,
+      "low": 0.0554,
+      "hit": 0,
+      "t": 0.0554,
+      "energy": 0.98
+    },
+    "fn_boom_boom_bass_loop": {
+      "n": 16,
+      "low": 0.1024,
+      "hit": 11,
+      "t": 5.6253,
+      "energy": 0.77
+    },
+    "fn_bounce_wit_it_loop": {
+      "n": 1,
+      "low": 1.0185,
+      "hit": 0,
+      "t": 1.0185,
+      "energy": 0.29
+    },
+    "fn_bouncy_loop": {
+      "n": 16,
+      "low": 0.2505,
+      "hit": 7,
+      "t": 3.4151,
+      "energy": 0.38
+    },
+    "fn_boys_a_liar_loop": {
+      "n": 1,
+      "low": 1.5213,
+      "hit": 0,
+      "t": 1.5213,
+      "energy": 0.38
+    },
+    "fn_bpm_breakdown_loop": {
+      "n": 35,
+      "low": 0.1884,
+      "hit": 34,
+      "t": 15.2131,
+      "slower": 0.07,
+      "faster": 0.5,
+      "energy": 0.65
+    },
+    "fn_bratty_loop": {
+      "n": 32,
+      "low": 0.4379,
+      "hit": 6,
+      "t": 3.2879,
+      "energy": 0.08
+    },
+    "fn_breakdown_loop": {
+      "n": 14,
+      "low": 0.2952,
+      "hit": 6,
+      "t": 3.3952,
+      "energy": 0.97
+    },
+    "fn_breakin_loop": {
+      "n": 16,
+      "low": 0.3183,
+      "hit": 4,
+      "t": 2.3933,
+      "energy": 0.99
+    },
+    "fn_breakneck_loop": {
+      "n": 16,
+      "low": 0.2639,
+      "hit": 4,
+      "t": 2.3223,
+      "energy": 0.99
+    },
+    "fn_bring_it_around_loop": {
+      "n": 4,
+      "low": 0.4389,
+      "hit": 1,
+      "t": 1.1306,
+      "energy": 0.1
+    },
+    "fn_brokenhearted_loop": {
+      "n": 16,
+      "low": 0.1392,
+      "hit": 4,
+      "t": 1.9559,
+      "energy": 0.78
+    },
+    "fn_bubblegum_2_loop": {
+      "n": 24,
+      "low": 0.257,
+      "hit": 23,
+      "t": 9.0418,
+      "slower": 0.14,
+      "faster": 0.57,
+      "energy": 0.33
+    },
+    "fn_bubblegum_loop": {
+      "n": 36,
+      "low": 0.487,
+      "hit": 24,
+      "t": 12.6426,
+      "slower": 0.23,
+      "faster": 0.5,
+      "auto": 19,
+      "override": true,
+      "energy": 0.8
+    },
+    "fn_buckle_up_loop": {
+      "n": 8,
+      "low": 0.3795,
+      "hit": 6,
+      "t": 4.7795,
+      "energy": 0.1
+    },
+    "fn_buddy_holly_loop": {
+      "n": 33,
+      "low": 0.1045,
+      "hit": 16,
+      "t": 8.0722,
+      "energy": 0.31
+    },
+    "fn_build_up_loop": {
+      "n": 14,
+      "low": 0.2121,
+      "hit": 11,
+      "t": 7.5192,
+      "slower": 0.12,
+      "faster": 0.6,
+      "auto": 0,
+      "override": true,
+      "energy": 0.25
+    },
+    "fn_buzzin_loop": {
+      "n": 12,
+      "low": 0.3193,
+      "hit": 4,
+      "t": 3.3971,
+      "energy": 0.69
+    },
+    "fn_bye_bye_bye_loop": {
+      "n": 16,
+      "low": 0.666,
+      "hit": 11,
+      "t": 8.2743,
+      "energy": 0.52
+    },
+    "fn_caffeinated_loop": {
+      "n": 18,
+      "low": 0.4613,
+      "hit": 17,
+      "t": 9.1816,
+      "energy": 0.21
+    },
+    "fn_cairo_loop": {
+      "n": 16,
+      "low": 0.1931,
+      "hit": 8,
+      "t": 4.3597,
+      "energy": 0.83
+    },
+    "fn_california_girls_loop": {
+      "n": 22,
+      "low": 0.3287,
+      "hit": 13,
+      "t": 6.3756,
+      "energy": 0.86
+    },
+    "fn_california_love_loop": {
+      "n": 36,
+      "low": 0.4613,
+      "hit": 8,
+      "t": 5.7057,
+      "energy": 0.27
+    },
+    "fn_cant_get_enough_loop": {
+      "n": 8,
+      "low": 0.0209,
+      "hit": 6,
+      "t": 3.4709,
+      "energy": 0.9
+    },
+    "fn_caramelldansen_loop": {
+      "n": 16,
+      "low": 0.0812,
+      "hit": 15,
+      "t": 5.5812,
+      "slower": 0.1,
+      "faster": 0.24,
+      "energy": 0.83
+    },
+    "fn_carefree_loop": {
+      "n": 16,
+      "low": 0.1215,
+      "hit": 14,
+      "t": 11.8173,
+      "energy": 0.45
+    },
+    "fn_celebrate_me_loop": {
+      "n": 16,
+      "low": 0.4389,
+      "hit": 14,
+      "t": 9.0723,
+      "energy": 0.37
+    },
+    "fn_challenge_loop": {
+      "n": 16,
+      "low": 0.2349,
+      "hit": 11,
+      "t": 5.9182,
+      "energy": 0.13
+    },
+    "fn_chase_me_down_loop": {
+      "n": 10,
+      "low": 0.3369,
+      "hit": 9,
+      "t": 10.0269,
+      "energy": 0.41
+    },
+    "fn_che_che_loop": {
+      "n": 17,
+      "low": 0.3149,
+      "hit": 2,
+      "t": 1.1267,
+      "energy": 0.61
+    },
+    "fn_chicken_wing_it_loop": {
+      "n": 8,
+      "low": 0.84,
+      "hit": 6,
+      "t": 6.04,
+      "slower": 0.23,
+      "faster": 0.32,
+      "auto": 7,
+      "override": true,
+      "energy": 0.37
+    },
+    "fn_childlike_things_loop": {
+      "n": 16,
+      "low": 0.0623,
+      "hit": 8,
+      "t": 3.9956,
+      "slower": 0.27,
+      "faster": 0.49,
+      "energy": 0.49
+    },
+    "fn_classy_loop": {
+      "n": 16,
+      "low": 0.1283,
+      "hit": 4,
+      "t": 1.8866,
+      "energy": 0.85
+    },
+    "fn_cliche_loop": {
+      "n": 17,
+      "low": 0.2541,
+      "hit": 1,
+      "t": 0.8188,
+      "energy": 0.75
+    },
+    "fn_clix_groove_loop": {
+      "n": 26,
+      "low": 0.0016,
+      "hit": 8,
+      "t": 2.2683,
+      "energy": 0.09
+    },
+    "fn_coffin_loop": {
+      "n": 36,
+      "low": 0.1021,
+      "hit": 32,
+      "t": 13.1392,
+      "energy": 0.29
+    },
+    "fn_come_baby_come_loop": {
+      "n": 4,
+      "low": 0.5497,
+      "hit": 1,
+      "t": 1.6747,
+      "energy": 0.93
+    },
+    "fn_come_inside_of_my_heart_loop": {
+      "n": 28,
+      "low": 0.3875,
+      "hit": 24,
+      "t": 15.0732,
+      "energy": 0.36
+    },
+    "fn_come_n_go_loop": {
+      "n": 8,
+      "low": 0.3866,
+      "hit": 7,
+      "t": 6.2491,
+      "energy": 0.4
+    },
+    "fn_committed_loop": {
+      "n": 16,
+      "low": 0.186,
+      "hit": 0,
+      "t": 0.186,
+      "energy": 0.19
+    },
+    "fn_conga_loop": {
+      "n": 15,
+      "low": 0.3364,
+      "hit": 10,
+      "t": 5.5586,
+      "energy": 0.88
+    },
+    "fn_copines_loop": {
+      "n": 1,
+      "low": 5.8462,
+      "hit": 0,
+      "t": 5.8462,
+      "energy": 0.67
+    },
+    "fn_crazy_feet_loop": {
+      "n": 7,
+      "low": 0.1142,
+      "hit": 1,
+      "t": 0.7666,
+      "energy": 0.96
+    },
+    "fn_crazyboy_loop": {
+      "n": 1,
+      "low": 8.8792,
+      "hit": 0,
+      "t": 8.8792,
+      "energy": 0.56
+    },
+    "fn_criminals_loop": {
+      "n": 40,
+      "low": 0.037,
+      "hit": 35,
+      "t": 15.5829,
+      "energy": 0.44
+    },
+    "fn_criss_cross_loop": {
+      "n": 63,
+      "low": 0,
+      "hit": 13,
+      "t": 7.9238,
+      "slower": 0.16,
+      "faster": 0.68,
+      "energy": 0.64
+    },
+    "fn_crossbounce_loop": {
+      "n": 8,
+      "low": 0.0624,
+      "hit": 6,
+      "t": 5.6874,
+      "slower": 0.3,
+      "faster": 0.6,
+      "energy": 0.39
+    },
+    "fn_cry_for_me_loop": {
+      "n": 17,
+      "low": 0.0365,
+      "hit": 0,
+      "t": 0.0365,
+      "energy": 0.89
+    },
+    "fn_da_dip_loop": {
+      "n": 32,
+      "low": 0.0906,
+      "hit": 28,
+      "t": 12.8073,
+      "energy": 0.77
+    },
+    "fn_dab_loop": {
+      "n": 2,
+      "low": 0.5972,
+      "hit": 0,
+      "t": 0.5972,
+      "energy": 0.62
+    },
+    "fn_dance_monkey_loop": {
+      "n": 17,
+      "low": 0.1905,
+      "hit": 15,
+      "t": 8.7787,
+      "energy": 0.04
+    },
+    "fn_dancery_loop": {
+      "n": 17,
+      "low": 0.3652,
+      "hit": 9,
+      "t": 5.3769,
+      "energy": 0.85
+    },
+    "fn_dancin_domino_loop": {
+      "n": 8,
+      "low": 0.4459,
+      "hit": 0,
+      "t": 0.4459,
+      "energy": 0.95
+    },
+    "fn_dancing_loop": {
+      "n": 10,
+      "low": 0.033,
+      "hit": 1,
+      "t": 0.843,
+      "slower": 0,
+      "faster": 0.8,
+      "energy": 0.23
+    },
+    "fn_dancing_maraschino_step_loop": {
+      "n": 8,
+      "low": 0.0131,
+      "hit": 0,
+      "t": 0.0131,
+      "slower": 0.27,
+      "faster": 0.23,
+      "energy": 0.66
+    },
+    "fn_dare_loop": {
+      "n": 16,
+      "low": 0.4543,
+      "hit": 0,
+      "t": 0.4543,
+      "slower": 0.22,
+      "faster": 0.25,
+      "energy": 0.66
+    },
+    "fn_daydream_loop": {
+      "n": 16,
+      "low": 0.1227,
+      "hit": 0,
+      "t": 0.1227,
+      "energy": 0.93
+    },
+    "fn_deep_end_loop": {
+      "n": 8,
+      "low": 0.1771,
+      "hit": 0,
+      "t": 0.1771,
+      "energy": 0.5
+    },
+    "fn_deep_explorer_loop": {
+      "n": 32,
+      "low": 0.3584,
+      "hit": 9,
+      "t": 3.9584,
+      "slower": 0.15,
+      "faster": 0.2,
+      "auto": 17,
+      "override": true,
+      "energy": 0.44
+    },
+    "fn_denial_is_a_river_loop": {
+      "n": 16,
+      "low": 0.3308,
+      "hit": 8,
+      "t": 5.4974,
+      "energy": 0.41
+    },
+    "fn_desirable_loop": {
+      "n": 16,
+      "low": 0.4695,
+      "hit": 7,
+      "t": 6.2299,
+      "energy": 0.43
+    },
+    "fn_destroy_me_loop": {
+      "n": 16,
+      "low": 0.3248,
+      "hit": 10,
+      "t": 5.2831,
+      "energy": 0.55
+    },
+    "fn_diet_pepsi_loop": {
+      "n": 20,
+      "low": 0.2418,
+      "hit": 17,
+      "t": 11.1502,
+      "energy": 0.48
+    },
+    "fn_dimensional_loop": {
+      "n": 12,
+      "low": 0.7163,
+      "hit": 0,
+      "t": 0.7163,
+      "energy": 0.6
+    },
+    "fn_dirtbike_challenge_loop": {
+      "n": 4,
+      "low": 1.038,
+      "hit": 0,
+      "t": 1.038,
+      "energy": 0.7
+    },
+    "fn_disco_fever_loop": {
+      "n": 18,
+      "low": 0.3192,
+      "hit": 17,
+      "t": 8.5359,
+      "energy": 0.7
+    },
+    "fn_disco_surf_curse_loop": {
+      "n": 16,
+      "low": 0.209,
+      "hit": 0,
+      "t": 0.209,
+      "energy": 0.22
+    },
+    "fn_distraction_dance_loop": {
+      "n": 12,
+      "low": 0.0559,
+      "hit": 11,
+      "t": 5.067,
+      "energy": 0.85
+    },
+    "fn_dont_start_now_loop": {
+      "n": 32,
+      "low": 0.098,
+      "hit": 11,
+      "t": 5.4147,
+      "slower": 0.06,
+      "faster": 0.23,
+      "auto": 6,
+      "override": true,
+      "energy": 0.41
+    },
+    "fn_down_loop": {
+      "n": 16,
+      "low": 0.419,
+      "hit": 12,
+      "t": 6.269,
+      "energy": 0.88
+    },
+    "fn_dracula_loop": {
+      "n": 12,
+      "low": 0.0293,
+      "hit": 6,
+      "t": 4.9627,
+      "energy": 0.66
+    },
+    "fn_dream_feet_loop": {
+      "n": 32,
+      "low": 0.012,
+      "hit": 0,
+      "t": 0.012,
+      "energy": 0.29
+    },
+    "fn_dreamy_keys_loop": {
+      "n": 16,
+      "low": 0.5026,
+      "hit": 13,
+      "t": 7.2464,
+      "energy": 0.54
+    },
+    "fn_dust_your_boots_off_loop": {
+      "n": 16,
+      "low": 0.4758,
+      "hit": 12,
+      "t": 7.2008,
+      "energy": 0.27
+    },
+    "fn_dynamic_shuffle_loop": {
+      "n": 17,
+      "low": 0.084,
+      "hit": 12,
+      "t": 5.3546,
+      "energy": 0.37
+    },
+    "fn_eagle_loop": {
+      "n": 7,
+      "low": 0.049,
+      "hit": 0,
+      "t": 0.049,
+      "slower": 0.15,
+      "faster": 0.16,
+      "energy": 0.87
+    },
+    "fn_earthquake_loop": {
+      "n": 16,
+      "low": 0.0325,
+      "hit": 12,
+      "t": 5.7075,
+      "energy": 0.53
+    },
+    "fn_electro_shuffle_loop": {
+      "n": 16,
+      "low": 0.1048,
+      "hit": 3,
+      "t": 1.6798,
+      "energy": 0.9
+    },
+    "fn_electro_swing_loop": {
+      "n": 16,
+      "low": 0.1236,
+      "hit": 0,
+      "t": 0.1236,
+      "energy": 0.91
+    },
+    "fn_empty_out_your_pockets_loop": {
+      "n": 20,
+      "low": 0.1022,
+      "hit": 12,
+      "t": 6.3622,
+      "energy": 0.1
+    },
+    "fn_entranced_loop": {
+      "n": 16,
+      "low": 0.246,
+      "hit": 11,
+      "t": 5.5168,
+      "energy": 0.63
+    },
+    "fn_everybody_loves_me_loop": {
+      "n": 8,
+      "low": 0.3249,
+      "hit": 0,
+      "t": 0.3249,
+      "slower": 0.14,
+      "faster": 0.45,
+      "energy": 0.47
+    },
+    "fn_evil_plan_loop": {
+      "n": 10,
+      "low": 0.3265,
+      "hit": 9,
+      "t": 6.5665,
+      "energy": 0.11
+    },
+    "fn_fame_is_a_gun_loop": {
+      "n": 32,
+      "low": 0.3116,
+      "hit": 6,
+      "t": 2.9178,
+      "energy": 0.79
+    },
+    "fn_fanciful_loop": {
+      "n": 6,
+      "low": 0.0754,
+      "hit": 0,
+      "t": 0.0754,
+      "energy": 0.48
+    },
+    "fn_fantasy_faceoff_loop": {
+      "n": 16,
+      "low": 0.0685,
+      "hit": 4,
+      "t": 2.0352,
+      "energy": 0.75
+    },
+    "fn_fashion_loop": {
+      "n": 16,
+      "low": 0.1065,
+      "hit": 10,
+      "t": 3.9815,
+      "energy": 0.98
+    },
+    "fn_fast_feet_loop": {
+      "n": 4,
+      "low": 0.3757,
+      "hit": 1,
+      "t": 2.1507,
+      "energy": 0.39
+    },
+    "fn_fast_flex_loop": {
+      "n": 16,
+      "low": 0.4343,
+      "hit": 15,
+      "t": 8.9656,
+      "energy": 0.74
+    },
+    "fn_fast_slow_disco_loop": {
+      "n": 32,
+      "low": 0.2038,
+      "hit": 24,
+      "t": 12.8288,
+      "energy": 0.49
+    },
+    "fn_feel_it_loop": {
+      "n": 16,
+      "low": 0.3412,
+      "hit": 3,
+      "t": 1.8287,
+      "energy": 0.1
+    },
+    "fn_feel_the_flow_loop": {
+      "n": 15,
+      "low": 0.4669,
+      "hit": 3,
+      "t": 2.1202,
+      "slower": 0.15,
+      "faster": 0.22,
+      "energy": 0.82
+    },
+    "fn_feelin_royal_loop": {
+      "n": 12,
+      "low": 0.2199,
+      "hit": 0,
+      "t": 0.2199,
+      "energy": 0.09
+    },
+    "fn_femininomenon_loop": {
+      "n": 50,
+      "low": 0.2441,
+      "hit": 33,
+      "t": 15.4681,
+      "energy": 0.58
+    },
+    "fn_fireball_loop": {
+      "n": 32,
+      "low": 0.168,
+      "hit": 16,
+      "t": 7.9513,
+      "slower": 0.13,
+      "faster": 0.16,
+      "auto": 12,
+      "override": true,
+      "energy": 0.58
+    },
+    "fn_firework_loop": {
+      "n": 17,
+      "low": 0.1055,
+      "hit": 0,
+      "t": 0.1055,
+      "energy": 0.96
+    },
+    "fn_fishin_loop": {
+      "n": 2,
+      "low": 1.1261,
+      "hit": 0,
+      "t": 1.1261,
+      "energy": 0.52
+    },
+    "fn_flapper_loop": {
+      "n": 4,
+      "low": 0.2512,
+      "hit": 2,
+      "t": 1.1512,
+      "energy": 0.94
+    },
+    "fn_flashback_breakdown_loop": {
+      "n": 32,
+      "low": 0.1482,
+      "hit": 28,
+      "t": 13.3315,
+      "energy": 0.75
+    },
+    "fn_floss_loop": {
+      "n": 3,
+      "low": 0.1296,
+      "hit": 0,
+      "t": 0.1296,
+      "slower": 0.4,
+      "faster": 0.36,
+      "energy": 0.91
+    },
+    "fn_fly_to_tokyo_loop": {
+      "n": 17,
+      "low": 0.342,
+      "hit": 2,
+      "t": 1.0401,
+      "energy": 0.3
+    },
+    "fn_forget_me_not_loop": {
+      "n": 32,
+      "low": 0.2495,
+      "hit": 8,
+      "t": 4.4995,
+      "slower": 0.08,
+      "faster": 0.66,
+      "energy": 0.17
+    },
+    "fn_free_flow_loop": {
+      "n": 16,
+      "low": 0.3743,
+      "hit": 3,
+      "t": 1.8493,
+      "energy": 0.96
+    },
+    "fn_freedom_wheels_loop": {
+      "n": 15,
+      "low": 0.3508,
+      "hit": 3,
+      "t": 2.0575,
+      "slower": 0.1,
+      "faster": 0.35,
+      "auto": 1,
+      "override": true,
+      "energy": 0.84
+    },
+    "fn_freemix_loop": {
+      "n": 16,
+      "low": 0.1895,
+      "hit": 5,
+      "t": 2.6583,
+      "energy": 0.73
+    },
+    "fn_freestylin_loop": {
+      "n": 18,
+      "low": 0.3107,
+      "hit": 16,
+      "t": 5.8514,
+      "energy": 0.98
+    },
+    "fn_fresh_loop": {
+      "n": 8,
+      "low": 0.5497,
+      "hit": 0,
+      "t": 0.5497,
+      "energy": 0.99
+    },
+    "fn_frolic_loop": {
+      "n": 11,
+      "low": 0.221,
+      "hit": 10,
+      "t": 7.5543,
+      "slower": 0.15,
+      "faster": 0.39,
+      "energy": 0.96
+    },
+    "fn_futw_loop": {
+      "n": 16,
+      "low": 0.6937,
+      "hit": 10,
+      "t": 9.0895,
+      "energy": 0.83
+    },
+    "fn_gabriela_loop": {
+      "n": 24,
+      "low": 0.7718,
+      "hit": 7,
+      "t": 6.5468,
+      "energy": 0.5
+    },
+    "fn_gangnam_style_loop": {
+      "n": 16,
+      "low": 0.1072,
+      "hit": 8,
+      "t": 3.7405,
+      "slower": 0.15,
+      "faster": 0.35,
+      "auto": 0,
+      "override": true,
+      "energy": 0.84
+    },
+    "fn_gangsta_walk_loop": {
+      "n": 18,
+      "low": 0.233,
+      "hit": 9,
+      "t": 4.533,
+      "energy": 0.86
+    },
+    "fn_geek_time_loop": {
+      "n": 37,
+      "low": 0.3251,
+      "hit": 31,
+      "t": 10.8818,
+      "energy": 0.86
+    },
+    "fn_get_funky_loop": {
+      "n": 16,
+      "low": 0.1528,
+      "hit": 8,
+      "t": 4.4361,
+      "energy": 0.85
+    },
+    "fn_get_gone_loop": {
+      "n": 2,
+      "low": 2.4291,
+      "hit": 0,
+      "t": 2.4291,
+      "energy": 0.82
+    },
+    "fn_get_griddy_loop": {
+      "n": 16,
+      "low": 0.0212,
+      "hit": 11,
+      "t": 4.1691,
+      "energy": 0.53
+    },
+    "fn_get_h_o_t_loop": {
+      "n": 20,
+      "low": 0.2201,
+      "hit": 10,
+      "t": 3.9535,
+      "energy": 0.22
+    },
+    "fn_ggum_loop": {
+      "n": 16,
+      "low": 0.1386,
+      "hit": 0,
+      "t": 0.1386,
+      "energy": 0.65
+    },
+    "fn_gloss_loop": {
+      "n": 1,
+      "low": 7.5304,
+      "hit": 0,
+      "t": 7.5304,
+      "energy": 0.14
+    },
+    "fn_gnarly_loop": {
+      "n": 33,
+      "low": 0.0636,
+      "hit": 24,
+      "t": 10.6818,
+      "energy": 0.8
+    },
+    "fn_go_live_loop": {
+      "n": 28,
+      "low": 0.0523,
+      "hit": 26,
+      "t": 14.1047,
+      "energy": 0.01
+    },
+    "fn_go_loop": {
+      "n": 24,
+      "low": 0.0589,
+      "hit": 18,
+      "t": 14.4339,
+      "energy": 0.76
+    },
+    "fn_go_mufasa_loop": {
+      "n": 16,
+      "low": 0.2144,
+      "hit": 0,
+      "t": 0.2144,
+      "energy": 0.79
+    },
+    "fn_go_with_the_flow_loop": {
+      "n": 17,
+      "low": 0.1992,
+      "hit": 11,
+      "t": 6.713,
+      "energy": 0.68
+    },
+    "fn_goated_loop": {
+      "n": 8,
+      "low": 0.1335,
+      "hit": 4,
+      "t": 4.0169,
+      "energy": 0.05
+    },
+    "fn_good_4_u_loop": {
+      "n": 33,
+      "low": 0.0873,
+      "hit": 29,
+      "t": 10.5742,
+      "energy": 0.94
+    },
+    "fn_good_luck_babe_loop": {
+      "n": 16,
+      "low": 0.1165,
+      "hit": 4,
+      "t": 2.1915,
+      "energy": 0.44
+    },
+    "fn_great_asset_loop": {
+      "n": 34,
+      "low": 0.3419,
+      "hit": 13,
+      "t": 5.3763,
+      "slower": 0.2,
+      "faster": 0.63,
+      "energy": 0.02
+    },
+    "fn_groove_destroyer_loop": {
+      "n": 16,
+      "low": 0.1041,
+      "hit": 12,
+      "t": 6.2041,
+      "energy": 0.19
+    },
+    "fn_groove_out_loop": {
+      "n": 32,
+      "low": 0.1592,
+      "hit": 16,
+      "t": 7.4425,
+      "energy": 0.42
+    },
+    "fn_gunslinger_smokeshow_loop": {
+      "n": 1,
+      "low": 2.589,
+      "hit": 0,
+      "t": 2.589,
+      "energy": 0.64
+    },
+    "fn_hang_loose_celebration_loop": {
+      "n": 2,
+      "low": 1.4153,
+      "hit": 0,
+      "t": 1.4153,
+      "energy": 0.06
+    },
+    "fn_haute_couture_loop": {
+      "n": 12,
+      "low": 0.4716,
+      "hit": 1,
+      "t": 1.1827,
+      "energy": 0.72
+    },
+    "fn_havana_loop": {
+      "n": 16,
+      "low": 0.3018,
+      "hit": 7,
+      "t": 4.3122,
+      "energy": 0.34
+    },
+    "fn_head_banger_loop": {
+      "n": 3,
+      "low": 0.9019,
+      "hit": 0,
+      "t": 0.9019,
+      "energy": 0.04
+    },
+    "fn_headbanger_loop": {
+      "n": 16,
+      "low": 0.0986,
+      "hit": 8,
+      "t": 3.282,
+      "energy": 0.17
+    },
+    "fn_hear_me_now_loop": {
+      "n": 21,
+      "low": 0.2148,
+      "hit": 19,
+      "t": 9.2021,
+      "energy": 0.59
+    },
+    "fn_heartbreak_shuffle_loop": {
+      "n": 16,
+      "low": 0.1089,
+      "hit": 8,
+      "t": 4.2256,
+      "energy": 0.05
+    },
+    "fn_heel_click_breakdown_loop": {
+      "n": 17,
+      "low": 0.32,
+      "hit": 9,
+      "t": 4.3259,
+      "energy": 0.2
+    },
+    "fn_hell_again_loop": {
+      "n": 32,
+      "low": 0.403,
+      "hit": 0,
+      "t": 0.403,
+      "energy": 0.52
+    },
+    "fn_hello_morning_loop": {
+      "n": 17,
+      "low": 0.3098,
+      "hit": 16,
+      "t": 11.6039,
+      "energy": 0.36
+    },
+    "fn_hey_mama_loop": {
+      "n": 40,
+      "low": 0.5207,
+      "hit": 20,
+      "t": 11.504,
+      "slower": 0.2,
+      "faster": 0.52,
+      "auto": 36,
+      "override": true,
+      "energy": 0.51
+    },
+    "fn_hip_hop_dancing_2_loop": {
+      "n": 24,
+      "low": 0.4173,
+      "hit": 18,
+      "t": 10.7423,
+      "slower": 0,
+      "faster": 0.67,
+      "auto": 16,
+      "override": true,
+      "energy": 0.28
+    },
+    "fn_hip_hop_dancing_loop": {
+      "n": 16,
+      "low": 0.3969,
+      "hit": 10,
+      "t": 4.8136,
+      "slower": 0.11,
+      "faster": 0.6,
+      "auto": 10,
+      "override": true,
+      "energy": 0.3
+    },
+    "fn_hips_dont_lie_loop": {
+      "n": 32,
+      "low": 0.4305,
+      "hit": 8,
+      "t": 5.2305,
+      "energy": 0.24
+    },
+    "fn_hit_it_loop": {
+      "n": 16,
+      "low": 0.4737,
+      "hit": 11,
+      "t": 8.7008,
+      "slower": 0.27,
+      "faster": 0.2,
+      "auto": 14,
+      "override": true,
+      "energy": 0.89
+    },
+    "fn_hooray_loop": {
+      "n": 17,
+      "low": 0.5262,
+      "hit": 3,
+      "t": 2.2145,
+      "energy": 0.04
+    },
+    "fn_hula_loop": {
+      "n": 12,
+      "low": 0.0601,
+      "hit": 2,
+      "t": 1.2545,
+      "energy": 0.19
+    },
+    "fn_humble_loop": {
+      "n": 8,
+      "low": 0.2233,
+      "hit": 4,
+      "t": 3.44,
+      "slower": 0.2,
+      "faster": 0.53,
+      "energy": 0.14
+    },
+    "fn_hype_boy_1_loop": {
+      "n": 36,
+      "low": 0.4503,
+      "hit": 5,
+      "t": 3.1216,
+      "slower": 0.3,
+      "faster": 0.21,
+      "auto": 1,
+      "override": true,
+      "energy": 0.77
+    },
+    "fn_hype_boy_2_loop": {
+      "n": 36,
+      "low": 0.126,
+      "hit": 0,
+      "t": 0.126,
+      "slower": 0.27,
+      "faster": 0.35,
+      "energy": 0.73
+    },
+    "fn_hype_loop": {
+      "n": 8,
+      "low": 0.0615,
+      "hit": 4,
+      "t": 1.8115,
+      "energy": 0.88
+    },
+    "fn_i_aint_afraid_loop": {
+      "n": 16,
+      "low": 0.2561,
+      "hit": 7,
+      "t": 3.8874,
+      "energy": 0.07
+    },
+    "fn_i_lied_im_sorry_loop": {
+      "n": 19,
+      "low": 0.2027,
+      "hit": 16,
+      "t": 7.0799,
+      "energy": 0.87
+    },
+    "fn_i_like_to_move_it_loop": {
+      "n": 8,
+      "low": 0.0764,
+      "hit": 0,
+      "t": 0.0764,
+      "energy": 0.59
+    },
+    "fn_im_a_mystery_loop": {
+      "n": 14,
+      "low": 0.4715,
+      "hit": 1,
+      "t": 0.9906,
+      "energy": 0.95
+    },
+    "fn_im_diamond_loop": {
+      "n": 8,
+      "low": 0.1886,
+      "hit": 2,
+      "t": 2.2969,
+      "slower": 0.2,
+      "faster": 0.35,
+      "energy": 0.35
+    },
+    "fn_im_out_loop": {
+      "n": 17,
+      "low": 0.1253,
+      "hit": 0,
+      "t": 0.1253,
+      "energy": 0.12
+    },
+    "fn_im_so_atl_loop": {
+      "n": 32,
+      "low": 0.2374,
+      "hit": 31,
+      "t": 12.2499,
+      "energy": 0.08
+    },
+    "fn_image_loop": {
+      "n": 18,
+      "low": 0.0444,
+      "hit": 0,
+      "t": 0.0444,
+      "energy": 0.45
+    },
+    "fn_in_da_party_loop": {
+      "n": 17,
+      "low": 0.1342,
+      "hit": 0,
+      "t": 0.1342,
+      "energy": 0.55
+    },
+    "fn_in_ha_mood_loop": {
+      "n": 16,
+      "low": 0.1979,
+      "hit": 13,
+      "t": 5.75,
+      "energy": 0.52
+    },
+    "fn_independence_loop": {
+      "n": 16,
+      "low": 0.1017,
+      "hit": 1,
+      "t": 0.5392,
+      "energy": 0.81
+    },
+    "fn_infinite_dab_loop": {
+      "n": 2,
+      "low": 0.0473,
+      "hit": 1,
+      "t": 0.5306,
+      "energy": 0.63
+    },
+    "fn_interstellar_bass_loop": {
+      "n": 16,
+      "low": 0.0365,
+      "hit": 4,
+      "t": 1.9031,
+      "slower": 0.08,
+      "faster": 0.38,
+      "energy": 0.4
+    },
+    "fn_its_a_vibe_xiv_loop": {
+      "n": 64,
+      "low": 0.0086,
+      "hit": 3,
+      "t": 2.0086,
+      "slower": 0.28,
+      "faster": 0.57,
+      "energy": 0.01
+    },
+    "fn_its_dynamite_loop": {
+      "n": 16,
+      "low": 0.3798,
+      "hit": 15,
+      "t": 8.2861,
+      "slower": 0.24,
+      "faster": 0.5,
+      "energy": 0.42
+    },
+    "fn_its_me_loop": {
+      "n": 50,
+      "low": 0.0639,
+      "hit": 34,
+      "t": 11.9865,
+      "energy": 0.27
+    },
+    "fn_its_ok_im_ok_loop": {
+      "n": 12,
+      "low": 0.4416,
+      "hit": 10,
+      "t": 7.3861,
+      "energy": 0.87
+    },
+    "fn_its_true_loop": {
+      "n": 16,
+      "low": 0.2069,
+      "hit": 7,
+      "t": 3.4298,
+      "energy": 0.84
+    },
+    "fn_jabba_switchway_loop": {
+      "n": 8,
+      "low": 0.6015,
+      "hit": 3,
+      "t": 3.4515,
+      "slower": 0,
+      "faster": 0.35,
+      "energy": 0.35
+    },
+    "fn_jiggle_jiggle_loop": {
+      "n": 16,
+      "low": 0.2736,
+      "hit": 11,
+      "t": 6.8507,
+      "slower": 0.11,
+      "faster": 0.5,
+      "energy": 0.13
+    },
+    "fn_jitterbug_loop": {
+      "n": 16,
+      "low": 0.1746,
+      "hit": 12,
+      "t": 6.5746,
+      "energy": 0.91
+    },
+    "fn_jt_coming_loop": {
+      "n": 12,
+      "low": 0.5274,
+      "hit": 8,
+      "t": 6.3274,
+      "energy": 0.79
+    },
+    "fn_jubi_slide_loop": {
+      "n": 16,
+      "low": 0.0151,
+      "hit": 0,
+      "t": 0.0151,
+      "energy": 0.71
+    },
+    "fn_jubilation_loop": {
+      "n": 4,
+      "low": 0.1855,
+      "hit": 3,
+      "t": 2.3605,
+      "energy": 0.28
+    },
+    "fn_jump_around_loop": {
+      "n": 17,
+      "low": 0.2912,
+      "hit": 12,
+      "t": 6.5971,
+      "energy": 0.14
+    },
+    "fn_jump_loop": {
+      "n": 37,
+      "low": 0.0988,
+      "hit": 1,
+      "t": 0.4681,
+      "energy": 0.82
+    },
+    "fn_just_a_girl_loop": {
+      "n": 16,
+      "low": 0.2371,
+      "hit": 5,
+      "t": 3.0184,
+      "energy": 0.92
+    },
+    "fn_just_dance_2_loop": {
+      "n": 16,
+      "low": 0.3608,
+      "hit": 0,
+      "t": 0.3608,
+      "energy": 0.67
+    },
+    "fn_keep_it_mello_loop": {
+      "n": 4,
+      "low": 0.1179,
+      "hit": 0,
+      "t": 0.1179,
+      "energy": 0.18
+    },
+    "fn_keep_me_satisfied_loop": {
+      "n": 16,
+      "low": 0.2171,
+      "hit": 1,
+      "t": 0.7171,
+      "energy": 0.92
+    },
+    "fn_kehlani_loop": {
+      "n": 17,
+      "low": 0.6962,
+      "hit": 8,
+      "t": 6.3119,
+      "energy": 0.33
+    },
+    "fn_kindness_punk_loop": {
+      "n": 17,
+      "low": 0.4387,
+      "hit": 1,
+      "t": 0.9151,
+      "energy": 0.61
+    },
+    "fn_knee_slapper_loop": {
+      "n": 24,
+      "low": 0.2096,
+      "hit": 12,
+      "t": 5.3929,
+      "energy": 0.86
+    },
+    "fn_koi_dance_loop": {
+      "n": 18,
+      "low": 0.0499,
+      "hit": 0,
+      "t": 0.0499,
+      "energy": 0.24
+    },
+    "fn_la_chona_loop": {
+      "n": 18,
+      "low": 0.5443,
+      "hit": 0,
+      "t": 0.5443,
+      "energy": 0.7
+    },
+    "fn_larger_than_life_loop": {
+      "n": 16,
+      "low": 0.2718,
+      "hit": 12,
+      "t": 7.3468,
+      "energy": 0.66
+    },
+    "fn_latata_loop": {
+      "n": 32,
+      "low": 0.2176,
+      "hit": 28,
+      "t": 12.4384,
+      "energy": 0.73
+    },
+    "fn_latch_loop": {
+      "n": 18,
+      "low": 0.4325,
+      "hit": 0,
+      "t": 0.4325,
+      "energy": 0.25
+    },
+    "fn_lavish_loop": {
+      "n": 8,
+      "low": 0.2288,
+      "hit": 0,
+      "t": 0.2288,
+      "energy": 0.94
+    },
+    "fn_lazer_blast_loop": {
+      "n": 6,
+      "low": 0.52,
+      "hit": 5,
+      "t": 5.6589,
+      "energy": 0.49
+    },
+    "fn_leave_the_door_open_loop": {
+      "n": 1,
+      "low": 8.969,
+      "hit": 0,
+      "t": 8.969,
+      "energy": 0.1
+    },
+    "fn_leilt_elmor_loop": {
+      "n": 10,
+      "low": 0.5215,
+      "hit": 6,
+      "t": 5.5615,
+      "slower": 0,
+      "faster": 0.5,
+      "energy": 0.52
+    },
+    "fn_lets_get_it_started_loop": {
+      "n": 16,
+      "low": 0.1559,
+      "hit": 11,
+      "t": 6.435,
+      "energy": 0.79
+    },
+    "fn_lets_go_back_loop": {
+      "n": 20,
+      "low": 0.0854,
+      "hit": 1,
+      "t": 0.757,
+      "energy": 0.23
+    },
+    "fn_liar_loop": {
+      "n": 12,
+      "low": 0.5175,
+      "hit": 3,
+      "t": 2.6175,
+      "energy": 0.49
+    },
+    "fn_lighter_loop": {
+      "n": 16,
+      "low": 0.2006,
+      "hit": 0,
+      "t": 0.2006,
+      "energy": 0.93
+    },
+    "fn_like_jennie_loop": {
+      "n": 16,
+      "low": 0.1141,
+      "hit": 6,
+      "t": 2.8766,
+      "energy": 0.89
+    },
+    "fn_line_dancin_loop": {
+      "n": 17,
+      "low": 0.1863,
+      "hit": 0,
+      "t": 0.1863,
+      "energy": 0.39
+    },
+    "fn_living_large_loop": {
+      "n": 8,
+      "low": 0.1804,
+      "hit": 0,
+      "t": 0.1804,
+      "energy": 0.49
+    },
+    "fn_lo_fi_headbang_loop": {
+      "n": 21,
+      "low": 0.0718,
+      "hit": 5,
+      "t": 1.921,
+      "energy": 0.09
+    },
+    "fn_locking_hip_hop_dance_loop": {
+      "n": 24,
+      "low": 0.1944,
+      "hit": 15,
+      "t": 7.8819,
+      "slower": 0.12,
+      "faster": 0.37,
+      "energy": 0.6
+    },
+    "fn_lollipop_loop": {
+      "n": 35,
+      "low": 0.1133,
+      "hit": 10,
+      "t": 4.1324,
+      "energy": 0.08
+    },
+    "fn_look_at_me_loop": {
+      "n": 19,
+      "low": 0.3051,
+      "hit": 3,
+      "t": 1.5314,
+      "energy": 0.15
+    },
+    "fn_looking_good_loop": {
+      "n": 16,
+      "low": 0.7103,
+      "hit": 15,
+      "t": 12.3353,
+      "energy": 0.4
+    },
+    "fn_love_me_not_loop": {
+      "n": 8,
+      "low": 0.3524,
+      "hit": 0,
+      "t": 0.3524,
+      "energy": 0.58
+    },
+    "fn_lover_girl_loop": {
+      "n": 32,
+      "low": 0.3445,
+      "hit": 7,
+      "t": 5.106,
+      "slower": 0.17,
+      "faster": 0.1,
+      "auto": 20,
+      "override": true,
+      "energy": 0.51
+    },
+    "fn_low_cortisol_loop": {
+      "n": 16,
+      "low": 0.0221,
+      "hit": 13,
+      "t": 6.1158,
+      "energy": 0.03
+    },
+    "fn_lucid_dreams_loop": {
+      "n": 38,
+      "low": 0.0722,
+      "hit": 4,
+      "t": 1.4372,
+      "energy": 0.21
+    },
+    "fn_lunar_party_loop": {
+      "n": 16,
+      "low": 0.0101,
+      "hit": 12,
+      "t": 5.7351,
+      "slower": 0.15,
+      "faster": 0.3,
+      "energy": 0.23
+    },
+    "fn_lush_life_loop": {
+      "n": 18,
+      "low": 0.4904,
+      "hit": 15,
+      "t": 9.5737,
+      "energy": 0.67
+    },
+    "fn_luxe_fit_loop": {
+      "n": 32,
+      "low": 0.2331,
+      "hit": 2,
+      "t": 1.2768,
+      "slower": 0.12,
+      "faster": 0.12,
+      "energy": 0.36
+    },
+    "fn_made_you_look_loop": {
+      "n": 32,
+      "low": 0.1187,
+      "hit": 13,
+      "t": 5.5083,
+      "slower": 0,
+      "faster": 0.25,
+      "auto": 14,
+      "override": true,
+      "energy": 0.08
+    },
+    "fn_maggots_for_brains_loop": {
+      "n": 17,
+      "low": 0.684,
+      "hit": 8,
+      "t": 6.1899,
+      "energy": 0.78
+    },
+    "fn_make_some_waves_loop": {
+      "n": 32,
+      "low": 0.3772,
+      "hit": 31,
+      "t": 14.8439,
+      "energy": 0.44
+    },
+    "fn_malamente_cap_1_augurio_loop": {
+      "n": 16,
+      "low": 0.085,
+      "hit": 4,
+      "t": 2.5517,
+      "energy": 0.42
+    },
+    "fn_man_i_need_loop": {
+      "n": 16,
+      "low": 0.0992,
+      "hit": 4,
+      "t": 2.0992,
+      "energy": 0.58
+    },
+    "fn_manchild_loop": {
+      "n": 20,
+      "low": 0.0793,
+      "hit": 0,
+      "t": 0.0793,
+      "energy": 0.35
+    },
+    "fn_mantra_loop": {
+      "n": 32,
+      "low": 0.2124,
+      "hit": 20,
+      "t": 10.4624,
+      "energy": 0.87
+    },
+    "fn_maps_loop": {
+      "n": 32,
+      "low": 0.4884,
+      "hit": 3,
+      "t": 2.0103,
+      "energy": 0.13
+    },
+    "fn_marsh_walk_loop": {
+      "n": 8,
+      "low": 0.3824,
+      "hit": 4,
+      "t": 5.3991,
+      "energy": 0.3
+    },
+    "fn_mask_off_loop": {
+      "n": 37,
+      "low": 0.2992,
+      "hit": 18,
+      "t": 6.9641,
+      "energy": 0.15
+    },
+    "fn_maximum_bounce_loop": {
+      "n": 32,
+      "low": 0.4585,
+      "hit": 18,
+      "t": 13.021,
+      "slower": 0.1,
+      "faster": 0.25,
+      "auto": 0,
+      "override": true,
+      "energy": 0.77
+    },
+    "fn_midnight_sun_loop": {
+      "n": 20,
+      "low": 0.0314,
+      "hit": 12,
+      "t": 7.6514,
+      "energy": 0.59
+    },
+    "fn_miku_live_loop": {
+      "n": 16,
+      "low": 0.1813,
+      "hit": 11,
+      "t": 5.3605,
+      "slower": 0.14,
+      "faster": 0.27,
+      "auto": 6,
+      "override": true,
+      "energy": 0.59
+    },
+    "fn_miku_miku_beam_loop": {
+      "n": 16,
+      "low": 0.2204,
+      "hit": 15,
+      "t": 9.5954,
+      "energy": 0.06
+    },
+    "fn_miku_miku_ni_shite_ageru_loop": {
+      "n": 1,
+      "low": 11.946,
+      "hit": 0,
+      "t": 11.946,
+      "energy": 0.76
+    },
+    "fn_mind_reader_loop": {
+      "n": 16,
+      "low": 0.0509,
+      "hit": 6,
+      "t": 3.2384,
+      "energy": 0.46
+    },
+    "fn_mine_loop": {
+      "n": 20,
+      "low": 0.0536,
+      "hit": 12,
+      "t": 6.3136,
+      "energy": 0.47
+    },
+    "fn_mona_lisa_loop": {
+      "n": 32,
+      "low": 0.0275,
+      "hit": 6,
+      "t": 2.6087,
+      "energy": 0.43
+    },
+    "fn_monster_mash_loop": {
+      "n": 2,
+      "low": 6.1556,
+      "hit": 1,
+      "t": 13.0389,
+      "energy": 0.36
+    },
+    "fn_moongazer_loop": {
+      "n": 32,
+      "low": 0.0445,
+      "hit": 19,
+      "t": 7.0112,
+      "energy": 0.39
+    },
+    "fn_moonlit_mystery_loop": {
+      "n": 32,
+      "low": 0.1637,
+      "hit": 18,
+      "t": 8.6012,
+      "slower": 0.17,
+      "faster": 0.42,
+      "energy": 0.75
+    },
+    "fn_moonwalk_loop": {
+      "n": 3,
+      "low": 0.9016,
+      "hit": 0,
+      "t": 0.9016,
+      "slower": 0.13,
+      "faster": 0.5,
+      "energy": 0.03
+    },
+    "fn_move_adapted_loop": {
+      "n": 16,
+      "low": 0.055,
+      "hit": 2,
+      "t": 0.98,
+      "energy": 0.55
+    },
+    "fn_moving_like_berney_loop": {
+      "n": 10,
+      "low": 0.2575,
+      "hit": 1,
+      "t": 0.8475,
+      "energy": 0.23
+    },
+    "fn_mr_brightside_loop": {
+      "n": 17,
+      "low": 0.2254,
+      "hit": 12,
+      "t": 5.0254,
+      "energy": 0.73
+    },
+    "fn_mystical_magical_loop": {
+      "n": 8,
+      "low": 0.1098,
+      "hit": 0,
+      "t": 0.1098,
+      "energy": 0.02
+    },
+    "fn_neva_play_loop": {
+      "n": 8,
+      "low": 0.2237,
+      "hit": 4,
+      "t": 3.2237,
+      "energy": 0.65
+    },
+    "fn_never_gonna_loop": {
+      "n": 16,
+      "low": 0.0797,
+      "hit": 6,
+      "t": 3.2297,
+      "slower": 0.13,
+      "faster": 0.19,
+      "energy": 0.2
+    },
+    "fn_new_woman_loop": {
+      "n": 12,
+      "low": 0.5405,
+      "hit": 2,
+      "t": 2.1127,
+      "energy": 0.46
+    },
+    "fn_night_out_loop": {
+      "n": 1,
+      "low": 6.9736,
+      "hit": 0,
+      "t": 6.9736,
+      "energy": 0.43
+    },
+    "fn_ninja_style_loop": {
+      "n": 17,
+      "low": 0.1218,
+      "hit": 0,
+      "t": 0.1218,
+      "energy": 0.26
+    },
+    "fn_no_cure_loop": {
+      "n": 16,
+      "low": 0.0303,
+      "hit": 0,
+      "t": 0.0303,
+      "slower": 0.11,
+      "faster": 0.66,
+      "energy": 0.03
+    },
+    "fn_no_money_loop": {
+      "n": 16,
+      "low": 0.0172,
+      "hit": 2,
+      "t": 0.9756,
+      "energy": 0.84
+    },
+    "fn_no_tears_loop": {
+      "n": 8,
+      "low": 0.4632,
+      "hit": 5,
+      "t": 4.6715,
+      "energy": 0.12
+    },
+    "fn_nuthin_but_a_g_thang_loop": {
+      "n": 16,
+      "low": 0.201,
+      "hit": 8,
+      "t": 5.2843,
+      "energy": 0.67
+    },
+    "fn_oblivion_loop": {
+      "n": 9,
+      "low": 0.3652,
+      "hit": 7,
+      "t": 5.5245,
+      "energy": 0.54
+    },
+    "fn_ograyrei_twerk_loop": {
+      "n": 8,
+      "low": 0.0134,
+      "hit": 2,
+      "t": 0.9301,
+      "slower": 0,
+      "faster": 0.72,
+      "energy": 0.06
+    },
+    "fn_oh_shhh_loop": {
+      "n": 32,
+      "low": 0.2412,
+      "hit": 3,
+      "t": 1.4912,
+      "energy": 0.61
+    },
+    "fn_oki_doki_loop": {
+      "n": 16,
+      "low": 0.0979,
+      "hit": 4,
+      "t": 2.4812,
+      "energy": 0.32
+    },
+    "fn_omg_loop": {
+      "n": 28,
+      "low": 0.2943,
+      "hit": 6,
+      "t": 3.5372,
+      "slower": 0.14,
+      "faster": 0.6,
+      "auto": 16,
+      "override": true,
+      "energy": 0.57
+    },
+    "fn_omote_loop": {
+      "n": 16,
+      "low": 0.3607,
+      "hit": 5,
+      "t": 3.8919,
+      "energy": 0.45
+    },
+    "fn_on_the_run_loop": {
+      "n": 10,
+      "low": 0.5556,
+      "hit": 8,
+      "t": 6.449,
+      "energy": 0.81
+    },
+    "fn_onda_onda_loop": {
+      "n": 1,
+      "low": 8.9654,
+      "hit": 0,
+      "t": 8.9654,
+      "energy": 0.11
+    },
+    "fn_options_loop": {
+      "n": 36,
+      "low": 0.1549,
+      "hit": 35,
+      "t": 11.854,
+      "energy": 0.12
+    },
+    "fn_orange_justice_loop": {
+      "n": 8,
+      "low": 0.1313,
+      "hit": 5,
+      "t": 4.173,
+      "slower": 0.4,
+      "faster": 0.45,
+      "auto": 0,
+      "override": true,
+      "energy": 0.99
+    },
+    "fn_out_west_loop": {
+      "n": 1,
+      "low": 5.3265,
+      "hit": 0,
+      "t": 5.3265,
+      "energy": 0.25
+    },
+    "fn_outlaw_loop": {
+      "n": 16,
+      "low": 0.0737,
+      "hit": 1,
+      "t": 0.6508,
+      "energy": 0.81
+    },
+    "fn_over_the_moon_loop": {
+      "n": 16,
+      "low": 0.3026,
+      "hit": 15,
+      "t": 9.2401,
+      "energy": 0.57
+    },
+    "fn_passinho_do_jamal_loop": {
+      "n": 32,
+      "low": 0.4778,
+      "hit": 8,
+      "t": 5.8028,
+      "slower": 0.09,
+      "faster": 0.42,
+      "energy": 0.51
+    },
+    "fn_pay_it_off_loop": {
+      "n": 16,
+      "low": 0.2765,
+      "hit": 0,
+      "t": 0.2765,
+      "energy": 0.9
+    },
+    "fn_peligrosa_loop": {
+      "n": 8,
+      "low": 0.4871,
+      "hit": 6,
+      "t": 7.6871,
+      "energy": 0.9
+    },
+    "fn_pick_it_up_loop": {
+      "n": 8,
+      "low": 0.1124,
+      "hit": 2,
+      "t": 0.879,
+      "energy": 0.81
+    },
+    "fn_pink_pony_club_loop": {
+      "n": 32,
+      "low": 0.4208,
+      "hit": 0,
+      "t": 0.4208,
+      "energy": 0.75
+    },
+    "fn_pinky_up_loop": {
+      "n": 1,
+      "low": 10.8616,
+      "hit": 0,
+      "t": 10.8616,
+      "energy": 0.62
+    },
+    "fn_pirouette_loop": {
+      "n": 9,
+      "low": 0.6899,
+      "hit": 1,
+      "t": 1.4047,
+      "energy": 0.92
+    },
+    "fn_please_please_please_loop": {
+      "n": 16,
+      "low": 0.4227,
+      "hit": 10,
+      "t": 6.0268,
+      "slower": 0.07,
+      "faster": 0.5,
+      "energy": 0.34
+    },
+    "fn_point_and_strut_loop": {
+      "n": 16,
+      "low": 0.156,
+      "hit": 15,
+      "t": 7.0935,
+      "energy": 0.41
+    },
+    "fn_poki_loop": {
+      "n": 19,
+      "low": 0.0993,
+      "hit": 16,
+      "t": 8.1555,
+      "energy": 0.17
+    },
+    "fn_pop_muzik_loop": {
+      "n": 32,
+      "low": 0.0864,
+      "hit": 18,
+      "t": 10.0051,
+      "energy": 0.85
+    },
+    "fn_pop_n_lockdown_loop": {
+      "n": 12,
+      "low": 0.455,
+      "hit": 3,
+      "t": 2.43,
+      "energy": 0.18
+    },
+    "fn_poppy_loop": {
+      "n": 28,
+      "low": 0.5049,
+      "hit": 12,
+      "t": 7.0478,
+      "slower": 0.2,
+      "faster": 0.6,
+      "energy": 0.47
+    },
+    "fn_popular_vibe_loop": {
+      "n": 8,
+      "low": 0.3277,
+      "hit": 2,
+      "t": 1.5444,
+      "slower": 0.07,
+      "faster": 0.42,
+      "energy": 0.12
+    },
+    "fn_pull_up_loop": {
+      "n": 10,
+      "low": 1.0524,
+      "hit": 8,
+      "t": 9.5857,
+      "slower": 0.24,
+      "faster": 0.23,
+      "energy": 0.61
+    },
+    "fn_pump_me_up_loop": {
+      "n": 9,
+      "low": 0.7681,
+      "hit": 3,
+      "t": 3.6792,
+      "slower": 0.08,
+      "faster": 0.35,
+      "energy": 0.72
+    },
+    "fn_pump_up_the_jam_loop": {
+      "n": 17,
+      "low": 0.329,
+      "hit": 16,
+      "t": 7.4819,
+      "energy": 0.05
+    },
+    "fn_pumpernickel_loop": {
+      "n": 8,
+      "low": 0.0111,
+      "hit": 2,
+      "t": 0.8861,
+      "energy": 0.98
+    },
+    "fn_push_2_start_loop": {
+      "n": 64,
+      "low": 0.0519,
+      "hit": 24,
+      "t": 15.3894,
+      "slower": 0.07,
+      "faster": 0.5,
+      "energy": 0.22
+    },
+    "fn_r_u_mine_loop": {
+      "n": 9,
+      "low": 0.4579,
+      "hit": 8,
+      "t": 9.2876,
+      "energy": 0.91
+    },
+    "fn_rain_check_loop": {
+      "n": 22,
+      "low": 0.4367,
+      "hit": 8,
+      "t": 4.0973,
+      "energy": 0.71
+    },
+    "fn_rambunctious_loop": {
+      "n": 8,
+      "low": 0.0675,
+      "hit": 0,
+      "t": 0.0675,
+      "energy": 1
+    },
+    "fn_ransom_loop": {
+      "n": 8,
+      "low": 0.0673,
+      "hit": 5,
+      "t": 3.4006,
+      "energy": 0.26
+    },
+    "fn_ratatata_loop": {
+      "n": 9,
+      "low": 0.1386,
+      "hit": 7,
+      "t": 5.6608,
+      "energy": 0.15
+    },
+    "fn_rather_lie_loop": {
+      "n": 16,
+      "low": 0.3411,
+      "hit": 0,
+      "t": 0.3411,
+      "energy": 0.32
+    },
+    "fn_real_slim_shady_loop": {
+      "n": 1,
+      "low": 1.686,
+      "hit": 0,
+      "t": 1.686,
+      "energy": 0.17
+    },
+    "fn_reanimated_loop": {
+      "n": 8,
+      "low": 0.463,
+      "hit": 0,
+      "t": 0.463,
+      "energy": 0.87
+    },
+    "fn_rebellious_loop": {
+      "n": 16,
+      "low": 0.4852,
+      "hit": 0,
+      "t": 0.4852,
+      "energy": 0.45
+    },
+    "fn_redred_loop": {
+      "n": 2,
+      "low": 1.6076,
+      "hit": 0,
+      "t": 1.6076,
+      "energy": 0.8
+    },
+    "fn_rhyme_dust_loop": {
+      "n": 18,
+      "low": 0.069,
+      "hit": 0,
+      "t": 0.069,
+      "energy": 0.97
+    },
+    "fn_riches_loop": {
+      "n": 32,
+      "low": 0.2146,
+      "hit": 1,
+      "t": 0.6865,
+      "energy": 0.19
+    },
+    "fn_roar_loop": {
+      "n": 16,
+      "low": 0.1153,
+      "hit": 5,
+      "t": 3.4278,
+      "energy": 0.91
+    },
+    "fn_roll_call_loop": {
+      "n": 32,
+      "low": 0.4217,
+      "hit": 5,
+      "t": 2.604,
+      "energy": 0.97
+    },
+    "fn_roll_n_rock_loop": {
+      "n": 28,
+      "low": 0.0853,
+      "hit": 7,
+      "t": 3.8353,
+      "slower": 0.07,
+      "faster": 0.39,
+      "auto": 8,
+      "override": true,
+      "energy": 0.57
+    },
+    "fn_roller_vibes_loop": {
+      "n": 1,
+      "low": 6.6429,
+      "hit": 0,
+      "t": 6.6429,
+      "energy": 0.24
+    },
+    "fn_rollie_loop": {
+      "n": 17,
+      "low": 0.7301,
+      "hit": 4,
+      "t": 3.8517,
+      "slower": 0.1,
+      "faster": 0.56,
+      "auto": 16,
+      "override": true,
+      "energy": 0.27
+    },
+    "fn_royals_loop": {
+      "n": 16,
+      "low": 0.3821,
+      "hit": 3,
+      "t": 2.4946,
+      "energy": 0.41
+    },
+    "fn_rumba_dancing_loop": {
+      "n": 4,
+      "low": 0.1858,
+      "hit": 0,
+      "t": 0.1858,
+      "slower": 0.13,
+      "faster": 0.31,
+      "energy": 0.21
+    },
+    "fn_run_it_down_loop": {
+      "n": 1,
+      "low": 7.3746,
+      "hit": 0,
+      "t": 7.3746,
+      "energy": 0.81
+    },
+    "fn_running_man_loop": {
+      "n": 12,
+      "low": 0.0013,
+      "hit": 5,
+      "t": 2.3208,
+      "energy": 0.62
+    },
+    "fn_rushin_around_loop": {
+      "n": 1,
+      "low": 1.254,
+      "hit": 0,
+      "t": 1.254,
+      "energy": 0.33
+    },
+    "fn_samba_dancing_loop": {
+      "n": 36,
+      "low": 0.2364,
+      "hit": 25,
+      "t": 13.9864,
+      "slower": 0.24,
+      "faster": 0.23,
+      "energy": 0.6
+    },
+    "fn_sao_paulo_loop": {
+      "n": 40,
+      "low": 0.0106,
+      "hit": 25,
+      "t": 11.6564,
+      "energy": 0.2
+    },
+    "fn_savage_loop": {
+      "n": 13,
+      "low": 0.6831,
+      "hit": 0,
+      "t": 0.6831,
+      "slower": 0.07,
+      "faster": 0.57,
+      "auto": 11,
+      "override": true,
+      "energy": 0.5
+    },
+    "fn_say_so_loop": {
+      "n": 16,
+      "low": 0.2524,
+      "hit": 0,
+      "t": 0.2524,
+      "energy": 0.54
+    },
+    "fn_scenario_loop": {
+      "n": 16,
+      "low": 0.0475,
+      "hit": 12,
+      "t": 6.1225,
+      "energy": 0.46
+    },
+    "fn_scouse_stepper_loop": {
+      "n": 32,
+      "low": 0.2872,
+      "hit": 10,
+      "t": 4.4435,
+      "energy": 0.62
+    },
+    "fn_scrubbed_loop": {
+      "n": 16,
+      "low": 0.0189,
+      "hit": 1,
+      "t": 0.4647,
+      "slower": 0.1,
+      "faster": 0.51,
+      "energy": 0.7
+    },
+    "fn_scuba_juke_loop": {
+      "n": 32,
+      "low": 0.1003,
+      "hit": 29,
+      "t": 10.6732,
+      "slower": 0,
+      "faster": 0.55,
+      "energy": 0.07
+    },
+    "fn_shake_ah_loop": {
+      "n": 8,
+      "low": 0.4111,
+      "hit": 0,
+      "t": 0.4111,
+      "energy": 0.77
+    },
+    "fn_shake_it_loop": {
+      "n": 32,
+      "low": 0.0468,
+      "hit": 27,
+      "t": 10.8187,
+      "slower": 0.1,
+      "faster": 0.55,
+      "energy": 0.68
+    },
+    "fn_shape_up_loop": {
+      "n": 20,
+      "low": 0.1093,
+      "hit": 18,
+      "t": 9.8593,
+      "energy": 0.35
+    },
+    "fn_shaq_shimmy_loop": {
+      "n": 16,
+      "low": 0.0202,
+      "hit": 3,
+      "t": 2.014,
+      "energy": 0.01
+    },
+    "fn_she_bugging_whatchu_gonna_do_loop": {
+      "n": 17,
+      "low": 0.1781,
+      "hit": 16,
+      "t": 7.4251,
+      "energy": 0.47
+    },
+    "fn_she_did_it_again_loop": {
+      "n": 8,
+      "low": 0.3507,
+      "hit": 0,
+      "t": 0.3507,
+      "energy": 0.53
+    },
+    "fn_shimmy_wiggle_loop": {
+      "n": 12,
+      "low": 0.2897,
+      "hit": 3,
+      "t": 1.673,
+      "slower": 0.1,
+      "faster": 0.26,
+      "energy": 0.35
+    },
+    "fn_shout_loop": {
+      "n": 1,
+      "low": 21.8863,
+      "hit": 0,
+      "t": 21.8863,
+      "energy": 0.38
+    },
+    "fn_show_ya_loop": {
+      "n": 16,
+      "low": 0.5576,
+      "hit": 15,
+      "t": 9.1201,
+      "energy": 0.37
+    },
+    "fn_showstopper_loop": {
+      "n": 16,
+      "low": 0.1753,
+      "hit": 0,
+      "t": 0.1753,
+      "energy": 0.74
+    },
+    "fn_shuffling_loop": {
+      "n": 16,
+      "low": 0.418,
+      "hit": 0,
+      "t": 0.418,
+      "slower": 0,
+      "faster": 0.5,
+      "energy": 0.47
+    },
+    "fn_side_shuffle_loop": {
+      "n": 16,
+      "low": 0.0245,
+      "hit": 12,
+      "t": 5.3745,
+      "energy": 0.88
+    },
+    "fn_side_step_loop": {
+      "n": 32,
+      "low": 0.0931,
+      "hit": 0,
+      "t": 0.0931,
+      "energy": 0.56
+    },
+    "fn_signature_shuffle_loop": {
+      "n": 16,
+      "low": 0.0768,
+      "hit": 0,
+      "t": 0.0768,
+      "energy": 0.86
+    },
+    "fn_silly_dancing_loop": {
+      "n": 8,
+      "low": 0.4219,
+      "hit": 3,
+      "t": 1.8594,
+      "slower": 0.2,
+      "faster": 0.5,
+      "energy": 0.24
+    },
+    "fn_skyward_loop": {
+      "n": 36,
+      "low": 0.0725,
+      "hit": 4,
+      "t": 1.8428,
+      "energy": 0.54
+    },
+    "fn_slick_loop": {
+      "n": 30,
+      "low": 0.3706,
+      "hit": 26,
+      "t": 12.5618,
+      "energy": 0.55
+    },
+    "fn_slide_stride_loop": {
+      "n": 4,
+      "low": 1.7342,
+      "hit": 3,
+      "t": 8.4092,
+      "energy": 0.04
+    },
+    "fn_smeeze_loop": {
+      "n": 8,
+      "low": 0.0069,
+      "hit": 6,
+      "t": 3.3819,
+      "energy": 0.89
+    },
+    "fn_smitten_loop": {
+      "n": 8,
+      "low": 0.7969,
+      "hit": 7,
+      "t": 6.6594,
+      "energy": 0.4
+    },
+    "fn_smooth_moves_loop": {
+      "n": 16,
+      "low": 0.4696,
+      "hit": 8,
+      "t": 5.2696,
+      "slower": 0.08,
+      "faster": 0.22,
+      "auto": 14,
+      "override": true,
+      "energy": 0.69
+    },
+    "fn_smooth_operator_loop": {
+      "n": 16,
+      "low": 0.2854,
+      "hit": 14,
+      "t": 7.4604,
+      "energy": 0.2
+    },
+    "fn_smooth_slide_loop": {
+      "n": 8,
+      "low": 0.5445,
+      "hit": 0,
+      "t": 0.5445,
+      "energy": 0.31
+    },
+    "fn_snapshot_swagger_loop": {
+      "n": 16,
+      "low": 0.2708,
+      "hit": 7,
+      "t": 4.0187,
+      "energy": 0.17
+    },
+    "fn_snoops_walk_loop": {
+      "n": 16,
+      "low": 0.3764,
+      "hit": 5,
+      "t": 3.6056,
+      "energy": 0.07
+    },
+    "fn_snow_mix_loop": {
+      "n": 16,
+      "low": 0.0885,
+      "hit": 1,
+      "t": 0.7719,
+      "energy": 0.64
+    },
+    "fn_soar_above_loop": {
+      "n": 32,
+      "low": 0.2007,
+      "hit": 1,
+      "t": 0.5882,
+      "energy": 0.76
+    },
+    "fn_social_climber_loop": {
+      "n": 16,
+      "low": 0.2214,
+      "hit": 14,
+      "t": 6.7256,
+      "energy": 0.23
+    },
+    "fn_socks_loop": {
+      "n": 8,
+      "low": 0.2985,
+      "hit": 2,
+      "t": 2.1568,
+      "slower": 0.09,
+      "faster": 0.64,
+      "auto": 5,
+      "override": true,
+      "energy": 0.66
+    },
+    "fn_somebody_that_i_used_to_know_loop": {
+      "n": 16,
+      "low": 0.1726,
+      "hit": 15,
+      "t": 7.1726,
+      "energy": 0.16
+    },
+    "fn_song_2_loop": {
+      "n": 8,
+      "low": 0.3555,
+      "hit": 2,
+      "t": 2.1888,
+      "energy": 0.88
+    },
+    "fn_specialist_loop": {
+      "n": 28,
+      "low": 0.4175,
+      "hit": 13,
+      "t": 7.3818,
+      "slower": 0.2,
+      "faster": 0.4,
+      "energy": 0.63
+    },
+    "fn_spicy_start_loop": {
+      "n": 16,
+      "low": 0.2444,
+      "hit": 4,
+      "t": 1.9611,
+      "energy": 0.48
+    },
+    "fn_squash_stretch_loop": {
+      "n": 1,
+      "low": 7.1563,
+      "hit": 0,
+      "t": 7.1563,
+      "energy": 0.11
+    },
+    "fn_squat_kick_loop": {
+      "n": 24,
+      "low": 0.0384,
+      "hit": 18,
+      "t": 8.7384,
+      "energy": 0.8
+    },
+    "fn_stargazing_loop": {
+      "n": 9,
+      "low": 0.7786,
+      "hit": 0,
+      "t": 0.7786,
+      "energy": 0.71
+    },
+    "fn_starlit_loop": {
+      "n": 16,
+      "low": 0.362,
+      "hit": 9,
+      "t": 7.3182,
+      "slower": 0.12,
+      "faster": 0.28,
+      "auto": 0,
+      "override": true,
+      "energy": 0.63
+    },
+    "fn_start_it_up_loop": {
+      "n": 1,
+      "low": 0.9305,
+      "hit": 0,
+      "t": 0.9305,
+      "energy": 0.59
+    },
+    "fn_start_you_up_loop": {
+      "n": 48,
+      "low": 0.3581,
+      "hit": 20,
+      "t": 9.0665,
+      "energy": 0.93
+    },
+    "fn_starting_prance_loop": {
+      "n": 16,
+      "low": 0.3577,
+      "hit": 4,
+      "t": 3.2994,
+      "energy": 0.46
+    },
+    "fn_steady_loop": {
+      "n": 16,
+      "low": 0.4833,
+      "hit": 6,
+      "t": 6.0958,
+      "slower": 0.2,
+      "faster": 0.23,
+      "energy": 0.13
+    },
+    "fn_still_into_you_loop": {
+      "n": 16,
+      "low": 0.0339,
+      "hit": 3,
+      "t": 1.3526,
+      "energy": 0.83
+    },
+    "fn_stride_loop": {
+      "n": 32,
+      "low": 0.3648,
+      "hit": 25,
+      "t": 13.3336,
+      "energy": 0.71
+    },
+    "fn_stuck_loop": {
+      "n": 16,
+      "low": 0.3262,
+      "hit": 3,
+      "t": 2.4762,
+      "slower": 0.28,
+      "faster": 0.24,
+      "auto": 11,
+      "override": true,
+      "energy": 0.92
+    },
+    "fn_sucker_loop": {
+      "n": 16,
+      "low": 0.2893,
+      "hit": 11,
+      "t": 5.1934,
+      "energy": 0.28
+    },
+    "fn_sugar_on_my_tongue_loop": {
+      "n": 32,
+      "low": 0.4508,
+      "hit": 15,
+      "t": 7.5914,
+      "slower": 0.12,
+      "faster": 0.24,
+      "energy": 0.45
+    },
+    "fn_supermarket_loop": {
+      "n": 32,
+      "low": 0.0387,
+      "hit": 8,
+      "t": 3.7137,
+      "energy": 0.28
+    },
+    "fn_supernova_1_loop": {
+      "n": 32,
+      "low": 0.1521,
+      "hit": 26,
+      "t": 13.1521,
+      "slower": 0.24,
+      "faster": 0.12,
+      "energy": 0.56
+    },
+    "fn_supernova_2_loop": {
+      "n": 36,
+      "low": 0.2964,
+      "hit": 0,
+      "t": 0.2964,
+      "slower": 0.27,
+      "faster": 0.1,
+      "energy": 0.63
+    },
+    "fn_surfin_bird_loop": {
+      "n": 24,
+      "low": 0.0104,
+      "hit": 4,
+      "t": 1.216,
+      "energy": 0.74
+    },
+    "fn_swag_shuffle_loop": {
+      "n": 8,
+      "low": 0.4707,
+      "hit": 6,
+      "t": 5.5457,
+      "energy": 0.38
+    },
+    "fn_swag_surfin_loop": {
+      "n": 4,
+      "low": 0.0327,
+      "hit": 0,
+      "t": 0.0327,
+      "energy": 0.32
+    },
+    "fn_sweet_shot_loop": {
+      "n": 16,
+      "low": 0.0604,
+      "hit": 12,
+      "t": 5.5854,
+      "energy": 0.42
+    },
+    "fn_sweet_step_loop": {
+      "n": 32,
+      "low": 0.2358,
+      "hit": 24,
+      "t": 9.4858,
+      "energy": 0.37
+    },
+    "fn_swing_dancing_loop": {
+      "n": 44,
+      "low": 0.4613,
+      "hit": 16,
+      "t": 9.4431,
+      "slower": 0.02,
+      "faster": 0.5,
+      "energy": 0.51
+    },
+    "fn_swing_my_way_loop": {
+      "n": 16,
+      "low": 0.0231,
+      "hit": 9,
+      "t": 3.8856,
+      "energy": 0.3
+    },
+    "fn_swipe_it_loop": {
+      "n": 8,
+      "low": 0.2673,
+      "hit": 7,
+      "t": 3.2715,
+      "energy": 0.6
+    },
+    "fn_switchstep_loop": {
+      "n": 8,
+      "low": 0.1509,
+      "hit": 0,
+      "t": 0.1509,
+      "energy": 0.98
+    },
+    "fn_syphers_strut_loop": {
+      "n": 18,
+      "low": 0.4842,
+      "hit": 12,
+      "t": 7.1064,
+      "energy": 0.03
+    },
+    "fn_ta_ok_loop": {
+      "n": 16,
+      "low": 0.1462,
+      "hit": 7,
+      "t": 3.3983,
+      "energy": 0.73
+    },
+    "fn_take_it_slow_loop": {
+      "n": 20,
+      "low": 0.2377,
+      "hit": 5,
+      "t": 3.1961,
+      "energy": 0.14
+    },
+    "fn_take_me_thru_dere_loop": {
+      "n": 16,
+      "low": 0.4466,
+      "hit": 8,
+      "t": 4.0466,
+      "energy": 0.15
+    },
+    "fn_take_on_me_loop": {
+      "n": 32,
+      "low": 0.0206,
+      "hit": 20,
+      "t": 7.1456,
+      "energy": 0.55
+    },
+    "fn_take_the_l_loop": {
+      "n": 2,
+      "low": 0.2644,
+      "hit": 1,
+      "t": 0.6477,
+      "energy": 0.95
+    },
+    "fn_tangled_up_lokee_remix_loop": {
+      "n": 32,
+      "low": 0.0508,
+      "hit": 8,
+      "t": 3.8591,
+      "energy": 0.94
+    },
+    "fn_taste_loop": {
+      "n": 34,
+      "low": 0.2418,
+      "hit": 32,
+      "t": 17.2144,
+      "energy": 0.7
+    },
+    "fn_texas_primadonna_loop": {
+      "n": 42,
+      "low": 0.0674,
+      "hit": 5,
+      "t": 2.1309,
+      "energy": 0.34
+    },
+    "fn_thats_so_true_loop": {
+      "n": 34,
+      "low": 0.2449,
+      "hit": 17,
+      "t": 9.2949,
+      "energy": 0.31
+    },
+    "fn_the_airplane_loop": {
+      "n": 16,
+      "low": 0.1071,
+      "hit": 13,
+      "t": 4.4133,
+      "energy": 0.07
+    },
+    "fn_the_dance_laroi_loop": {
+      "n": 1,
+      "low": 4.6026,
+      "hit": 0,
+      "t": 4.6026,
+      "energy": 0.61
+    },
+    "fn_the_flow_loop": {
+      "n": 6,
+      "low": 1.3927,
+      "hit": 5,
+      "t": 11.5594,
+      "energy": 0.34
+    },
+    "fn_the_largest_loop": {
+      "n": 16,
+      "low": 0.0499,
+      "hit": 15,
+      "t": 6.8624,
+      "energy": 0.27
+    },
+    "fn_the_macarena_loop": {
+      "n": 16,
+      "low": 0.3643,
+      "hit": 12,
+      "t": 7.3393,
+      "slower": 0.09,
+      "faster": 0.5,
+      "auto": 8,
+      "override": true,
+      "energy": 0.33
+    },
+    "fn_the_pollo_dance_loop": {
+      "n": 2,
+      "low": 3.1226,
+      "hit": 0,
+      "t": 3.1226,
+      "energy": 0.07
+    },
+    "fn_the_quick_style_loop": {
+      "n": 1,
+      "low": 1.4663,
+      "hit": 0,
+      "t": 1.4663,
+      "energy": 0.76
+    },
+    "fn_the_rakai_emote_loop": {
+      "n": 36,
+      "low": 0.3765,
+      "hit": 28,
+      "t": 11.3432,
+      "energy": 0.26
+    },
+    "fn_the_renegade_loop": {
+      "n": 17,
+      "low": 0.3627,
+      "hit": 13,
+      "t": 10.2274,
+      "slower": 0.1,
+      "faster": 0.37,
+      "auto": 0,
+      "override": true,
+      "energy": 0.65
+    },
+    "fn_the_robot_loop": {
+      "n": 18,
+      "low": 0.2393,
+      "hit": 16,
+      "t": 8.9504,
+      "energy": 0.06
+    },
+    "fn_the_spark_loop": {
+      "n": 17,
+      "low": 0.1297,
+      "hit": 6,
+      "t": 2.0591,
+      "slower": 0.26,
+      "faster": 0.2,
+      "auto": 0,
+      "override": true,
+      "energy": 0.94
+    },
+    "fn_the_squabble_loop": {
+      "n": 4,
+      "low": 1.1074,
+      "hit": 2,
+      "t": 3.4741,
+      "energy": 0.18
+    },
+    "fn_the_tylil_dance_loop": {
+      "n": 17,
+      "low": 0.3748,
+      "hit": 0,
+      "t": 0.3748,
+      "energy": 0.19
+    },
+    "fn_the_viper_loop": {
+      "n": 17,
+      "low": 0.4851,
+      "hit": 7,
+      "t": 5.3714,
+      "energy": 0.38
+    },
+    "fn_the_worm_loop": {
+      "n": 1,
+      "low": 0.0281,
+      "hit": 0,
+      "t": 0.0281,
+      "energy": 1
+    },
+    "fn_there_she_goes_loop": {
+      "n": 35,
+      "low": 0.3259,
+      "hit": 28,
+      "t": 12.6993,
+      "energy": 0.84
+    },
+    "fn_thriller_part_3_loop": {
+      "n": 28,
+      "low": 0.0092,
+      "hit": 14,
+      "t": 7.1925,
+      "slower": 0.09,
+      "faster": 0.29,
+      "energy": 0.3
+    },
+    "fn_tidy_loop": {
+      "n": 12,
+      "low": 0.0432,
+      "hit": 10,
+      "t": 6.5154,
+      "energy": 0.04
+    },
+    "fn_tik_tok_loop": {
+      "n": 16,
+      "low": 0.1314,
+      "hit": 15,
+      "t": 7.5064,
+      "energy": 0.43
+    },
+    "fn_timeless_loop": {
+      "n": 5,
+      "low": 0.7859,
+      "hit": 1,
+      "t": 1.7926,
+      "energy": 0.16
+    },
+    "fn_to_the_beat_loop": {
+      "n": 16,
+      "low": 0.1722,
+      "hit": 11,
+      "t": 4.9617,
+      "energy": 0.39
+    },
+    "fn_toca_dance_loop": {
+      "n": 32,
+      "low": 0.4373,
+      "hit": 11,
+      "t": 5.6623,
+      "slower": 0.2,
+      "faster": 0.35,
+      "energy": 0.56
+    },
+    "fn_too_sweet_loop": {
+      "n": 8,
+      "low": 0.5892,
+      "hit": 2,
+      "t": 2.6392,
+      "energy": 0.44
+    },
+    "fn_toosie_slide_loop": {
+      "n": 8,
+      "low": 0.6086,
+      "hit": 1,
+      "t": 1.3419,
+      "slower": 0.03,
+      "faster": 0.61,
+      "energy": 0.28
+    },
+    "fn_toothless_dance_loop": {
+      "n": 36,
+      "low": 0.3016,
+      "hit": 12,
+      "t": 6.3683,
+      "slower": 0.11,
+      "faster": 0.55,
+      "energy": 0.57
+    },
+    "fn_tootsee_loop": {
+      "n": 20,
+      "low": 0.0103,
+      "hit": 5,
+      "t": 4.527,
+      "slower": 0.25,
+      "faster": 0.25,
+      "auto": 4,
+      "override": true,
+      "energy": 0.96
+    },
+    "fn_torture_dance_loop": {
+      "n": 23,
+      "low": 0.0479,
+      "hit": 4,
+      "t": 2.2798,
+      "slower": 0.22,
+      "faster": 0.11,
+      "energy": 0.95
+    },
+    "fn_touch_loop": {
+      "n": 8,
+      "low": 0.1434,
+      "hit": 4,
+      "t": 3.0268,
+      "energy": 0.72
+    },
+    "fn_touching_the_sky_loop": {
+      "n": 10,
+      "low": 0.2759,
+      "hit": 1,
+      "t": 1.1459,
+      "energy": 0.8
+    },
+    "fn_tribulations_loop": {
+      "n": 18,
+      "low": 0.1314,
+      "hit": 8,
+      "t": 3.5833,
+      "energy": 0.78
+    },
+    "fn_triumphant_loop": {
+      "n": 1,
+      "low": 5.0858,
+      "hit": 0,
+      "t": 5.0858,
+      "energy": 0.58
+    },
+    "fn_true_heart_loop": {
+      "n": 16,
+      "low": 0.3607,
+      "hit": 8,
+      "t": 4.1773,
+      "energy": 0.81
+    },
+    "fn_twist_loop": {
+      "n": 32,
+      "low": 0.0275,
+      "hit": 28,
+      "t": 9.6233,
+      "energy": 0.25
+    },
+    "fn_two_loop": {
+      "n": 16,
+      "low": 0.1177,
+      "hit": 2,
+      "t": 1.0593,
+      "energy": 0.93
+    },
+    "fn_two_phut_hon_loop": {
+      "n": 2,
+      "low": 0.0562,
+      "hit": 0,
+      "t": 0.0562,
+      "slower": 0.2,
+      "faster": 0.21,
+      "energy": 0.12
+    },
+    "fn_vibrant_vibin_loop": {
+      "n": 24,
+      "low": 0.4381,
+      "hit": 12,
+      "t": 6.4215,
+      "energy": 0.79
+    },
+    "fn_victory_dance_114_loop": {
+      "n": 36,
+      "low": 0.2806,
+      "hit": 28,
+      "t": 15.214,
+      "slower": 0.04,
+      "faster": 0.5,
+      "energy": 0.54
+    },
+    "fn_victory_dance_122_loop": {
+      "n": 28,
+      "low": 0.2197,
+      "hit": 27,
+      "t": 13.7197,
+      "slower": 0.2,
+      "faster": 0.67,
+      "energy": 0.76
+    },
+    "fn_victory_dance_132_loop": {
+      "n": 20,
+      "low": 0.5249,
+      "hit": 8,
+      "t": 4.8316,
+      "slower": 0,
+      "faster": 0.69,
+      "energy": 0.14
+    },
+    "fn_victory_dance_135_loop": {
+      "n": 20,
+      "low": 0.5453,
+      "hit": 14,
+      "t": 10.952,
+      "slower": 0,
+      "faster": 0.72,
+      "energy": 0.21
+    },
+    "fn_victory_dance_70_loop": {
+      "n": 36,
+      "low": 0.1386,
+      "hit": 4,
+      "t": 2.6571,
+      "slower": 0.2,
+      "faster": 0.23,
+      "energy": 0.13
+    },
+    "fn_wake_me_up_loop": {
+      "n": 17,
+      "low": 0.2845,
+      "hit": 0,
+      "t": 0.2845,
+      "energy": 0.69
+    },
+    "fn_wake_up_loop": {
+      "n": 12,
+      "low": 0.5062,
+      "hit": 3,
+      "t": 3.0478,
+      "slower": 0.08,
+      "faster": 0.3,
+      "energy": 0.43
+    },
+    "fn_walkin_pretty_loop": {
+      "n": 7,
+      "low": 0.5906,
+      "hit": 6,
+      "t": 5.162,
+      "energy": 0.69
+    },
+    "fn_wanna_see_me_loop": {
+      "n": 1,
+      "low": 2.1045,
+      "hit": 0,
+      "t": 2.1045,
+      "energy": 0.06
+    },
+    "fn_watch_me_loop": {
+      "n": 24,
+      "low": 0.0761,
+      "hit": 2,
+      "t": 0.9233,
+      "slower": 0.2,
+      "faster": 0.4,
+      "energy": 0.12
+    },
+    "fn_what_you_saying_loop": {
+      "n": 1,
+      "low": 12.7362,
+      "hit": 0,
+      "t": 12.7362,
+      "energy": 0.69
+    },
+    "fn_what_you_want_loop": {
+      "n": 36,
+      "low": 0.2265,
+      "hit": 1,
+      "t": 0.6923,
+      "energy": 0.5
+    },
+    "fn_where_is_my_husband_loop": {
+      "n": 20,
+      "low": 0.1276,
+      "hit": 0,
+      "t": 0.1276,
+      "energy": 0.46
+    },
+    "fn_whiplash_1_loop": {
+      "n": 28,
+      "low": 0.013,
+      "hit": 12,
+      "t": 6.5559,
+      "slower": 0.07,
+      "faster": 0.35,
+      "energy": 0.4
+    },
+    "fn_whiplash_2_loop": {
+      "n": 28,
+      "low": 0.3786,
+      "hit": 17,
+      "t": 9.6274,
+      "slower": 0.1,
+      "faster": 0.23,
+      "energy": 0.32
+    },
+    "fn_whiplash_loop": {
+      "n": 16,
+      "low": 0.457,
+      "hit": 8,
+      "t": 4.4237,
+      "energy": 0.53
+    },
+    "fn_whys_this_dealer_loop": {
+      "n": 8,
+      "low": 0.114,
+      "hit": 0,
+      "t": 0.114,
+      "energy": 0
+    },
+    "fn_wiggle_loop": {
+      "n": 8,
+      "low": 0.1881,
+      "hit": 0,
+      "t": 0.1881,
+      "energy": 0.96
+    },
+    "fn_wind_up_loop": {
+      "n": 8,
+      "low": 0.2045,
+      "hit": 0,
+      "t": 0.2045,
+      "energy": 0.99
+    },
+    "fn_without_you_loop": {
+      "n": 1,
+      "low": 6.2429,
+      "hit": 0,
+      "t": 6.2429,
+      "energy": 0.42
+    },
+    "fn_woke_up_loop": {
+      "n": 32,
+      "low": 0.0357,
+      "hit": 20,
+      "t": 8.1399,
+      "energy": 0.68
+    },
+    "fn_woman_loop": {
+      "n": 32,
+      "low": 0.1988,
+      "hit": 0,
+      "t": 0.1988,
+      "energy": 0.82
+    },
+    "fn_work_it_loop": {
+      "n": 14,
+      "low": 0.3744,
+      "hit": 12,
+      "t": 6.8887,
+      "energy": 0.92
+    },
+    "fn_wotagei_oad_loop": {
+      "n": 16,
+      "low": 0.2364,
+      "hit": 11,
+      "t": 4.3614,
+      "slower": 0.27,
+      "faster": 0.5,
+      "energy": 0.68
+    },
+    "fn_wotagei_romance_loop": {
+      "n": 24,
+      "low": 0.3256,
+      "hit": 4,
+      "t": 1.7811,
+      "slower": 0.27,
+      "faster": 0.5,
+      "energy": 0.9
+    },
+    "fn_wotagei_rosario_loop": {
+      "n": 16,
+      "low": 0.3335,
+      "hit": 7,
+      "t": 2.798,
+      "slower": 0.28,
+      "faster": 0.5,
+      "energy": 0.95
+    },
+    "fn_wotagei_windmill_loop": {
+      "n": 8,
+      "low": 0.215,
+      "hit": 1,
+      "t": 0.6442,
+      "slower": 0.2,
+      "faster": 0.64,
+      "energy": 0.67
+    },
+    "fn_x_loop": {
+      "n": 20,
+      "low": 0.3416,
+      "hit": 15,
+      "t": 12.9916,
+      "energy": 0.25
+    },
+    "fn_xo_only_if_you_say_yes_loop": {
+      "n": 12,
+      "low": 0.3717,
+      "hit": 7,
+      "t": 6.1467,
+      "energy": 0.78
+    },
+    "fn_xo_tour_llif3_loop": {
+      "n": 18,
+      "low": 0.0734,
+      "hit": 0,
+      "t": 0.0734,
+      "energy": 0.33
+    },
+    "fn_yes_baby_loop": {
+      "n": 9,
+      "low": 0.1994,
+      "hit": 5,
+      "t": 4.3661,
+      "energy": 0.48
+    },
+    "fn_you_should_see_me_in_a_crown_loop": {
+      "n": 19,
+      "low": 0.356,
+      "hit": 11,
+      "t": 4.7174,
+      "energy": 0.65
+    },
+    "fn_youre_a_winner_loop": {
+      "n": 4,
+      "low": 0.1092,
+      "hit": 0,
+      "t": 0.1092,
+      "energy": 0.11
+    }
+  }
+}

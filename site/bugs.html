@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" class="songs-page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bug fixes · Umadle</title>
+<link rel="icon" href="icons/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="./style.css?v=ac784ade">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem("uma-theme") ?? "light"; } catch {}
+</script>
+</head>
+<body>
+<main>
+  <a href="./">Back to Umadle</a>
+  <h1>Bug fixes</h1>
+  <p>Found something broken? <a href="./?report=bug">Report a bug</a></p>
+  <section aria-labelledby="2026-12-10">
+    <h2 id="2026-12-10"><time datetime="2026-12-10">10 December 2026</time></h2>
+    <ul>
+      <li>Assumptions now loops smoothly, without pausing to stand each time.</li>
+      <li>Unique outfits only in Random Pick no longer picks pajamas.</li>
+      <li>Umas no longer go blurry after loading a song file or stage, and sharpen again once the stage runs smoothly.</li>
+      <li>Held props no longer turn giant after a reload or on shared stages.</li>
+      <li>Stretched umas stay in frame in saved videos.</li>
+      <li>Scaling and turning umas no longer lags.</li>
+      <li>Saved scenes keep each uma's own ears, expression, eyes and mouth.</li>
+    </ul>
+  </section>
+  <section aria-labelledby="2026-12-09">
+    <h2 id="2026-12-09"><time datetime="2026-12-09">9 December 2026</time></h2>
+    <ul>
+      <li>Fixed bug reports failing to send.</li>
+      <li>MP4 saving now tries another video or audio codec when the browser's encoder fails part-way, and shows why if it still can't save.</li>
+      <li>The stage now drops to a lower resolution when it keeps running slowly (helps Firefox).</li>
+      <li>MP4 saving works even when the browser has no working video encoder (Firefox on some Linux setups), using a built-in one.</li>
+    </ul>
+  </section>
+  <section aria-labelledby="2026-12-08">
+    <h2 id="2026-12-08"><time datetime="2026-12-08">8 December 2026</time></h2>
+    <ul>
+      <li>Restored eye highlights across Tall Umas.</li>
+      <li>Fixed Curren Chan’s casual outfit sheer sleeves rendering black in Tall mode.</li>
+      <li>Fixed Tall gym uniform texture mapping so skin-colored patches no longer appear on the trim and bib.</li>
+      <li>Fixed Phalaenopsis’ head disappearing when zoomed in on her race outfit in Tall mode.</li>
+      <li>Tapping an Uma on mobile no longer triggers a button inside the newly opened control menu on the same tap.</li>
+      <li>Dance Mix now switches dances properly when saving Free-mode MP4s and GIFs.</li>
+      <li>Fixed Minecraft World 2 draw order so wooden trapdoors and tall grass sort properly with depth.</li>
+      <li>Restored the Tracen Academy Front fountain’s blue water tint, transparency, and waterfall blending.</li>
+      <li>Replaced mislabeled audio for SOPHIE’s Ponyboy and Kanye West’s Touch The Sky and updated their beat sync and BPMs.</li>
+      <li>Fixed Tall Matikanefukukitaru’s OG racewear sleeve physics so her sleeves stay properly constrained during dances.</li>
+      <li>Fixed local MP3 and WAV uploads failing on files with bad duration headers, high-sample-rate output devices (capped at 48 kHz), ID3-prefixed or ADPCM WAVs, and malformed embedded artwork.</li>
+      <li>Fixed the Daily mode button on narrow mobile screens showing overflowing "DAILY" text instead of the calendar icon.</li>
+      <li>Tapping an Uma on mobile no longer triggers sliders inside the newly opened control menu on the same tap.</li>
+      <li>Fixed Tall Uma legs overlapping and intertwining across 414 Fortnite dances.</li>
+      <li>Removed the duplicate Ironmouse – Cry For Me entry and standardized both Music Box of Fate titles to Artist – Song format.</li>
+    </ul>
+  </section>
+  <section aria-labelledby="2026-12-07">
+    <h2 id="2026-12-07"><time datetime="2026-12-07">7 December 2026</time></h2>
+    <ul>
+      <li>Pausing music now stays paused when toggling animation pause or clicking other controls, and works reliably on all built-in tracks including Linkin Park’s One Step Closer.</li>
+      <li>Fixed NOMA – Brain Power’s Last.fm match and regenerated the score table so it is no longer scored at 13.</li>
+      <li>Moved 70 Umamusume songs from the regular catalogue into the Umamusume songs section.</li>
+      <li>Fixed mobile button overlaps and cramped controls on narrow screens.</li>
+      <li>Account settings now include options to reset your local save or replace it from a backup cleanly.</li>
+    </ul>
+  </section>
+  <section aria-labelledby="2026-12-06">
+    <h2 id="2026-12-06"><time datetime="2026-12-06">6 December 2026</time></h2>
+    <ul>
+      <li>Daily retries a failed score-table request so the roll can still be scored and saved to history.</li>
+      <li>Ten identical song pairs now appear once in the catalogue. Both names still work in search.</li>
+      <li>Switching songs can finish even if the new cover art fails to load.</li>
+      <li>Tap to resume built-in music if the browser interrupts playback.</li>
+      <li>Save checks MP4 support before encoding. Reopen Save and choose Download again to retry the last MP4 download in this tab without re-encoding.</li>
+      <li>Two-finger dragging pans the Free camera. Pinching still zooms.</li>
+      <li>Glasses and visors no longer obscure the eyes on 21 Tall outfits, including Zenno Rob Roy’s.</li>
+      <li>Fixed Tall El Condor Pasa’s racewear cuffs twisting and pulling away from her wrists during dances.</li>
+      <li>Best dance in Free mode picks Specialist for the Specialist song when that dance is available.</li>
+      <li>Go Live faces the camera in Mini and Tall, including in saved videos.</li>
+      <li>Tall Umas can keep Passinho do Jamal in time with Ela ké Leitada.</li>
+      <li>The mobile YouTube card takes less room and minimizes in Clean mode.</li>
+      <li>Tall outfits use each Uma’s canonical height.</li>
+      <li>Fixed 172 Fortnite dances whose beat-sync and scoring BPMs had been misread as one bounce per loop (under 50 BPM).</li>
+    </ul>
+  </section>
+</main>
+<script type="module">
+import { t } from "./i18n.js?v=9b5b15c1";
+document.title = `${t("Bug fixes")} · Umadle`;
+</script>
+</body>
+</html>

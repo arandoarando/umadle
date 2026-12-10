@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dance tagging</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; color: #222; font: 14px system-ui, sans-serif; overflow: hidden; }
+  body { display: grid; grid-template-columns: 220px 1fr 300px; }
+  #list { overflow-y: auto; border-right: 1px solid #eee; padding: 10px 0; }
+  #list button { display: flex; justify-content: space-between; width: 100%; padding: 7px 14px; border: 0; background: none;
+                 font: inherit; text-align: left; cursor: pointer; color: #444; }
+  #list button:hover { background: #f5f5f5; }
+  #list button.on { background: #eef3ff; color: #000; font-weight: 600; }
+  #list .done { color: #2a9d5c; }
+  #view { position: relative; min-width: 0; }
+  #view canvas { display: block; width: 100%; height: 100%; }
+  #ui { position: absolute; top: 10px; left: 10px; display: flex; gap: 8px; align-items: center; }
+  #side { border-left: 1px solid #eee; padding: 16px; overflow-y: auto; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  #progress { color: #888; margin-bottom: 16px; }
+  #chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  #chips button { padding: 6px 12px; border: 1px solid #ccc; border-radius: 999px; background: #fff; font: inherit; cursor: pointer; }
+  #chips button.on { background: #3a6ff7; border-color: #3a6ff7; color: #fff; }
+  label { display: block; font-weight: 600; margin-bottom: 4px; }
+  textarea { width: 100%; box-sizing: border-box; height: 60px; font: inherit; padding: 6px; resize: vertical; }
+  .hint { color: #888; font-size: 12px; margin: 4px 0 16px; }
+  #next { padding: 8px 16px; font: inherit; cursor: pointer; }
+  #saved { color: #888; margin-left: 8px; }
+  #like { color: #666; font-size: 12px; margin-top: 18px; line-height: 1.5; }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+<nav id="list"></nav>
+<main id="view">
+  <div id="ui"><select id="model"></select> <label style="display:inline;font-weight:400"><input type="checkbox" id="slow"> half speed</label> <label style="display:inline;font-weight:400"><input type="checkbox" id="tall"> tall</label></div>
+</main>
+<aside id="side">
+  <h1 id="title"></h1>
+  <div id="progress"></div>
+  <label>Styles</label>
+  <div id="chips"></div>
+  <label for="looks">What it looks like (optional)</label>
+  <textarea id="looks" placeholder="e.g. side-to-side arm swings, crossing feet"></textarea>
+  <div class="hint">A few words on the moves, like the other dances' descriptions.</div>
+  <button id="confirm" hidden>Looks right ✓</button> <button id="next">Next untagged →</button><span id="saved"></span>
+  <div id="like"></div>
+</aside>
+<script type="module">
+// Dev-only page (not deployed) for giving new dances their score style tags and a short
+// description. Needs serve.py, which saves to tools/dance-tags-pending.json.
+import * as THREE from "three";
+import { GLTFLoader } from "./vendor/three/GLTFLoader.js";
+import { OrbitControls } from "./vendor/three/OrbitControls.js";
+import { loadUmac, prepareModel } from "./umac.js";
+
+const [MODELS, NAMES, DATA, TALL] = await Promise.all(["models/index.json", "anims/names.json", "dance-tags.json", "tall/index.json"]
+  .map(u => fetch(u).then(r => r.json())));
+const tallBox = document.getElementById("tall");
+const todo = DATA.todo, ids = Object.keys(todo);
+const name = id => NAMES[id] ?? id;
+
+const view = document.getElementById("view");
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(devicePixelRatio);
+view.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#fff");
+scene.add(new THREE.GridHelper(2, 20, "#ddd", "#eee"));
+const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 100);
+camera.position.set(0, 0.35, 2.2);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0.3, 0);
+controls.update();
+
+const modelSel = document.getElementById("model");
+// Mini models, or (tall ticked) the full-size ones with the dances retargeted to them (anims/tall/).
+function fillModels() {
+  const list = tallBox.checked ? TALL : MODELS, was = modelSel.value;
+  modelSel.innerHTML = "";
+  for (const m of list) modelSel.add(new Option(m, m));
+  // The same uma in the other size if she has one (both lists start with her number).
+  modelSel.value = list.find(m => m === was) ?? list.find(m => was && m.split(" ")[0] === was.split(" ")[0]) ?? list[0];
+}
+fillModels();
+let current, mixer, cur = ids[0];
+const clips = {};
+async function show() {
+  const tall = tallBox.checked, id = cur;
+  const gltf = await new GLTFLoader().loadAsync(`${tall ? "tall" : "models"}/${encodeURIComponent(modelSel.value)}.glb`);
+  const key = (tall ? "tall/" : "") + id;
+  if (!(key in clips)) clips[key] = await loadUmac(`anims/${key}.umac`).catch(() => null);
+  if (tall !== tallBox.checked || id !== cur) return; // changed again while loading
+  if (current) scene.remove(current);
+  current = prepareModel(gltf.scene);
+  scene.add(current);
+  mixer = new THREE.AnimationMixer(current);
+  if (clips[key]) mixer.clipAction(clips[key]).play();
+  else saved.textContent = "no tall version of this dance yet";
+}
+modelSel.onchange = show;
+tallBox.onchange = () => { fillModels(); resize(); show(); };
+
+const list = document.getElementById("list"), chips = document.getElementById("chips"), looks = document.getElementById("looks");
+const saved = document.getElementById("saved");
+const done = id => todo[id].styles.length > 0 && !todo[id].guess; // the description is optional; an agent's guess counts once checked
+function renderList() {
+  list.innerHTML = "";
+  for (const id of ids) {
+    const b = document.createElement("button");
+    b.className = id === cur ? "on" : "";
+    b.innerHTML = `<span></span><span class="done">${done(id) ? "✓" : ""}</span>`;
+    b.firstChild.textContent = name(id);
+    b.onclick = () => pick(id);
+    list.appendChild(b);
+  }
+  document.getElementById("progress").textContent = `${ids.filter(done).length} of ${ids.length} done`;
+}
+function renderSide() {
+  document.getElementById("title").textContent = name(cur) + (todo[cur].guess ? " (agent's guess: check it)" : "");
+  document.getElementById("confirm").hidden = !todo[cur].guess;
+  chips.innerHTML = "";
+  for (const s of DATA.styles) {
+    const b = document.createElement("button");
+    b.textContent = s;
+    b.className = todo[cur].styles.includes(s) ? "on" : "";
+    const others = Object.entries(DATA.examples).filter(([, t]) => t.includes(s)).map(([d]) => name(d));
+    b.title = others.length ? `Also: ${others.join(", ")}` : "";
+    b.onclick = () => {
+      const t = todo[cur].styles;
+      t.includes(s) ? t.splice(t.indexOf(s), 1) : t.push(s);
+      delete todo[cur].guess;
+      save(); renderSide(); renderList();
+    };
+    chips.appendChild(b);
+  }
+  looks.value = todo[cur].looks;
+  const tags = todo[cur].styles;
+  const near = Object.entries(DATA.examples).map(([d, t]) => [d, t.filter(x => tags.includes(x)).length]).filter(([, n]) => n)
+    .sort((a, b) => b[1] - a[1]).slice(0, 6).map(([d]) => `${name(d)}: ${DATA.examples[d].join(", ")}`);
+  document.getElementById("like").innerHTML = near.length ? "<b>Tagged dances sharing these:</b><br>" : "Hover a style to see which dances already have it.";
+  for (const n of near) document.getElementById("like").append(n, document.createElement("br"));
+}
+let timer;
+function save() {
+  clearTimeout(timer);
+  saved.textContent = "saving…";
+  timer = setTimeout(async () => {
+    try {
+      const r = await fetch("dance-tags.json", { method: "PUT", body: JSON.stringify(todo) });
+      saved.textContent = r.ok ? `✓ saved ${new Date().toLocaleTimeString()}` : `save failed (${r.status})`;
+    } catch { saved.textContent = "save failed: is serve.py running?"; }
+  }, 300);
+}
+looks.oninput = () => { todo[cur].looks = looks.value; delete todo[cur].guess; save(); renderList(); };
+document.getElementById("confirm").onclick = () => { if (!todo[cur].styles.length) return; delete todo[cur].guess; save(); renderList(); renderSide(); };
+function pick(id) { cur = id; renderList(); renderSide(); show(); }
+document.getElementById("next").onclick = () => pick(ids.find(id => !done(id) && id !== cur) ?? cur);
+
+function resize() {
+  renderer.setSize(view.clientWidth, view.clientHeight);
+  camera.aspect = view.clientWidth / view.clientHeight;
+  const k = tallBox.checked ? 2.3 : 1; // full size stands about 2.3 times a mini's height
+  camera.position.set(0, 0.45 * k, 2.6 * k * Math.max(1, 0.9 / camera.aspect)); // whole body even in a narrow pane
+  controls.target.set(0, 0.4 * k, 0);
+  controls.update();
+  camera.updateProjectionMatrix();
+}
+addEventListener("resize", resize);
+resize();
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = clock.getDelta() * (document.getElementById("slow").checked ? 0.5 : 1);
+  mixer?.update(dt);
+  current?.userData.updateFace?.();
+  renderer.render(scene, camera);
+});
+if (ids.length) pick(ids[0]);
+else document.getElementById("title").textContent = "Nothing to tag";
+</script>
+</body>
+</html>

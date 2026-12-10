@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stage placer</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<!-- Drop a location model in, put the uma down on it, check the clear zone and the page's camera, and
+     save the result as stage.json for maps/<id>/. See docs/stage-backdrops-spec.md.
+     Locally (serve.py): every model in placer-models/, saved to Maps/<id>/stage.json.
+     Online (umadle.me/placer.html#k=<key>, sent by deploy-ionos.sh): only the maps in the server's
+     ~/placer-maps (linked in as placer-maps/), saved through placer-save.php to ~/placer-submissions,
+     which tools/fetch_placements.sh pulls into Maps/<id>/stage.json. -->
+<style>
+  :root { --bg: #16171b; --panel: #1f2026; --line: #34363f; --text: #e6e6ea; --dim: #9a9ca8; --accent: #ff7aa8; --ok: #5fd38a; --bad: #ff5d5d; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 13px/1.4 system-ui, sans-serif; }
+  body { display: grid; grid-template-columns: 320px 1fr; }
+  aside { background: var(--panel); border-right: 1px solid var(--line); overflow-y: auto; padding: 12px 14px 24px; }
+  main { position: relative; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  h1 { font-size: 15px; margin: 0 0 4px; }
+  h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); margin: 16px 0 6px; font-weight: 600; }
+  .hint { color: var(--dim); font-size: 12px; margin: 0 0 6px; }
+  label { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+  label > span:first-child { width: 86px; color: var(--dim); flex: none; }
+  input[type=text], input[type=number], select, textarea { flex: 1; min-width: 0; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 5px; padding: 4px 6px; font: inherit; }
+  input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }
+  input[type=color] { width: 36px; height: 24px; padding: 0; border: 1px solid var(--line); background: none; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+  .xyz { display: flex; gap: 4px; flex: 1; min-width: 0; }
+  .xyz input { width: 0; }
+  button { background: #2b2d35; color: var(--text); border: 1px solid var(--line); border-radius: 5px; padding: 5px 9px; font: inherit; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button.on { background: var(--accent); color: #1a0f14; border-color: var(--accent); }
+  button.danger { border-color: #6b2d34; color: #ff9c9c; }
+  button.danger:hover { border-color: var(--bad); background: #3b1e22; }
+  .seg { display: flex; }
+  .seg button { border-radius: 0; flex: 1; }
+  .seg button:first-child { border-radius: 5px 0 0 5px; }
+  .seg button:last-child { border-radius: 0 5px 5px 0; }
+  textarea { width: 100%; height: 190px; font: 12px/1.35 ui-monospace, Consolas, monospace; resize: vertical; }
+  #clear-status { font-weight: 600; }
+  #clear-status.ok { color: var(--ok); }
+  #clear-status.bad { color: var(--bad); }
+  #clear-list { margin: 4px 0 0; padding-left: 18px; color: var(--dim); max-height: 120px; overflow-y: auto; }
+  #stats { color: var(--dim); font-size: 12px; white-space: pre-line; }
+  #drop { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--dim); pointer-events: none; font-size: 15px; }
+  #drop.over { background: rgba(255, 122, 168, .12); outline: 2px dashed var(--accent); outline-offset: -12px; color: var(--text); }
+  #hud { position: absolute; left: 10px; bottom: 8px; color: var(--dim); font-size: 12px; pointer-events: none; text-shadow: 0 1px 2px #000; }
+  #busy { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; display: none; }
+  #loading { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: min(460px, calc(100% - 32px)); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px 10px; display: none; }
+  #loading .what { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
+  #loading .what b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #loading .bar { height: 6px; margin-top: 7px; background: var(--bg); border-radius: 3px; overflow: hidden; }
+  #loading .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .15s linear; }
+  #loading.indeterminate .bar i { width: 30%; animation: slide 1.2s ease-in-out infinite; }
+  @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+  #intro { display: none; border: 1px solid var(--accent); border-radius: 6px; padding: 8px 10px; margin: 8px 0; }
+  body.remote #intro { display: block; }
+  body.remote .local-only { display: none !important; }
+  kbd { background: var(--bg); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; font: 11px ui-monospace, monospace; }
+  @media (max-width: 760px) { body { grid-template-columns: 1fr; grid-template-rows: 55vh auto; } main { grid-row: 1; } aside { grid-row: 2; border-right: 0; } }
+</style>
+<script type="importmap">{ "imports": {
+  "three": "./vendor/three/three.module.min.js",
+  "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+} }</script>
+</head>
+<body>
+<aside>
+  <h1>Stage placer</h1>
+  <p class="hint local-only">Drop a location (.glb, .gltf with its files or folder, .fbx, .obj + .mtl) onto the view. Drop a stage.json to load its settings.</p>
+  <div id="intro" class="hint">
+    Pick a map below (they're big: the bar shows the download). Move her to a good spot with the arrows,
+    turn her with the ring, and check the <b>Page camera</b> view, which is what the site shows behind her.
+    Each map can have up to 3 positions (<b>+ Add</b>). Press <b>Save</b> at the bottom when you're happy;
+    saving again replaces your last save for that map.
+  </div>
+  <label id="library-row" hidden><span>Library</span><select id="library"><option value="">Pick a model…</option></select></label>
+  <div class="row" id="stage-actions">
+    <button id="next-stage" title="Load the next unplaced map in the list">Next stage →</button>
+    <button id="save">Save stage.json</button>
+    <button id="reject-stage" class="danger local-only" title="Mark this map as rejected and skip to the next">Reject</button>
+  </div>
+  <p class="hint" id="save-status">Saves to maps/&lt;model&gt;/stage.json, replacing the last save.</p>
+  <label id="placed-row" hidden><span></span><input type="checkbox" id="show-placed"> Show placed / rejected maps too</label>
+  <div class="row local-only"><button id="open-files">Open files…</button><button id="open-folder">Open folder…</button></div>
+  <input id="file-input" type="file" multiple hidden>
+  <input id="folder-input" type="file" webkitdirectory hidden>
+  <div id="stats">No location loaded.</div>
+
+  <h2>View</h2>
+  <div class="seg"><button id="mode-place" class="on">Place (free)</button><button id="mode-page">Page camera</button></div>
+  <div id="page-opts" hidden>
+    <div class="seg" style="margin-top:6px" id="aspects">
+      <button data-a="0.5625">9:16</button><button data-a="1">1:1</button><button data-a="1.7778" class="on">16:9</button><button data-a="2.3333">21:9</button><button data-a="0">Fill</button>
+    </div>
+    <label><input type="checkbox" id="locked" checked> Locked framing (the page's default view)</label>
+  </div>
+  <label><input type="checkbox" id="helpers" checked> Show clear zone, far ring, camera limit</label>
+  <label><input type="checkbox" id="show-uma" checked> Show uma + jukebox</label>
+
+  <h2>Placement</h2>
+  <div class="row" style="align-items:center"><span style="color:var(--dim)">Position</span><div class="seg" id="positions"></div><button id="pos-add" title="Add a position (up to 3)">+ Add</button><button id="pos-remove" title="Remove the selected position">Remove</button></div>
+  <p class="hint">Each map can have up to 3 positions. <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> switch between them; the others show as numbered markers. Position 1 is the default one.</p>
+  <div class="row"><button id="pick">Pick spot <kbd>P</kbd></button><button id="snap">Snap to ground <kbd>G</kbd></button><button id="face-cam">Face camera <kbd>C</kbd></button><button id="frame-all">Frame all <kbd>F</kbd></button></div>
+  <div class="seg" id="gizmo-modes"><button id="gizmo-move" class="on">Move <kbd>T</kbd></button><button id="gizmo-rotate">Rotate <kbd>R</kbd></button><button id="gizmo-off">Off</button></div>
+  <label><input type="checkbox" id="gizmo-ground" checked> Drop to the ground after moving her</label>
+  <p class="hint">Drag the arrows or squares to move her and the ring to turn her. Hold <kbd>Ctrl</kbd> while dragging to snap (0.25 m, 15°). <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> fly the view, <kbd>Space</kbd>/<kbd>X</kbd> up and down, hold <kbd>Shift</kbd> to go faster.</p>
+  <p class="hint">Shift+click: put her there. Ctrl+click: turn her to face that point. <kbd>Q</kbd>/<kbd>E</kbd> turn 15° (with Shift, 1°). Arrow keys nudge her 0.25 m as the page camera sees it (Shift: 0.05 m). <kbd>V</kbd> switches view.</p>
+  <label><span>Spot (source)</span><span class="xyz"><input type="number" id="sx" step="0.01"><input type="number" id="sy" step="0.01"><input type="number" id="sz" step="0.01"></span></label>
+  <label><span>Facing °</span><input type="range" id="facing-r" min="-180" max="180" step="1"><input type="number" id="facing" step="1" style="flex:none;width:64px"></label>
+  <label><span>Scale</span><input type="number" id="scale" step="any" min="0"><select id="scale-preset" style="flex:none;width:96px"><option value="">units…</option><option value="1">metres</option><option value="0.01">centimetres</option><option value="0.0254">inches</option><option value="0.3048">feet</option></select></label>
+  <div class="row"><span style="color:var(--dim)">Map size</span><button id="scale-half">×½</button><button id="scale-down">−10%</button><button id="scale-up">+10%</button><button id="scale-double">×2</button></div>
+  <p class="hint">Scale sizes the whole map around her and is saved to stage.json; her positions stay on the same spots of the map.</p>
+  <p class="hint">Spot is shown in three.js axes (Y up). stage.json stores it in Blender axes (Z up) for the build.</p>
+
+  <h2>Clear zone</h2>
+  <div id="clear-status">–</div>
+  <ul id="clear-list"></ul>
+
+  <h2>Location settings</h2>
+  <label><span>Name</span><input type="text" id="name" placeholder="Harbour at dusk"></label>
+  <label><span>Credit</span><input type="text" id="credit" placeholder="Model by A. Person (CC-BY 4.0)"></label>
+  <label><span>Max distance</span><input type="number" id="maxDistance" min="1.2" max="9" step="0.1"></label>
+  <label><span>Far (m)</span><input type="number" id="far" min="5" step="1"></label>
+  <label><span>Fog</span><input type="checkbox" id="fog-on"><input type="color" id="fog-color"><input type="number" id="fog-near" step="1" title="near"><input type="number" id="fog-far" step="1" title="far"></label>
+  <label><input type="checkbox" id="night"> Night (the concert look leaves it as is)</label>
+
+  <h2>stage.json</h2>
+  <textarea id="out" readonly></textarea>
+  <div class="row"><button id="copy">Copy</button></div>
+</aside>
+<main>
+  <canvas id="view"></canvas>
+  <div id="drop">Drop a location model here</div>
+  <div id="busy"></div>
+  <div id="loading"><div class="what"><b id="loading-name"></b><span id="loading-mb"></span></div><div class="bar"><i id="loading-bar"></i></div></div>
+  <div id="hud"></div>
+</main>
+
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "./vendor/three/GLTFLoader.js";
+import { OrbitControls } from "./vendor/three/OrbitControls.js";
+
+const $ = id => document.getElementById(id);
+// Online: only the maps on the server, saved for review through placer-save.php (see the comment at the top).
+const params = new URLSearchParams(location.search);
+// The key comes off the address (so it isn't copied around with it) but stays for this tab, so a reload still saves.
+// Best sent as #k=<key>: the part after # never reaches the server, so the key isn't in its logs (?k= still works).
+const hashParams = new URLSearchParams(location.hash.slice(1));
+let KEY = hashParams.get("k") ?? params.get("k");
+try { if (KEY !== null) sessionStorage.setItem("placerKey", KEY); else KEY = sessionStorage.getItem("placerKey"); } catch {}
+if (params.has("k") || hashParams.has("k")) {
+  params.delete("k");
+  hashParams.delete("k");
+  const q = params.toString(), h = hashParams.toString();
+  history.replaceState(history.state, "", location.pathname + (q ? `?${q}` : "") + (h ? `#${h}` : ""));
+}
+const REMOTE = KEY !== null || !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+const MODELS = REMOTE ? "placer-maps/" : "placer-models/";
+if (REMOTE) { document.body.classList.add("remote"); $("save").textContent = "Save placements"; }
+const D2R = THREE.MathUtils.degToRad, R2D = THREE.MathUtils.radToDeg;
+const Y = new THREE.Vector3(0, 1, 0);
+
+// The page's stage (site/index.html): the framed box, the locked camera's direction, the orbit limits.
+const STAGE_CENTER = new THREE.Vector3(-0.22, 0.6, 0);
+const STAGE_SIZE = { width: 1.3, height: 1.25 }, MARGIN = 0.17;
+const VIEW_DIR = new THREE.Vector3(0, 0.04, 1).normalize();
+// The spec's clear zone, in the stage frame (metres): nothing of the location may be in here.
+const CLEAR = new THREE.Box3(new THREE.Vector3(-3, 0.02, -2), new THREE.Vector3(3, 2.5, 2));
+
+// Up to MAX_POSITIONS spots per map; cfg.spot and cfg.facing are the selected one's.
+const MAX_POSITIONS = 3;
+const cfg = {
+  name: "", credit: "", positions: [{ spot: new THREE.Vector3(), facing: 0 }], active: 0, scale: 1,
+  maxDistance: 9, far: 90, fog: { on: true, color: "#c9b8d8", near: 25, far: 85 }, night: false,
+  get spot() { return this.positions[this.active].spot; },
+  get facing() { return this.positions[this.active].facing; },
+  set facing(v) { this.positions[this.active].facing = v; },
+};
+
+// --- Renderer, scene, cameras ---
+const canvas = $("view");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+const EDIT_BG = new THREE.Color(0x24262d);
+scene.background = EDIT_BG;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x5a6070, 1.8));
+const sun = new THREE.DirectionalLight(0xffffff, 1.8);
+sun.position.set(40, 80, 30);
+scene.add(sun);
+
+const locRoot = new THREE.Group(); // the location, in its own (scaled) coordinates
+const marker = new THREE.Group();  // the stage frame: her spot, facing +Z
+const helpers = new THREE.Group(), cast = new THREE.Group();
+marker.add(helpers, cast);
+scene.add(locRoot, marker);
+
+const edCam = new THREE.PerspectiveCamera(50, 1, 0.05, 5000);
+edCam.position.set(6, 4, 8);
+const edControls = new OrbitControls(edCam, canvas);
+Object.assign(edControls, { enableDamping: true, screenSpacePanning: true });
+
+const pageCam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
+const pageControls = new OrbitControls(pageCam, canvas);
+Object.assign(pageControls, { enabled: false, enableDamping: true, enablePan: false, minDistance: 1.2, maxDistance: 9,
+                              maxPolarAngle: D2R(88) });
+pageControls.target.copy(STAGE_CENTER);
+
+let mode = "place", aspect = 1.7778, picking = false;
+
+function frame(cam, a) {
+  cam.aspect = a;
+  cam.updateProjectionMatrix();
+  const halfHeight = Math.max(STAGE_SIZE.height, STAGE_SIZE.width / a) / (1 - 2 * MARGIN) / 2;
+  cam.position.copy(STAGE_CENTER).addScaledVector(VIEW_DIR, halfHeight / Math.tan(D2R(cam.fov) / 2));
+  cam.lookAt(STAGE_CENTER);
+}
+
+// --- Helpers in the stage frame ---
+const noFog = m => { m.fog = false; return m; };
+const clearBox = new THREE.LineSegments(
+  new THREE.EdgesGeometry(new THREE.BoxGeometry(...CLEAR.getSize(new THREE.Vector3()).toArray())),
+  noFog(new THREE.LineBasicMaterial({ color: 0x5fd38a })));
+CLEAR.getCenter(clearBox.position);
+const frontArrow = new THREE.ArrowHelper(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0.02, 0), 1.6, 0xff7aa8, 0.35, 0.22);
+frontArrow.traverse(o => o.material && noFog(o.material));
+let farRing, envelope;
+function rebuildRings() {
+  for (const o of [farRing, envelope]) if (o) { helpers.remove(o); o.geometry.dispose(); o.material.dispose(); }
+  const pts = [];
+  for (let i = 0; i <= 128; i++) { const a = i / 128 * Math.PI * 2; pts.push(new THREE.Vector3(Math.sin(a) * cfg.far, 0.05, Math.cos(a) * cfg.far)); }
+  farRing = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), noFog(new THREE.LineBasicMaterial({ color: 0x7aa8ff })));
+  // The furthest the orbit camera can get (a sphere round STAGE_CENTER, above the floor).
+  envelope = new THREE.LineSegments(
+    new THREE.WireframeGeometry(new THREE.SphereGeometry(cfg.maxDistance, 32, 12, 0, Math.PI * 2, 0, D2R(88))),
+    noFog(new THREE.LineBasicMaterial({ color: 0xffd36a, transparent: true, opacity: 0.25 })));
+  envelope.position.copy(STAGE_CENTER);
+  helpers.add(farRing, envelope);
+}
+helpers.add(clearBox, frontArrow);
+rebuildRings();
+// Markers for the positions that aren't selected: a numbered post with an arrow for its facing.
+const POS_COLORS = [0xff7aa8, 0x7ad0ff, 0xffd36a];
+const ghosts = new THREE.Group();
+scene.add(ghosts);
+function numberSprite(n, color) {
+  const c = document.createElement("canvas");
+  c.width = c.height = 64;
+  const g = c.getContext("2d");
+  g.fillStyle = "#" + color.toString(16).padStart(6, "0");
+  g.beginPath(); g.arc(32, 32, 28, 0, Math.PI * 2); g.fill();
+  g.fillStyle = "#16171b"; g.font = "bold 40px system-ui"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText(String(n), 32, 34);
+  const s = new THREE.Sprite(noFog(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false })));
+  s.scale.setScalar(0.5);
+  s.renderOrder = 11;
+  return s;
+}
+function rebuildGhosts() {
+  for (const o of [...ghosts.children]) { ghosts.remove(o); o.traverse(c => { c.geometry?.dispose(); c.material?.map?.dispose(); c.material?.dispose(); }); }
+  if (!model) return;
+  cfg.positions.forEach((p, i) => {
+    const color = POS_COLORS[i];
+    const g = new THREE.Group();
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.6), noFog(new THREE.MeshBasicMaterial({ color, transparent: true, opacity: i === cfg.active ? 0 : 0.8 })));
+    post.position.y = 0.8;
+    const arrow = new THREE.ArrowHelper(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0.03, 0), 1.2, color, 0.3, 0.2);
+    arrow.traverse(o => o.material && noFog(o.material));
+    arrow.visible = i !== cfg.active;
+    const label = numberSprite(i + 1, color);
+    label.position.y = 2.1;
+    g.add(post, arrow, label);
+    g.userData.index = i;
+    ghosts.add(g);
+  });
+  placeGhosts();
+}
+function placeGhosts() {
+  // Same frame as the location (in page mode it's turned and moved so the selected spot is the origin).
+  cfg.positions.forEach((p, i) => {
+    const g = ghosts.children[i];
+    if (!g) return;
+    g.position.copy(p.spot).multiplyScalar(cfg.scale).applyMatrix4(new THREE.Matrix4().compose(locRoot.position, locRoot.quaternion, new THREE.Vector3(1, 1, 1)));
+    g.rotation.set(0, D2R(p.facing) + locRoot.rotation.y, 0);
+  });
+}
+function renderPositionButtons() {
+  const seg = $("positions");
+  seg.innerHTML = "";
+  cfg.positions.forEach((p, i) => {
+    const b = document.createElement("button");
+    b.textContent = i + 1;
+    b.classList.toggle("on", i === cfg.active);
+    b.style.borderBottom = `3px solid #${POS_COLORS[i].toString(16).padStart(6, "0")}`;
+    b.onclick = () => selectPosition(i);
+    seg.append(b);
+  });
+  $("pos-add").disabled = cfg.positions.length >= MAX_POSITIONS;
+  $("pos-remove").disabled = cfg.positions.length <= 1;
+}
+function selectPosition(i) {
+  if (i < 0 || i >= cfg.positions.length || i === cfg.active) return;
+  cfg.active = i;
+  update(false);
+  frameAll();
+  hud(`Position ${i + 1}`);
+}
+function addPosition() {
+  if (cfg.positions.length >= MAX_POSITIONS) return;
+  // Start 3 m to the right of the selected one, facing the same way.
+  const cur = cfg.positions[cfg.active];
+  const spot = cur.spot.clone().add(new THREE.Vector3(3 / cfg.scale, 0, 0).applyAxisAngle(Y, D2R(cur.facing)));
+  cfg.positions.push({ spot, facing: cur.facing });
+  cfg.active = cfg.positions.length - 1;
+  update();
+  snapToGround(true);
+  frameAll();
+}
+function removePosition() {
+  if (cfg.positions.length <= 1) return;
+  cfg.positions.splice(cfg.active, 1);
+  cfg.active = Math.min(cfg.active, cfg.positions.length - 1);
+  update();
+  frameAll();
+}
+
+const badMat = noFog(new THREE.MeshBasicMaterial({ color: 0xff3b3b, side: THREE.DoubleSide, depthTest: false, transparent: true, opacity: 0.75 }));
+const badMesh = new THREE.Mesh(new THREE.BufferGeometry(), badMat);
+badMesh.renderOrder = 10;
+helpers.add(badMesh);
+
+// --- Loaders ---
+const manager = new THREE.LoadingManager();
+const files = new Map(); // lower-case file name -> blob URL, for a .gltf/.obj's companion files
+manager.setURLModifier(url => {
+  if (url.startsWith("data:")) return url;
+  const name = decodeURIComponent(url.split(/[?#]/)[0]).split(/[\\/]/).pop().toLowerCase();
+  return files.get(name) || url;
+});
+const gltfLoader = new GLTFLoader(manager);
+const castLoader = new GLTFLoader();
+let decodersReady;
+function setUpDecoders() {
+  // Sketchfab and bought models often use these; fetched from unpkg only when a location is loaded.
+  return decodersReady ??= (async () => {
+    try {
+      const { MeshoptDecoder } = await import("three/addons/libs/meshopt_decoder.module.js");
+      gltfLoader.setMeshoptDecoder(MeshoptDecoder);
+    } catch (e) { console.warn("meshopt decoder unavailable", e); }
+    try {
+      const { DRACOLoader } = await import("three/addons/loaders/DRACOLoader.js");
+      gltfLoader.setDRACOLoader(new DRACOLoader().setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.7/"));
+    } catch (e) { console.warn("Draco decoder unavailable", e); }
+    try {
+      const { KTX2Loader } = await import("three/addons/loaders/KTX2Loader.js");
+      gltfLoader.setKTX2Loader(new KTX2Loader().setTranscoderPath("https://unpkg.com/three@0.169.0/examples/jsm/libs/basis/").detectSupport(renderer));
+    } catch (e) { console.warn("KTX2 loader unavailable", e); }
+  })();
+}
+
+// Her and the jukebox, as on the page.
+(async () => {
+  const fogless = root => root.traverse(o => o.material && [].concat(o.material).forEach(noFog));
+  try {
+    const uma = (await castLoader.loadAsync(encodeURI("models/1001 Special Week - Special Dreamer.glb"))).scene;
+    fogless(uma);
+    cast.add(uma);
+  } catch {
+    const stand = new THREE.Mesh(new THREE.CapsuleGeometry(0.25, 0.7), noFog(new THREE.MeshStandardMaterial({ color: 0xff7aa8 })));
+    stand.position.y = 0.6;
+    cast.add(stand);
+  }
+  try {
+    const jukebox = (await castLoader.loadAsync("props/jukebox.glb")).scene;
+    fogless(jukebox);
+    jukebox.position.set(-0.6, 0, -0.35);
+    jukebox.rotation.y = D2R(28);
+    jukebox.scale.setScalar(0.66);
+    cast.add(jukebox);
+  } catch (e) { console.warn("no jukebox", e); }
+})();
+
+// --- Loading a location ---
+let model = null, modelName = "", modelSource = ""; // modelSource: the library model's path, for stage.json
+function busy(text) { $("busy").textContent = text || ""; $("busy").style.display = text ? "block" : "none"; }
+// The download bar: megabytes so far of the file's size (the library's own byte count when it has one,
+// since a compressing server sends no Content-Length, and what arrives is counted after it's unpacked).
+const MB = n => (n / 1e6).toFixed(1);
+function loading(name, got, total) {
+  const el = $("loading");
+  if (name === null) { el.style.display = "none"; return; }
+  el.style.display = "block";
+  $("loading-name").textContent = name;
+  el.classList.toggle("indeterminate", !total);
+  $("loading-mb").textContent = total ? `${MB(got)} / ${MB(total)} MB (${Math.floor(got / total * 100)}%)` : `${MB(got)} MB`;
+  $("loading-bar").style.width = total ? `${Math.min(100, got / total * 100)}%` : "";
+}
+async function download(url, name, size) {
+  const res = await fetch(url, { cache: "no-cache" }); // re-converted often
+  if (!res.ok) throw new Error(res.status + " " + res.statusText);
+  const header = +res.headers.get("Content-Length") || 0;
+  const total = size || (res.headers.get("Content-Encoding") ? 0 : header);
+  const parts = [];
+  let got = 0, shown = 0;
+  loading(`Downloading ${name}`, 0, total);
+  const reader = res.body.getReader();
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    parts.push(value);
+    got += value.length;
+    const now = performance.now();
+    if (now - shown > 100) { shown = now; loading(`Downloading ${name}`, got, total); }
+  }
+  loading(`Downloading ${name}`, got, total || got);
+  return new Blob(parts);
+}
+
+async function collect(dataTransfer) {
+  const out = [];
+  const walk = async (entry, path) => {
+    if (entry.isFile) out.push(await new Promise((res, rej) => entry.file(f => res(Object.assign(f, { rel: path + f.name })), rej)));
+    else if (entry.isDirectory) {
+      const reader = entry.createReader();
+      for (;;) {
+        const batch = await new Promise((res, rej) => reader.readEntries(res, rej));
+        if (!batch.length) break;
+        for (const e of batch) await walk(e, path + entry.name + "/");
+      }
+    }
+  };
+  const entries = [...dataTransfer.items].map(i => i.webkitGetAsEntry?.()).filter(Boolean);
+  if (entries.length) for (const e of entries) await walk(e, "");
+  else out.push(...dataTransfer.files);
+  return out;
+}
+
+async function openFiles(list) {
+  list = [...list];
+  const json = list.find(f => /stage\.json$/i.test(f.name));
+  const main = list.find(f => /\.(glb|gltf)$/i.test(f.name)) || list.find(f => /\.fbx$/i.test(f.name)) || list.find(f => /\.obj$/i.test(f.name));
+  if (main) {
+    for (const url of files.values()) URL.revokeObjectURL(url);
+    files.clear();
+    for (const f of list) files.set(f.name.toLowerCase(), URL.createObjectURL(f));
+    await loadModel(main, list);
+  }
+  if (json) { applyJson(JSON.parse(await json.text())); }
+  else if (!main) alert("No .glb, .gltf, .fbx or .obj in what was dropped.");
+}
+
+// Models with the game's own baked light (tools/s2_to_glb.py: material extras.s2) draw with it instead of
+// the placer's lamps: a lightmap on UV1 (gamma-encoded over 0..range), or linear light per vertex (_LIGHT),
+// either times the vertex tint.
+async function bakedLight(root, parser) {
+  const jobs = [];
+  root.traverse(o => {
+    const s2 = o.isMesh && o.material?.userData?.s2;
+    if (!s2) return;
+    jobs.push((async () => {
+      const src = o.material, g = o.geometry;
+      const m = new THREE.MeshBasicMaterial({ map: src.map, color: src.color, side: src.side, transparent: src.transparent,
+        opacity: src.opacity, alphaTest: src.alphaTest, depthWrite: src.depthWrite });
+      if (s2.lightmap !== undefined) {
+        const lm = await parser.getDependency("texture", s2.lightmap);
+        lm.colorSpace = THREE.SRGBColorSpace; // decodes the gamma encoding back to linear light
+        lm.channel = 1;
+        m.lightMap = lm;
+        m.lightMapIntensity = s2.range ** 2.2 * (s2.exposure ?? 1);
+      }
+      const light = g.attributes._light, tint = g.attributes.color, e = s2.exposure ?? 1;
+      if (light || tint) {
+        const n = g.attributes.position.count, c = new Float32Array(n * 3);
+        for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++)
+          c[i * 3 + k] = (light ? light.getComponent(i, k) * e : 1) * (tint ? tint.getComponent(i, k) : 1);
+        g.setAttribute("color", new THREE.BufferAttribute(c, 3));
+        m.vertexColors = true;
+      }
+      src.dispose();
+      o.material = m;
+    })());
+  });
+  await Promise.all(jobs);
+}
+
+async function loadModel(file, list) {
+  busy(`Building ${file.name}… (a big map takes a little while)`);
+  const url = files.get(file.name.toLowerCase());
+  const ext = file.name.split(".").pop().toLowerCase();
+  let root;
+  try {
+    if (ext === "glb" || ext === "gltf") {
+      await setUpDecoders();
+      const gltf = await gltfLoader.loadAsync(url);
+      root = gltf.scene;
+      await bakedLight(root, gltf.parser);
+    } else if (ext === "fbx") {
+      const { FBXLoader } = await import("three/addons/loaders/FBXLoader.js");
+      root = await new FBXLoader(manager).loadAsync(url);
+    } else {
+      const { OBJLoader } = await import("three/addons/loaders/OBJLoader.js");
+      const obj = new OBJLoader(manager);
+      const mtl = list.find(f => /\.mtl$/i.test(f.name));
+      if (mtl) {
+        const { MTLLoader } = await import("three/addons/loaders/MTLLoader.js");
+        const mats = await new MTLLoader(manager).loadAsync(files.get(mtl.name.toLowerCase()));
+        mats.preload();
+        obj.setMaterials(mats);
+      }
+      root = await obj.loadAsync(url);
+    }
+  } catch (e) {
+    busy();
+    console.error(e);
+    alert(`Couldn't load ${file.name}: ${e.message || e}`);
+    return;
+  }
+  if (model) {
+    locRoot.remove(model);
+    const textures = new Set();
+    model.traverse(o => {
+      o.geometry?.dispose();
+      for (const m of [].concat(o.material || [])) {
+        for (const v of Object.values(m)) if (v?.isTexture) textures.add(v);
+        m.dispose();
+      }
+    });
+    for (const t of textures) { t.dispose(); t.source?.data?.close?.(); }
+  }
+  model = root;
+  modelName = file.name;
+  modelSource = "";
+  $("save-status").textContent = REMOTE ? `Saves your placements for ${modelName.replace(/\.[^.]+$/, "")}, replacing your last save.`
+    : `Saves to maps/${stageId(modelName)}/stage.json, replacing the last save.`;
+  locRoot.add(model);
+  $("drop").textContent = "";
+  // A remembered placement for this file, else stand her at the middle of the model, on top.
+  const saved = load(modelName);
+  if (saved) applyJson(saved, false);
+  else {
+    const box = new THREE.Box3().setFromObject(model);
+    cfg.positions = [{ spot: new THREE.Vector3(), facing: 0 }];
+    cfg.active = 0;
+    cfg.spot.set((box.min.x + box.max.x) / 2, box.max.y, (box.min.z + box.max.z) / 2);
+    const size = box.getSize(new THREE.Vector3()).length();
+    cfg.scale = size > 5000 ? 0.01 : 1; // a guess: very large usually means centimetres
+    cfg.name ||= file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
+    update();
+    snapToGround(true);
+  }
+  update();
+  frameAll();
+  busy();
+}
+
+// --- Placement ---
+function applyTransforms() {
+  const s = cfg.scale, f = D2R(cfg.facing);
+  const spotW = cfg.spot.clone().multiplyScalar(s);
+  locRoot.scale.setScalar(s);
+  if (mode === "place") {
+    locRoot.position.set(0, 0, 0);
+    locRoot.rotation.set(0, 0, 0);
+    marker.position.copy(spotW);
+    marker.rotation.set(0, f, 0);
+  } else {
+    marker.position.set(0, 0, 0);
+    marker.rotation.set(0, 0, 0);
+    locRoot.rotation.set(0, -f, 0);
+    locRoot.position.copy(spotW).applyAxisAngle(Y, -f).negate();
+  }
+  placeGhosts();
+  scene.updateMatrixWorld(true);
+}
+
+const ray = new THREE.Raycaster();
+function locationHit(origin, dir) {
+  if (!model) return null;
+  ray.set(origin, dir);
+  ray.near = 0; ray.far = Infinity;
+  return ray.intersectObject(model, true)[0] || null;
+}
+function snapToGround(quiet) {
+  if (!model) return;
+  applyTransforms();
+  const at = locRoot.localToWorld(cfg.spot.clone());
+  // From just above her head down first (so a roof overhead doesn't win), then from high up.
+  const hit = locationHit(at.clone().add(new THREE.Vector3(0, 1.5, 0)), new THREE.Vector3(0, -1, 0))
+           || locationHit(at.clone().add(new THREE.Vector3(0, 1e4, 0)), new THREE.Vector3(0, -1, 0));
+  if (hit) cfg.spot.copy(locRoot.worldToLocal(hit.point.clone()));
+  else if (!quiet) hud("No ground under the spot.");
+  update();
+}
+function faceTowards(worldPoint) {
+  const at = marker.getWorldPosition(new THREE.Vector3());
+  const d = worldPoint.clone().sub(at);
+  if (mode === "page") d.applyAxisAngle(Y, D2R(cfg.facing)); // the page frame turns the location, not her
+  if (d.x * d.x + d.z * d.z < 1e-8) return;
+  cfg.facing = Math.round(R2D(Math.atan2(d.x, d.z)) * 10) / 10;
+  update();
+}
+function frameAll() {
+  if (mode !== "place") return;
+  const box = model ? new THREE.Box3().setFromObject(model) : new THREE.Box3(new THREE.Vector3(-3, 0, -3), new THREE.Vector3(3, 3, 3));
+  const size = box.getSize(new THREE.Vector3()).length() || 10;
+  edCam.near = Math.max(0.01, size / 20000);
+  edCam.far = size * 20;
+  edCam.updateProjectionMatrix();
+  // Look at her spot from her front, far enough to see a good part of the location.
+  const at = marker.getWorldPosition(new THREE.Vector3());
+  const dist = Math.min(size * 0.3, 15);
+  const dir = new THREE.Vector3(0, 0.45, 1).normalize().applyAxisAngle(Y, D2R(cfg.facing));
+  edControls.target.copy(at).add(new THREE.Vector3(0, 1, 0));
+  edCam.position.copy(edControls.target).addScaledVector(dir, Math.max(dist, 6));
+  edControls.update();
+}
+
+// --- Clear-zone check: every location triangle against the box, in the stage frame ---
+let clearTimer = 0;
+function scheduleClear() { clearTimeout(clearTimer); clearTimer = setTimeout(checkClear, 200); }
+function checkClear() {
+  const status = $("clear-status"), list = $("clear-list");
+  list.innerHTML = "";
+  if (!model) { status.textContent = "–"; status.className = ""; return; }
+  scene.updateMatrixWorld(true);
+  const toStage = marker.matrixWorld.clone().invert();
+  const m = new THREE.Matrix4(), tri = new THREE.Triangle(), bb = new THREE.Box3();
+  const bad = [], counts = new Map();
+  let total = 0;
+  model.traverse(o => {
+    if (!o.isMesh || !o.visible) return;
+    const g = o.geometry, pos = g.attributes.position;
+    if (!pos) return;
+    m.multiplyMatrices(toStage, o.matrixWorld);
+    if (!g.boundingBox) g.computeBoundingBox();
+    if (!bb.copy(g.boundingBox).applyMatrix4(m).intersectsBox(CLEAR)) return;
+    const idx = g.index, n = idx ? idx.count : pos.count;
+    let hits = 0;
+    for (let i = 0; i + 2 < n; i += 3) {
+      const ia = idx ? idx.getX(i) : i, ib = idx ? idx.getX(i + 1) : i + 1, ic = idx ? idx.getX(i + 2) : i + 2;
+      tri.a.fromBufferAttribute(pos, ia).applyMatrix4(m);
+      tri.b.fromBufferAttribute(pos, ib).applyMatrix4(m);
+      tri.c.fromBufferAttribute(pos, ic).applyMatrix4(m);
+      bb.setFromPoints([tri.a, tri.b, tri.c]);
+      if (!bb.intersectsBox(CLEAR) || !CLEAR.intersectsTriangle(tri)) continue;
+      hits++;
+      if (bad.length < 9 * 60000) bad.push(...tri.a.toArray(), ...tri.b.toArray(), ...tri.c.toArray());
+    }
+    if (hits) { counts.set(o.name || "(unnamed mesh)", (counts.get(o.name || "(unnamed mesh)") || 0) + hits); total += hits; }
+  });
+  badMesh.geometry.dispose();
+  badMesh.geometry = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(bad, 3));
+  clearBox.material.color.set(total ? 0xff5d5d : 0x5fd38a);
+  status.className = total ? "bad" : "ok";
+  status.textContent = total ? `${total.toLocaleString()} triangles in the clear zone (shown red)` : "Clear: nothing in the zone";
+  for (const [name, c] of [...counts].sort((a, b) => b[1] - a[1])) {
+    const li = document.createElement("li");
+    li.textContent = `${name}: ${c.toLocaleString()}`;
+    list.append(li);
+  }
+}
+
+// --- Settings <-> form <-> stage.json ---
+const r3 = v => Math.round(v * 1000) / 1000;
+const toBlender = s => [r3(s.x), r3(-s.z), r3(s.y)]; // Blender axes (Z up): what the build sees after import
+function toJson() {
+  const first = cfg.positions[0];
+  const out = {
+    name: cfg.name || undefined,
+    // spot/facing stay position 1, so the build reads the default one as before.
+    spot: toBlender(first.spot),
+    facing: r3(first.facing),
+    positions: cfg.positions.length > 1 ? cfg.positions.map(p => ({ spot: toBlender(p.spot), facing: r3(p.facing) })) : undefined,
+    scale: cfg.scale,
+    maxDistance: cfg.maxDistance,
+    far: cfg.far,
+    fog: cfg.fog.on ? { color: cfg.fog.color, near: cfg.fog.near, far: cfg.fog.far } : undefined,
+    night: cfg.night,
+    credit: cfg.credit || undefined,
+  };
+  return out;
+}
+function applyJson(j, remember = true) {
+  const fromBlender = s => new THREE.Vector3(s[0], s[2], -s[1]);
+  const list = Array.isArray(j.positions) && j.positions.length ? j.positions
+    : Array.isArray(j.spot) ? [{ spot: j.spot, facing: j.facing ?? 0 }] : null;
+  if (list) {
+    cfg.positions = list.slice(0, MAX_POSITIONS).map(p => ({ spot: fromBlender(p.spot), facing: +p.facing || 0 }));
+    cfg.active = 0;
+  }
+  for (const k of ["name", "credit", "scale", "maxDistance", "far", "night"]) if (j[k] !== undefined) cfg[k] = j[k];
+  if (j.fog) Object.assign(cfg.fog, j.fog, { on: true });
+  else if ("fog" in j || remember) cfg.fog.on = !!j.fog;
+  update(remember);
+}
+function load(name) { try { return JSON.parse(localStorage.getItem("placer:" + name)); } catch { return null; } }
+function save() { if (!modelName) return; try { localStorage.setItem("placer:" + modelName, JSON.stringify(toJson())); } catch {} }
+
+const num = (id, v) => { const el = $(id); if (document.activeElement !== el) el.value = v; };
+function update(remember = true) {
+  cfg.maxDistance = Math.min(9, Math.max(1.2, +cfg.maxDistance || 9));
+  for (const p of cfg.positions) p.facing = ((p.facing + 180) % 360 + 360) % 360 - 180;
+  if (ghosts.children.length !== (model ? cfg.positions.length : 0) || ghosts.userData.active !== cfg.active) {
+    rebuildGhosts();
+    ghosts.userData.active = cfg.active;
+  }
+  renderPositionButtons();
+  num("sx", r3(cfg.spot.x)); num("sy", r3(cfg.spot.y)); num("sz", r3(cfg.spot.z));
+  num("facing", r3(cfg.facing)); $("facing-r").value = cfg.facing;
+  num("scale", cfg.scale); num("maxDistance", cfg.maxDistance); num("far", cfg.far);
+  num("name", cfg.name); num("credit", cfg.credit);
+  $("fog-on").checked = cfg.fog.on; $("fog-color").value = cfg.fog.color;
+  num("fog-near", cfg.fog.near); num("fog-far", cfg.fog.far);
+  $("night").checked = cfg.night;
+  $("out").value = JSON.stringify(toJson(), null, 2);
+  pageControls.maxDistance = cfg.maxDistance;
+  rebuildRings();
+  applyTransforms();
+  stats();
+  if (remember) save();
+  scheduleClear();
+}
+
+function stats() {
+  if (!model) return;
+  let tris = 0, meshes = 0;
+  const mats = new Set();
+  model.traverse(o => {
+    if (!o.isMesh) return;
+    meshes++;
+    const g = o.geometry;
+    tris += (g.index ? g.index.count : g.attributes.position.count) / 3;
+    [].concat(o.material).forEach(m => mats.add(m));
+  });
+  const size = new THREE.Box3().setFromObject(locRoot).getSize(new THREE.Vector3());
+  $("stats").textContent = `${modelName}\n${Math.round(tris).toLocaleString()} triangles, ${meshes} meshes, ${mats.size} materials\n` +
+    `Size: ${size.x.toFixed(1)} × ${size.y.toFixed(1)} × ${size.z.toFixed(1)} m (at scale ${cfg.scale})`;
+}
+
+// Form inputs
+const bind = (id, fn, ev = "input") => $(id).addEventListener(ev, e => { fn(e.target); update(); });
+bind("sx", t => cfg.spot.x = +t.value); bind("sy", t => cfg.spot.y = +t.value); bind("sz", t => cfg.spot.z = +t.value);
+bind("facing", t => cfg.facing = +t.value); bind("facing-r", t => cfg.facing = +t.value);
+bind("scale", t => { if (+t.value > 0) cfg.scale = +t.value; });
+for (const [id, f] of [["scale-half", 0.5], ["scale-down", 1 / 1.1], ["scale-up", 1.1], ["scale-double", 2]])
+  $(id).onclick = () => {
+    cfg.scale = +(cfg.scale * f).toPrecision(4);
+    ghosts.userData.active = -1; // the numbered markers sit at scaled spots too
+    update();
+    hud(`Map scale ${cfg.scale}`);
+  };
+bind("scale-preset", t => { if (t.value) { cfg.scale = +t.value; t.value = ""; setTimeout(frameAll); } }, "change");
+bind("maxDistance", t => cfg.maxDistance = +t.value, "change");
+bind("far", t => cfg.far = Math.max(5, +t.value || 90), "change");
+bind("name", t => cfg.name = t.value); bind("credit", t => cfg.credit = t.value);
+bind("fog-on", t => cfg.fog.on = t.checked, "change"); bind("fog-color", t => cfg.fog.color = t.value);
+bind("fog-near", t => cfg.fog.near = +t.value); bind("fog-far", t => cfg.fog.far = +t.value);
+bind("night", t => cfg.night = t.checked, "change");
+
+$("pos-add").onclick = addPosition;
+$("pos-remove").onclick = removePosition;
+$("copy").onclick =async () => { await navigator.clipboard.writeText($("out").value); hud("Copied stage.json"); };
+// Save: serve.py writes maps/<id>/stage.json (each save replaces the last), where the stage build reads it.
+const stageId = name => name.replace(/\.[^.]+$/, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 64) || "location";
+$("save").onclick = async () => {
+  if (!model) { alert("Load a location first."); return; }
+  const id = stageId(modelName);
+  const body = { ...toJson(), model: modelSource || modelName };
+  try {
+    const res = REMOTE
+      ? await fetch(`placer-save.php?a=save&map=${id}`, { method: "POST", headers: { "Content-Type": "application/json", "X-Placer-Key": KEY || "" }, body: JSON.stringify(body) })
+      : await fetch("stage/" + id, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (!res.ok) throw new Error(res.status === 403 ? "this link's key isn't right" : (await res.json().catch(() => ({}))).error || res.status + " " + res.statusText);
+    const { path } = await res.json();
+    const what = REMOTE ? "your placements" : path;
+    $("save-status").textContent = `Saved ${what} at ${new Date().toLocaleTimeString()}.`;
+    hud("Saved " + what);
+    if (!REMOTE) { placedSet.add(id); refreshLibrary(); }
+  } catch (err) {
+    $("save-status").textContent = `Couldn't save (${err.message || err}).` + (REMOTE ? "" : " Is the placer open from serve.py?");
+  }
+};
+$("open-files").onclick = () => $("file-input").click();
+$("open-folder").onclick = () => $("folder-input").click();
+for (const id of ["file-input", "folder-input"]) $(id).onchange = e => { openFiles(e.target.files); e.target.value = ""; };
+
+// Model library: converted locations in placer-models/ (listed in its index.json, made by tools/ds1_to_glb.py).
+// An entry's optional "scale" and "spot" (three.js axes, model units) set up the first visit.
+let library = [];
+let placedSet = new Set();
+let rejectedSet = new Set();
+let refreshLibrary = () => {};
+const loadNextStage = (skipFile = null) => {
+  const sel = $("library");
+  const opts = [...sel.querySelectorAll("option[data-lib]")].map(o => o.value).filter(Boolean);
+  if (!opts.length) { hud("No more stages in list"); return; }
+  const cur = skipFile ?? sel.value;
+  const idx = opts.indexOf(cur);
+  const next = idx >= 0 && idx + 1 < opts.length ? opts[idx + 1] : opts[0];
+  if (!next || (next === cur && opts.length === 1)) { hud("No other stages in list"); return; }
+  sel.value = next;
+  sel.dispatchEvent(new Event("change"));
+};
+$("next-stage").onclick = () => loadNextStage();
+$("reject-stage").onclick = async () => {
+  if (REMOTE) return;
+  const curFile = $("library").value || modelName;
+  if (!curFile) { alert("Load a location first."); return; }
+  const id = stageId(curFile);
+  const nowRejected = !rejectedSet.has(id);
+  try {
+    const res = await fetch("stage-rejected/" + id, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ rejected: nowRejected }),
+    });
+    if (!res.ok) throw new Error(res.status + " " + res.statusText);
+    const data = await res.json();
+    rejectedSet = new Set(data.all || []);
+    const nextOpts = [...$("library").querySelectorAll("option[data-lib]")].map(o => o.value).filter(Boolean);
+    const curIdx = nextOpts.indexOf(curFile);
+    const nextFile = nowRejected && !$("show-placed").checked
+      ? (nextOpts[curIdx + 1] || nextOpts[0] || null)
+      : null;
+    refreshLibrary();
+    $("save-status").textContent = nowRejected ? `Marked ${id} as rejected.` : `Un-rejected ${id}.`;
+    hud(nowRejected ? `Rejected ${id}` : `Restored ${id}`);
+    if (nextFile && nextFile !== curFile) {
+      $("library").value = nextFile;
+      $("library").dispatchEvent(new Event("change"));
+    }
+  } catch (err) {
+    $("save-status").textContent = `Couldn't mark rejected (${err.message || err}). Is the placer open from serve.py?`;
+  }
+};
+(async () => {
+  try { library = await (await fetch(MODELS + "index.json", { cache: "no-cache" })).json(); } catch { return; }
+  const label = m => m.game ? `${m.game} — ${m.name}` : m.name;
+  library.sort((a, b) => label(a).localeCompare(label(b)));
+  // Local: only maps not placed/rejected yet, unless "Show placed / rejected" is ticked.
+  if (!REMOTE) {
+    try { placedSet = new Set(await (await fetch("stage/", { cache: "no-store" })).json()); } catch {}
+    try { rejectedSet = new Set(await (await fetch("stage-rejected/", { cache: "no-store" })).json()); } catch {}
+  }
+  const isPlaced = m => placedSet.has(stageId(m.file)) || placedSet.has(stageId(m.name));
+  const isRejected = m => rejectedSet.has(stageId(m.file)) || rejectedSet.has(stageId(m.name));
+  refreshLibrary = () => {
+    const sel = $("library"), all = $("show-placed").checked, prev = sel.value;
+    for (const o of [...sel.querySelectorAll("option[data-lib]")]) o.remove();
+    const first = sel.querySelector("optgroup");
+    const shown = library.filter(m => all || (!isPlaced(m) && !isRejected(m)));
+    for (const m of shown) {
+      const tag = isRejected(m) ? " (rejected)" : (isPlaced(m) ? " (placed)" : "");
+      const o = new Option(label(m) + tag, m.file);
+      o.dataset.lib = "";
+      sel.insertBefore(o, first);
+    }
+    if (shown.some(m => m.file === prev)) sel.value = prev;
+    sel.options[0].text = shown.length ? `Pick a model… (${shown.length}${all ? "" : " remaining"})` : "Everything's done";
+    $("placed-row").hidden = REMOTE || (!placedSet.size && !rejectedSet.size);
+    const curId = prev ? stageId(prev) : "";
+    $("reject-stage").textContent = curId && rejectedSet.has(curId) ? "Un-reject" : "Reject";
+  };
+  $("show-placed").onchange = refreshLibrary;
+  refreshLibrary();
+  $("library-row").hidden = !library.length;
+  // Maps in Maps/ that are still in their game's own formats, shown greyed out until converted to .glb.
+  if (REMOTE) return;
+  try {
+    const pending = await (await fetch("placer-models/pending.json", { cache: "no-cache" })).json();
+    const have = new Set(library.map(m => (m.game ? m.game + "|" : "") + m.name.toLowerCase()));
+    const todo = pending.filter(p => !p.rejected && !have.has(p.game + "|" + p.name.toLowerCase()) && !have.has(p.name.toLowerCase()));
+    if (todo.length) {
+      const group = document.createElement("optgroup");
+      group.label = `Not converted yet (${todo.length})`;
+      for (const p of todo) { const o = new Option(`${p.game} — ${p.name}`, ""); o.disabled = true; group.append(o); }
+      $("library").append(group);
+    }
+  } catch {}
+})();
+$("library").onchange = async e => {
+  const file = e.target.value;
+  if (!file) return;
+  if (!REMOTE) $("reject-stage").textContent = rejectedSet.has(stageId(file)) ? "Un-reject" : "Reject";
+  const entry = library.find(m => m.file === file), fresh = !load(file), name = entry.name;
+  try {
+    const blob = await download(MODELS + encodeURIComponent(file), name, entry.bytes);
+    loading(null);
+    await openFiles([new File([blob], file)]);
+  } catch (err) { loading(null); busy(); alert(`Couldn't load ${name}: ${err.message || err}`); return; }
+  modelSource = "site/placer-models/" + file;
+  if (!fresh || !model) return;
+  // Nothing remembered in this browser: a saved stage.json comes first (online, the last one saved here)...
+  let saved = null;
+  const from = REMOTE ? `placer-save.php?a=load&map=${stageId(file)}` : "stage/" + stageId(file);
+  try { const r = await fetch(from, REMOTE ? { cache: "no-store", headers: { "X-Placer-Key": KEY || "" } } : { cache: "no-store" }); if (r.ok) saved = await r.json(); } catch {}
+  if (saved) { applyJson(saved); frameAll(); hud(REMOTE ? "Loaded your last save" : `Loaded maps/${stageId(file)}/stage.json`); return; }
+  // ...then the entry's own scale and starting spot, which beat the size guess (a sky dome fools it).
+  {
+    if (entry.scale) cfg.scale = entry.scale;
+    cfg.positions = [{ spot: entry.spot ? new THREE.Vector3(...entry.spot) : cfg.spot.clone(), facing: 0 }];
+    cfg.active = 0;
+    cfg.name = name;
+    update();
+    snapToGround(true);
+    frameAll();
+  }
+};
+
+function setPicking(on) { picking = on; $("pick").classList.toggle("on", on); canvas.style.cursor = on ? "crosshair" : ""; }
+$("pick").onclick = () => setPicking(!picking);
+$("snap").onclick = () => snapToGround();
+$("face-cam").onclick = () => faceTowards((mode === "place" ? edCam : pageCam).position);
+$("frame-all").onclick = frameAll;
+$("helpers").onchange = e => helpers.visible = e.target.checked;
+$("show-uma").onchange = e => cast.visible = e.target.checked;
+$("locked").onchange = () => setMode("page");
+
+function setMode(m) {
+  mode = m;
+  $("mode-place").classList.toggle("on", m === "place");
+  $("mode-page").classList.toggle("on", m === "page");
+  $("page-opts").hidden = m !== "page";
+  edControls.enabled = m === "place";
+  pageControls.enabled = m === "page" && !$("locked").checked;
+  applyTransforms();
+  if (m === "page" && $("locked").checked) frame(pageCam, viewRect().a);
+  setGizmo(gizmoMode);
+}
+$("mode-place").onclick = () => setMode("place");
+$("mode-page").onclick = () => setMode("page");
+for (const b of $("aspects").children) b.onclick = () => {
+  aspect = +b.dataset.a;
+  for (const o of $("aspects").children) o.classList.toggle("on", o === b);
+  setMode("page");
+};
+
+// Clicks on the view: Shift (or Pick) puts her down, Ctrl/Alt turns her toward the point.
+let down = null;
+canvas.addEventListener("pointerdown", e => { down = { x: e.clientX, y: e.clientY }; });
+canvas.addEventListener("pointerup", e => {
+  if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4) return;
+  const place = picking || e.shiftKey, face = e.ctrlKey || e.altKey;
+  if (!place && !face) return;
+  const rect = canvas.getBoundingClientRect(), v = viewRect();
+  const ndc = new THREE.Vector2(((e.clientX - rect.left - v.x) / v.w) * 2 - 1, -((e.clientY - rect.top - (rect.height - v.y - v.h)) / v.h) * 2 + 1);
+  ray.setFromCamera(ndc, mode === "place" ? edCam : pageCam);
+  const hit = model && ray.intersectObject(model, true)[0];
+  if (!hit) return;
+  if (face) faceTowards(hit.point);
+  else {
+    cfg.spot.copy(locRoot.worldToLocal(hit.point.clone())); setPicking(false); update();
+    // Bring the free camera along: same view angle and distance, now orbiting the new spot.
+    if (mode === "place") {
+      const shift = hit.point.clone().sub(edControls.target);
+      edCam.position.add(shift);
+      edControls.target.add(shift);
+      edControls.update();
+    }
+  }
+});
+
+// --- Gizmo: Blender-style arrows (move) and ring (turn) on her, in the free view ---
+let gizmo = null, gizmoMode = "translate", gizmoDragging = false;
+(async () => {
+  try {
+    const { TransformControls } = await import("three/addons/controls/TransformControls.js");
+    gizmo = new TransformControls(edCam, canvas);
+    gizmo.size = 1.5; // the default ring is a thin target
+    scene.add(gizmo.getHelper ? gizmo.getHelper() : gizmo);
+    gizmo.addEventListener("dragging-changed", e => {
+      gizmoDragging = e.value;
+      edControls.enabled = !e.value && mode === "place";
+      // Dropping her undoes a deliberate lift, so not after dragging the up arrow alone.
+      if (!e.value && gizmo.mode === "translate" && gizmo.axis !== "Y" && $("gizmo-ground").checked) snapToGround(true);
+    });
+    gizmo.addEventListener("objectChange", () => {
+      if (gizmo.mode === "translate") cfg.spot.copy(marker.position).divideScalar(cfg.scale);
+      else {
+        const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(marker.quaternion);
+        cfg.facing = Math.round(R2D(Math.atan2(fwd.x, fwd.z)) * 10) / 10;
+      }
+      update();
+    });
+    setGizmo(gizmoMode);
+  } catch (e) { console.warn("TransformControls unavailable", e); $("gizmo-modes").hidden = true; }
+})();
+function setGizmo(m) {
+  gizmoMode = m;
+  for (const [id, v] of [["gizmo-move", "translate"], ["gizmo-rotate", "rotate"], ["gizmo-off", "off"]]) $(id).classList.toggle("on", v === m);
+  if (!gizmo) return;
+  const show = m !== "off" && mode === "place";
+  if (show) { gizmo.attach(marker); gizmo.setMode(m); } else gizmo.detach();
+  gizmo.setSpace(m === "rotate" ? "local" : "world");
+  gizmo.showX = gizmo.showZ = m !== "rotate"; // she only turns about Y
+}
+$("gizmo-move").onclick = () => setGizmo("translate");
+$("gizmo-rotate").onclick = () => setGizmo("rotate");
+$("gizmo-off").onclick = () => setGizmo("off");
+const setSnap = on => {
+  if (!gizmo) return;
+  gizmo.setTranslationSnap(on ? 0.25 : null);
+  gizmo.setRotationSnap(on ? D2R(15) : null);
+};
+addEventListener("keydown", e => { if (e.key === "Control") setSnap(true); });
+addEventListener("keyup", e => { if (e.key === "Control") setSnap(false); });
+addEventListener("blur", () => setSnap(false));
+
+// --- WASD fly for the free view: moves the camera and its orbit point together ---
+const held = new Set();
+const FLY_KEYS = new Set(["w", "a", "s", "d", " ", "x"]);
+addEventListener("keydown", e => {
+  if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) || e.ctrlKey || e.altKey || e.metaKey) return;
+  const k = e.key.toLowerCase();
+  if (FLY_KEYS.has(k)) { held.add(k); e.preventDefault(); }
+});
+addEventListener("keyup", e => held.delete(e.key.toLowerCase()));
+addEventListener("blur", () => held.clear());
+let lastFly = performance.now();
+function fly(now) {
+  const dt = Math.min(0.1, (now - lastFly) / 1000);
+  lastFly = now;
+  if (!held.size || mode !== "place") return;
+  const fwd = edControls.target.clone().sub(edCam.position);
+  fwd.y = 0;
+  if (fwd.lengthSq() < 1e-8) fwd.set(0, 0, -1);
+  fwd.normalize();
+  const right = new THREE.Vector3().crossVectors(fwd, Y);
+  const v = new THREE.Vector3();
+  if (held.has("w")) v.add(fwd);
+  if (held.has("s")) v.sub(fwd);
+  if (held.has("d")) v.add(right);
+  if (held.has("a")) v.sub(right);
+  if (held.has(" ")) v.y += 1;
+  if (held.has("x")) v.y -= 1;
+  if (!v.lengthSq()) return;
+  // Speed in metres/second, faster when the camera is far from what it orbits.
+  const speed = Math.max(4, edCam.position.distanceTo(edControls.target) * 0.8) * (keysShift ? 4 : 1);
+  v.normalize().multiplyScalar(speed * dt);
+  edCam.position.add(v);
+  edControls.target.add(v);
+}
+let keysShift = false;
+addEventListener("keydown", e => { if (e.key === "Shift") keysShift = true; });
+addEventListener("keyup", e => { if (e.key === "Shift") keysShift = false; });
+addEventListener("blur", () => { keysShift = false; });
+
+addEventListener("keydown", e => {
+  if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
+  const k = e.key.toLowerCase(), fine = e.shiftKey;
+  if (FLY_KEYS.has(k)) return;
+  if (k === "t") setGizmo("translate");
+  else if (k === "r") setGizmo("rotate");
+  else if (k === "q" || k === "e") { cfg.facing += (k === "q" ? 1 : -1) * (fine ? 1 : 15); update(); }
+  else if (k === "p") setPicking(!picking);
+  else if (k === "g") snapToGround();
+  else if (k === "c") $("face-cam").click();
+  else if (k === "f") frameAll();
+  else if (k === "v") setMode(mode === "place" ? "page" : "place");
+  else if (k === "1" || k === "2" || k === "3") selectPosition(+k - 1);
+  else if (k.startsWith("arrow")) {
+    // Nudge in metres, as seen from the page's camera (in front of her): up = further away, right = screen right.
+    const step = (fine ? 0.05 : 0.25) / cfg.scale;
+    const d = { arrowup: [0, -1], arrowdown: [0, 1], arrowleft: [-1, 0], arrowright: [1, 0] }[k];
+    cfg.spot.add(new THREE.Vector3(d[0] * step, 0, d[1] * step).applyAxisAngle(Y, D2R(cfg.facing)));
+    snapToGround(true);
+  } else return;
+  e.preventDefault();
+});
+
+// Drag and drop
+addEventListener("dragover", e => { e.preventDefault(); $("drop").classList.add("over"); });
+addEventListener("dragleave", e => { if (!e.relatedTarget) $("drop").classList.remove("over"); });
+addEventListener("drop", async e => {
+  e.preventDefault();
+  $("drop").classList.remove("over");
+  openFiles(await collect(e.dataTransfer));
+});
+
+let hudTimer = 0;
+function hud(text) { $("hud").textContent = text; clearTimeout(hudTimer); hudTimer = setTimeout(() => { $("hud").textContent = ""; hudTimer = 0; }, 2500); }
+
+// --- Render loop ---
+function viewRect() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (mode !== "page" || !aspect) return { x: 0, y: 0, w, h, a: w / h };
+  const a = aspect;
+  let vw = w, vh = w / a;
+  if (vh > h) { vh = h; vw = h * a; }
+  return { x: (w - vw) / 2, y: (h - vh) / 2, w: vw, h: vh, a };
+}
+const PAGE_CLEAR_BG = new THREE.Color(0x9fb4c8), pageFogColor = new THREE.Color(), pageFog = new THREE.Fog(0, 25, 85);
+let lastW = 0, lastH = 0;
+function loop(now = performance.now()) {
+  requestAnimationFrame(loop);
+  fly(now);
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (w !== lastW || h !== lastH) {
+    renderer.setSize(w, h, false);
+    lastW = w; lastH = h;
+    if (mode === "page" && $("locked").checked) frame(pageCam, viewRect().a);
+  }
+  if (mode === "place") {
+    edControls.update();
+    edCam.aspect = w / h;
+    edCam.updateProjectionMatrix();
+    scene.fog = null;
+    scene.background = EDIT_BG;
+    renderer.setScissorTest(false);
+    renderer.setViewport(0, 0, w, h);
+    renderer.render(scene, edCam);
+    return;
+  }
+  const v = viewRect();
+  if (Math.abs(pageCam.aspect - v.a) > 1e-4) {
+    pageCam.aspect = v.a;
+    pageCam.updateProjectionMatrix();
+    if ($("locked").checked) frame(pageCam, v.a);
+  }
+  pageCam.far = Math.max(50, cfg.far + cfg.maxDistance); // the page's camera stops at 50 m today
+  pageCam.updateProjectionMatrix();
+  if (!$("locked").checked) pageControls.update();
+  if (cfg.fog.on) {
+    pageFogColor.set(cfg.fog.color);
+    pageFog.color.copy(pageFogColor);
+    pageFog.near = cfg.fog.near;
+    pageFog.far = cfg.fog.far;
+    scene.fog = pageFog;
+    scene.background = pageFogColor;
+  } else { scene.fog = null; scene.background = PAGE_CLEAR_BG; }
+  renderer.setScissorTest(false);
+  renderer.setClearColor(0x0d0e11);
+  renderer.setViewport(0, 0, w, h);
+  renderer.clear();
+  renderer.setScissorTest(true);
+  renderer.setScissor(v.x, v.y, v.w, v.h);
+  renderer.setViewport(v.x, v.y, v.w, v.h);
+  renderer.render(scene, pageCam);
+  if (!hudTimer) $("hud").textContent = `camera ${pageCam.position.distanceTo(STAGE_CENTER).toFixed(1)} m from her`;
+}
+update(false);
+setMode("place");
+frameAll();
+loop();
+</script>
+</body>
+</html>

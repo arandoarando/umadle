@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Umadle – Offline</title>
+<meta name="theme-color" content="#ffedf4">
+<!-- Shown by sw.js when a page can't load for want of a connection. Self-contained: no other
+     file it needs may be missing (but the icon, which sw.js keeps beside it). -->
+<style>
+  :root { --text: #333; --soft: #555; --strong: #b8336f; --wash-top: #fff6f9; --wash-bottom: #ffe3ef; --chrome-bg: #ffedf4; color-scheme: light; }
+  :root[data-theme="dark"] { --text: #e6e2ea; --soft: #cfc9d6; --strong: #ff8cc0; --wash-top: #1c1a21; --wash-bottom: #2c1e2c; --chrome-bg: #241d27; color-scheme: dark; }
+  html, body { margin: 0; min-height: 100%; background-color: var(--chrome-bg); }
+  body { display: grid; place-items: center; min-height: 100vh; padding: 0 16px; box-sizing: border-box; text-align: center;
+         background-image: linear-gradient(var(--wash-top), var(--wash-bottom)); color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 340px; }
+  img { width: 112px; height: 112px; border-radius: 24px; box-shadow: 0 4px 18px rgba(214,61,134,.25); }
+  h1 { margin: 18px 0 6px; font-size: 24px; color: var(--strong); }
+  p { margin: 0; color: var(--soft); }
+  button { margin-top: 20px; height: 42px; padding: 0 22px; border: 0; border-radius: 999px; cursor: pointer; color: #fff;
+           background: linear-gradient(90deg, #f25ca0, #d63d86); box-shadow: 0 2px 11px rgba(214,61,134,.42);
+           font: 600 13px/1 system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+  button:focus-visible { outline: 2px solid #e0559a; outline-offset: 2px; }
+</style>
+<script>
+// The theme last picked on the page (index.html keeps it in uma-theme).
+try { document.documentElement.dataset.theme = localStorage.getItem("uma-theme") ?? "light"; } catch {}
+if (document.documentElement.dataset.theme === "dark") document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#241d27");
+</script>
+</head>
+<body>
+<main>
+  <img src="icons/app-192.png" alt="">
+  <h1>You're offline</h1>
+  <p>Umadle needs a connection to bring out today's uma. Your streak and history are safe in this browser.</p>
+  <button type="button" onclick="location.reload()">Try again</button>
+</main>
+<script>addEventListener("online", () => location.reload());</script>
+</body>
+</html>
