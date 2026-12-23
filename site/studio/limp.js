@@ -243,5 +243,14 @@ export function createLimp({ doc, things, at, stand, placeOf, layersOf, groundAt
     return { w: has.w, place: r.S.place, floor: r.floor, tall: r.tall, clip: has.c, spot: p0.clone().applyMatrix4(r.S.space), bones: new Map(rest.map(x => [x.name, x.v])) };
   }
 
-  return { prepare, lying, weight, clipAt, get behind() { return behind; }, set skip(f) { skip = f; }, forget: () => sims.clear(), sims };
+  // Where she is as a clip of hers starts, for aiming it: the floor under her, which way "forwards" is, and her size.
+  function aimOf(c) {
+    const r = sims.get(doc.project.scene)?.runs.find(x => x.id === c.id);
+    if (!r) return null;
+    const { S } = r, e = S.space.elements, f = r.begun ? r.frames[0] : null, b = S.parts[0];
+    p0.set(f ? f[0] : b.x, f ? f[1] : b.y, f ? f[2] : b.z).applyMatrix4(S.space);
+    return { p: [p0.x, r.begun ? r.floor : S.place.p[1], p0.z], face: Math.atan2(e[8], e[10]), size: S.space.getMaxScaleOnAxis() * (S.e.tall ? 1.3 : 1) };
+  }
+
+  return { prepare, aimOf, lying, weight, clipAt, get behind() { return behind; }, set skip(f) { skip = f; }, forget: () => sims.clear(), sims };
 }

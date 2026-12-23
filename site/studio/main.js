@@ -3,15 +3,15 @@
 //   viewport.js the picture and its handles       timeline.js  clips and keyframes
 //   browser.js  the library                       inspector.js what's selected
 //   commands.js menus and shortcuts               files.js     saving
-import { createActions } from "./actions.js?v=dd4b0ee6";
+import { createActions } from "./actions.js?v=2a6cdc55";
 import { createAudio } from "./audio.js?v=673caf60";
 import { createBrowser, dropped } from "./browser.js?v=f0c4dc7a";
-import { createCommands } from "./commands.js?v=ff8fbb1a";
+import { createCommands } from "./commands.js?v=baf284d4";
 import { createDoc } from "./doc.js?v=a2feeced";
-import { createEngine } from "./engine.js?v=c25143db";
+import { createEngine } from "./engine.js?v=68ddebcd";
 import { createExporter } from "./export.js?v=6d17b703";
 import { createExportDialog } from "./export-ui.js?v=c5ed83ec";
-import { createFeedback } from "./feedback.js?v=d66aaf8f";
+import { createFeedback } from "./feedback.js?v=0aa64060";
 import { createFiles } from "./files.js?v=26295fa0";
 import { createFilm, createStrip } from "./film.js?v=2252d292";
 import { createGraph } from "./graph.js?v=1de80284";
@@ -20,8 +20,8 @@ import { createInspector } from "./inspector.js?v=ff447609";
 import { createPlayer } from "./player.js?v=867bd956";
 import { createPosing } from "./posing.js?v=9344b71a";
 import { createTimeline } from "./timeline.js?v=b844acde";
-import { createViewport } from "./viewport.js?v=13f1e49e";
-import { settingsDialog } from "./settings-ui.js?v=c42224ba";
+import { createViewport } from "./viewport.js?v=bc898100";
+import { settingsDialog } from "./settings-ui.js?v=3df7e6d9";
 import { FILE_EXT, onSetting, projects, setSetting, settings } from "./store.js?v=e3dfaa0a";
 import { startTips } from "./tips.js?v=db3d75e1";
 import { IOS, TEST_HOST, clamp, dialog, h, icon, iconButton, menu, named, numField, parseTime, timecode, toast } from "./util.js?v=aacc31de";

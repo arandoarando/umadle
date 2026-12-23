@@ -3,7 +3,7 @@
 // setters, for its lets) read and write the page's variables, so app.uma is always the uma on stage now.
 // Uses from the page: DAILY, NOTES, RENDERING, festiveStage, seasonToday, camera, clip, curBuf, curDance, curSong, curUma, danceAction, danceLock, duet, duetShown, encodeShare, extraUmas, filming, frame, freeCamera, jukebox, jukeboxMixer, jukeboxModel, lqChain, lqOn, lqParam, mixer, mod1, nameOf, notes, pageBackdrop, picker, playingGrid, poseStage, rolledDay, scene, scoreRoll, scoreTable, setFilming, shareButton, shareLabel, shareProgress, sharedLoaded, stageBackdrop, stageFx, stageUmas, store, stored, uma, youtubeAudio, say
 import * as THREE from "three";
-import { t } from "./i18n.js?v=6fc0c3b1";
+import { t } from "./i18n.js?v=1bdc538e";
 import { LAMP_PERIOD_MS, createNotes } from "./umac.js?v=ce70a3f1";
 import { beatAt, cycleGrid } from "./stage.js?v=36c31799";
 import { createLowBitrate } from "./lowbitrate.js?v=eb63a13e";

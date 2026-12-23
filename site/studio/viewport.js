@@ -11,6 +11,7 @@ import { nearest, turnCamera } from "./camera-turn.js?v=96fb930b";
 import { boneLabel } from "./posing.js?v=9344b71a";
 import { defMap, lineOf, pathOf, valueOf, isOverlay } from "./model.js?v=28ee42dd";
 import { setSetting, settings } from "./store.js?v=e3dfaa0a";
+import { createLaunch } from "./launch.js?v=0d2aebe8";
 import { clamp, h, icon, iconButton, menu, round, toast, uid } from "./util.js?v=aacc31de";
 
 const DEG = Math.PI / 180;
@@ -202,9 +203,22 @@ export function createViewport({ root, canvas, doc, engine, posing, playing, onP
     },
     onEnd(mode) { const g = grab; grab = null; if (g?.pose !== undefined) posing.end(); else doc.commit(mode === "rotate" ? "Rotate" : mode === "scale" ? "Resize" : "Move"); wake(); },
   });
+  // A ragdoll clip that's selected: arrows for how she's thrown, in place of Move's.
+  const falling = () => {
+    if (posing.on || walk || choosing || tether || view === "live" || tool === "rotate" || tool === "scale" || doc.sel.clips.size !== 1) return null;
+    const [c] = doc.sel.clips, o = c.kind === "ragdoll" ? doc.ownerOf(c) : null;
+    return o && !o.locked && !o.hidden ? c : null;
+  };
+  const launch = createLaunch({
+    helpers: engine.helpers, camera: () => shown, canvas, clip: () => playing() ? null : falling(), where: c => engine.limp.aimOf(c), steps: () => settings.snapMove,
+    editable: () => !document.querySelector("dialog[open]"),
+    onChange(c, to) { if (c) { Object.assign(c, to); doc.touch(doc.ownerOf(c).id); } wake(); },
+    onEnd(c) { if (doc.ownerOf(c)) doc.commit("Edit clip"); wake(); },
+  });
   let lastTool = null;
   function syncGizmo() {
-    const o = target(), want = walk || choosing || tether || view === "live" && !posing.on ? null : toolFor(o), held = heldNow(), key = `${want}|${o?.id}|${doc.sel.part}|${posing.bone}|${held?.id}|${settings.ownAxes}`;
+    launch.lay();
+    const o = target(), want = walk || choosing || tether || view === "live" && !posing.on || falling() ? null : toolFor(o), held = heldNow(), key = `${want}|${o?.id}|${doc.sel.part}|${posing.bone}|${held?.id}|${settings.ownAxes}`;
     if (key !== lastTool && !gizmo.dragging) {
       lastTool = key;
       gizmo.setMode(want);
@@ -803,7 +817,7 @@ export function createViewport({ root, canvas, doc, engine, posing, playing, onP
   // This view as a camera's place, for "New camera from this view".
   function asCamera() { const c = shown === orbitCam || camObject() ? { position: orbitCam.position.toArray(), target: controls.target.toArray() } : { position: [...defMap.camera.position.def], target: [...defMap.camera.target.def] }; return { position: c.position.map(n => round(n)), target: c.target.map(n => round(n)), fov: camObject() ? now(camObject(), "fov") : 35, ...(camObject() && now(camObject(), "roll") ? { roll: now(camObject(), "roll") } : {}) }; }
   const api = {
-    render, resize, setView, setLayout, addMonitor, portrait, alone, hold, frame, homeView, floorAt, asCamera, viewItems, viewName, wake, pick, hud,
+    render, launch, resize, setView, setLayout, addMonitor, portrait, alone, hold, frame, homeView, floorAt, asCamera, viewItems, viewName, wake, pick, hud,
     get camera() { return shown; }, get view() { return view; }, get dots() { return dots; }, get ghosts() { return ghosts; }, get tool() { return tool; }, set tool(t) { tool = t; doc.emit("tool"); wake(); }, get dirty() { return dirty > 0; }, spend() { if (dirty > 0) dirty--; }, get busy() { return orbiting || gizmo.dragging || !!slide || !!bend || !!walk; }, drawWalk, endWalk, get walking() { return !!walk; }, startTether, endTether, tetherTo, get tether() { return tether; }, chooseScenery, endScenery, get choosing() { return !!choosing; }, sceneryAt, get monitors() { return monitors; },
     set guides(on) { frameLines.hidden = !on; setSetting("frameGuides", on); }, relabel() { for (const m of monitors) m.label(); },
   };

@@ -316,7 +316,9 @@ export function createActions({ doc, engine, audio, viewport, labelOf = () => "c
   function addRagdoll({ o = needUma(), t = doc.time } = {}) {
     if (!o) return null;
     if (o.locked) return void toast(`${o.name} is locked.`);
-    const same = c => c.kind === "ragdoll", on = o.clips.findLast(c => same(c) && c.start <= t + EPS && (endOf(c) > t + EPS || endOf(c) >= D_() - EPS));
+    const same = c => c.kind === "ragdoll", last = o.clips.find(c => same(c) && endOf(c) > t && endOf(c) - t < 2.5 / doc.project.settings.fps && endOf(c) < D_() - 0.1);
+    if (last) t = endOf(last); // a frame or two before the end of one is after it: she's hit again
+    const on = o.clips.findLast(c => same(c) && c.start <= t + EPS && (endOf(c) > t + EPS || endOf(c) >= D_() - EPS));
     if (on) { doc.select({ ids: [o.id], clips: [on] }); return on; }
     t = Math.min(t, D_() - 0.5);
     const next = Math.min(D_(), ...o.clips.filter(c => same(c) && c.start > t + EPS).map(c => c.start)), room = next - t;

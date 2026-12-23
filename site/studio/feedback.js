@@ -1,7 +1,7 @@
 // Studio's own What's new, the list of shortcuts, and bug reports. Reports go to Umadle's report list under
 // "Studio", with the project attached if the reporter likes. Where there's no list to send to (the test site has
 // no server side), the report's saved as a file instead.
-import { GROUPS } from "./commands.js?v=ff8fbb1a";
+import { GROUPS } from "./commands.js?v=baf284d4";
 import { setSetting, settings, toFile } from "./store.js?v=e3dfaa0a";
 import { CHANGES, dateOf, dayOf } from "./changes.js?v=296111ca";
 import { TEST_HOST, bytes, dialog, download, h, toast, toggleField } from "./util.js?v=aacc31de";

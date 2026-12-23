@@ -24,6 +24,8 @@ const TUTORIALS = [
     { id: "pose-animation", title: "Animating poses", length: "1:03" },
     { id: "curves", title: "Refining movement with keyframe curves", length: "1:00" },
     { id: "holds", title: "Holding hands and feet in place", length: "0:49" },
+    { id: "ragdoll", title: "Making an uma fall with a ragdoll clip", length: "0:57", v: 2 },
+    { id: "ragdoll-launch", title: "Throwing an uma with ragdoll clips", length: "1:59", v: 2 },
     { id: "capture", title: "Turning video into a move", length: "0:50" },
     { id: "picture-pose", title: "Making a pose from a picture", length: "0:37" },
     { id: "animals", title: "Tracking animals and characters in a video", length: "0:41" },

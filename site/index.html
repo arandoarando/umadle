@@ -185,7 +185,7 @@ window.EARLY = new Map([
 <link rel="modulepreload" href="./vendor/three/three.module.min.js">
 <link rel="modulepreload" href="./vendor/three/GLTFLoader.js">
 <link rel="modulepreload" href="./vendor/three/OrbitControls.js">
-<link rel="modulepreload" href="./i18n.js?v=6fc0c3b1">
+<link rel="modulepreload" href="./i18n.js?v=1bdc538e">
 <link rel="modulepreload" href="./umac.js?v=ce70a3f1">
 <link rel="modulepreload" href="./stage.js?v=36c31799">
 <link rel="modulepreload" href="./account.js?v=922f5ea1">
@@ -2114,7 +2114,7 @@ window.EARLY = new Map([
 })().catch(() => {}); // the still icon stays
 </script>
 <script type="module">
-import { lang, LOCALE, setLang, t } from "./i18n.js?v=6fc0c3b1"; // first: it translates the page before the rest picks up its elements
+import { lang, LOCALE, setLang, t } from "./i18n.js?v=1bdc538e"; // first: it translates the page before the rest picks up its elements
 import * as THREE from "three";
 import { GLTFLoader } from "./vendor/three/GLTFLoader.js";
 import { OrbitControls } from "./vendor/three/OrbitControls.js";
@@ -11439,7 +11439,7 @@ const tipKey = "uma-song-tip-dec21-2026";
 let suggestionsP = null;
 function openSuggestions(tab, opener) {
   if (tab === "song") store(tipKey, "1");
-  (suggestionsP ??= import("./suggest.js?v=eaeb6d86").then(({ createSuggestions }) => createSuggestions(songsOpen)))
+  (suggestionsP ??= import("./suggest.js?v=33a4e53e").then(({ createSuggestions }) => createSuggestions(songsOpen)))
     .then(s => s.open(tab, opener));
 }
 songToggle.hidden = !songsOpen();
@@ -15130,7 +15130,7 @@ const download = new Proxy({ format: "mp4", mp4: { length: 30 } }, {
   get(t, k) { return videoModuleReal ? videoModuleReal.download[k] : t[k]; },
 });
 function loadVideo() {
-  return videoLoadP ??= import("./video.js?v=71d092b2").then(({ createVideo }) => videoModuleReal = createVideo({
+  return videoLoadP ??= import("./video.js?v=4023e2f0").then(({ createVideo }) => videoModuleReal = createVideo({
     get DAILY() { return DAILY; },
     // The Save sheet's framing preview: no gizmo or selection ring in it (filming hides them too).
     hideEditing(on) { const hide = on || filming > 0; umaMenu?.setSuppressed(hide); placedProps?.setSuppressed(hide); },

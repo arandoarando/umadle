@@ -2,12 +2,12 @@
 // Studio behind it to show one uma. Free mode opens this page in a frame over its stage and is told what came of it:
 //   in the address: ?kind=move|pose & uma=mini:<outfit> or tall:<outfit> & name=<uma>
 //   told: { umadleCapture: "ready" } | { umadleCapture: "done", move: { id, name } | pose: { tall, bones } | null } | { umadleCapture: "failed" }
-import { t } from "../i18n.js?v=6fc0c3b1"; // first: it puts whatever's shown into the visitor's language
+import { t } from "../i18n.js?v=1bdc538e"; // first: it puts whatever's shown into the visitor's language
 import * as THREE from "three";
 import { createAudio } from "./audio.js?v=673caf60";
 import { createCapture } from "./capture-ui.js?v=20513345";
 import { createDoc } from "./doc.js?v=a2feeced";
-import { createEngine } from "./engine.js?v=c25143db";
+import { createEngine } from "./engine.js?v=68ddebcd";
 import { newObject, newProject, readModel } from "./model.js?v=28ee42dd";
 import { createPosing } from "./posing.js?v=9344b71a";
 

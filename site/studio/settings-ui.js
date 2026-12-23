@@ -1,6 +1,6 @@
 // The Settings dialog. Changes apply as they're made; onSetting listeners (main.js) do the applying.
 import { EASES } from "./model.js?v=28ee42dd";
-import { GROUPS } from "./commands.js?v=ff8fbb1a";
+import { GROUPS } from "./commands.js?v=baf284d4";
 import { media, projects, resetSettings, setSetting, settings } from "./store.js?v=e3dfaa0a";
 import { bytes, confirmBox, dialog, h, icon, iconButton, selectField, toast, toggleField } from "./util.js?v=aacc31de";
 
