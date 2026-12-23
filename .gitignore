@@ -1,0 +1,40 @@
+# Game and third-party assets: never commit these
+site/models/
+site/tall/
+site/stages/
+site/placer-models/
+site/music/
+site/anims/
+site/art/
+site/thumbs/
+site/umas/
+site/props/
+site/crowd/
+site/capture/
+site/studio/art/
+site/studio/tutorials/
+site/signature/
+site/scores/
+site/manifest.json
+site/score-table.json
+site/score-data.json
+*.glb
+*.umac
+*.mp3
+*.ogg
+*.wav
+*.mp4
+*.webp
+
+# Server-side data (lives outside the web root on the server)
+accounts/
+share-videos/
+share-links/
+
+# Build output
+app/target/
+app/release/
+app/dist-core/
+node_modules/
+__pycache__/
+.venv/

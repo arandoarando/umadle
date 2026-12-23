@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Every address below is from the site's own folder, so Studio uses Umadle's models, songs and stages where they are. -->
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Umadle Studio</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffedf4">
+<!-- What Discord and others show for a link here. These addresses have to be whole ones: change them when Studio moves to umadle.me. -->
+<meta name="description" content="Give your umas dances, emotes, poses or walks on a timeline. Add cameras and lights, then export the video.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Umadle">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://arando.uk/uma/studio/">
+<meta property="og:title" content="Umadle Studio – Free Uma Musume Video Maker">
+<meta property="og:description" content="Give your umas dances, emotes, poses or walks on a timeline. Add cameras and lights, then export the video.">
+<meta property="og:image" content="https://arando.uk/uma/studio/art/embed.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two umas dance beside a pink jukebox, with pink silhouettes behind them. Camera marks frame the scene above a video timeline.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Umadle Studio – Free Uma Musume Video Maker">
+<meta name="twitter:description" content="Give your umas dances, emotes, poses or walks on a timeline. Add cameras and lights, then export the video.">
+<meta name="twitter:image" content="https://arando.uk/uma/studio/art/embed.jpg?v=1">
+<script>
+// Studio is only on the test site for now: anywhere else, back to Umadle.
+if (!/^(arando\.uk|localhost|127\.0\.0\.1)$/.test(location.hostname)) location.replace("./");
+// What visitors do, once a day each, on umadle.me only: the same as track() in Umadle's own index.html.
+window.track = act => {
+  if (location.hostname !== "umadle.me") return;
+  const day = new Date().toISOString().slice(0, 10);
+  let sent = {};
+  try { sent = JSON.parse(localStorage.getItem("uma-hits")) ?? sent; } catch {}
+  if (sent.day !== day) sent = { day, acts: [] };
+  if (sent.acts.includes(act)) return;
+  if (!navigator.sendBeacon?.("hit.php?" + new URLSearchParams({ a: act, r: document.referrer.slice(0, 300) }))) return; // not taken: again next time
+  sent.acts.push(act);
+  try { localStorage.setItem("uma-hits", JSON.stringify(sent)); } catch {}
+};
+// The last few errors, for a bug report to carry (feedback.js). Nothing's sent otherwise.
+window.studioLog = [];
+{
+  const t0 = Date.now(), put = m => { studioLog.push({ t: Math.round((Date.now() - t0) / 1000), msg: String(m).slice(0, 700) }); if (studioLog.length > 25) studioLog.shift(); };
+  addEventListener("error", e => put(e.target && e.target !== window && e.target.tagName ? `${e.target.tagName.toLowerCase()} failed: ${(e.target.src || e.target.href || "").replace(location.origin, "").split("?")[0]}` : e.error?.stack ?? e.message), true);
+  addEventListener("unhandledrejection", e => put(`Unhandled: ${e.reason?.stack ?? e.reason}`));
+  for (const k of ["error", "warn"]) { const was = console[k]; console[k] = (...a) => { try { put(a.map(x => x instanceof Error ? `${x.message}\n${x.stack ?? ""}` : typeof x === "object" ? JSON.stringify(x) : x).join(" ")); } catch {} was.apply(console, a); }; }
+}
+// How it looks, before anything's drawn.
+try {
+  const s = JSON.parse(localStorage.getItem("uma-studio-settings") ?? "{}") ?? {}, r = document.documentElement;
+  // "auto" goes by Umadle's own light or dark.
+  r.dataset.look = ["light", "dark", "midnight"].includes(s.theme) ? s.theme : localStorage.getItem("uma-theme") === "dark" ? "dark" : "light";
+  if (/^#[0-9a-f]{6}$/i.test(s.accent ?? "") && s.accent !== "#e0559a") { r.style.setProperty("--accent", s.accent); r.classList.add("own-accent"); }
+  if (s.scale > 0.5 && s.scale < 2) r.style.setProperty("--ui", s.scale);
+} catch {}
+</script>
+<link rel="icon" href="studio/art/icon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="icon" href="studio/art/icon-64.png?v=2" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="studio/art/icon-180.png?v=2">
+<link rel="stylesheet" href="./studio/studio.css?v=d5ee29a1">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+<!-- Everything main.js brings in, asked for at once instead of a wave at a time. -->
+<link rel="modulepreload" href="./studio/actions.js?v=dd4b0ee6">
+<link rel="modulepreload" href="./studio/audio.js?v=673caf60">
+<link rel="modulepreload" href="./studio/browser.js?v=f0c4dc7a">
+<link rel="modulepreload" href="./studio/commands.js?v=ff8fbb1a">
+<link rel="modulepreload" href="./studio/doc.js?v=a2feeced">
+<link rel="modulepreload" href="./studio/engine.js?v=c25143db">
+<link rel="modulepreload" href="./studio/framing.js?v=742807f8">
+<link rel="modulepreload" href="./studio/scenery.js?v=a475e5c7">
+<link rel="modulepreload" href="./studio/screens.js?v=fd3b17df">
+<link rel="modulepreload" href="./studio/showpiece.js?v=b7c00aa9">
+<link rel="modulepreload" href="./studio/export.js?v=6d17b703">
+<link rel="modulepreload" href="./studio/export-ui.js?v=c5ed83ec">
+<link rel="modulepreload" href="./studio/feedback.js?v=d66aaf8f">
+<link rel="modulepreload" href="./studio/files.js?v=26295fa0">
+<link rel="modulepreload" href="./studio/film.js?v=2252d292">
+<link rel="modulepreload" href="./studio/graph.js?v=1de80284">
+<link rel="modulepreload" href="./studio/home.js?v=ed483ba6">
+<link rel="modulepreload" href="./studio/player.js?v=867bd956">
+<link rel="modulepreload" href="./studio/inspector.js?v=ff447609">
+<link rel="modulepreload" href="./studio/posing.js?v=9344b71a">
+<link rel="modulepreload" href="./studio/timeline.js?v=b844acde">
+<link rel="modulepreload" href="./studio/settings-ui.js?v=c42224ba">
+<link rel="modulepreload" href="./studio/viewport.js?v=13f1e49e">
+<link rel="modulepreload" href="./studio/store.js?v=e3dfaa0a">
+<link rel="modulepreload" href="./studio/landing.js?v=1fb8c3c6">
+<link rel="modulepreload" href="./studio/util.js?v=aacc31de">
+<link rel="modulepreload" href="./studio/library.js?v=04d8ef28">
+<link rel="modulepreload" href="./stage.js?v=36c31799">
+<link rel="modulepreload" href="./studio/model.js?v=28ee42dd">
+<link rel="modulepreload" href="./studio/holds.js?v=1e07e6fe">
+<link rel="modulepreload" href="./vendor/three/three.module.min.js">
+<link rel="modulepreload" href="./emote-picker.js?v=ea27c39e">
+<link rel="modulepreload" href="./user-files.js?v=683c8222">
+<link rel="modulepreload" href="./vendor/three/GLTFLoader.js">
+<link rel="modulepreload" href="./concert-lab.js?v=f5c1b002">
+<link rel="modulepreload" href="./umac.js?v=ce70a3f1">
+<link rel="modulepreload" href="./backdrop.js?v=31b36b9a">
+<link rel="modulepreload" href="./beatsync.js?v=f9470556">
+<link rel="modulepreload" href="./prop-model.js?v=8dd6d87e">
+<link rel="modulepreload" href="./studio/rig.js?v=2a0f9133">
+<link rel="modulepreload" href="./emote-sequence.js?v=7d75e693">
+<link rel="modulepreload" href="./studio/lights.js?v=d4d7d940">
+<link rel="modulepreload" href="./studio/post.js?v=864acd39">
+<link rel="modulepreload" href="./studio/lips.js?v=30459e7b">
+<link rel="modulepreload" href="./studio/walk.js?v=1ebc6d85">
+<link rel="modulepreload" href="./keys.js?v=887c564c">
+<link rel="modulepreload" href="./studio/to-poses.js?v=08866219">
+<link rel="modulepreload" href="./studio/templates.js?v=4363c234">
+<link rel="modulepreload" href="./studio/still.js?v=7b5c879f">
+<link rel="modulepreload" href="./studio/yuv.js?v=cb936c2c">
+<link rel="modulepreload" href="./studio/pose-panel.js?v=954b7bfa">
+<link rel="modulepreload" href="./pose-limits.js?v=edddd0de">
+<link rel="modulepreload" href="./pose-tools.js?v=fb5d5340">
+<link rel="modulepreload" href="./studio/motion-file.js?v=cf166011">
+<link rel="modulepreload" href="./vendor/three/OrbitControls.js">
+<link rel="modulepreload" href="./gizmo.js?v=f00f2ca0">
+<link rel="modulepreload" href="./song-filename.mjs?v=97dedcec">
+<link rel="modulepreload" href="./studio/ik.js?v=2351dbe3">
+<link rel="modulepreload" href="./concert-rig.js?v=b6cdc389">
+<link rel="modulepreload" href="./asset-v.js?v=38d89f23">
+<link rel="modulepreload" href="./vendor/three/BufferGeometryUtils.js">
+<link rel="modulepreload" href="./studio/template-pose.js?v=ce2b9cbc">
+<link rel="modulepreload" href="./gif.js?v=3fcf1e55">
+<link rel="modulepreload" href="./vendor/three/TransformControls.js">
+<link rel="modulepreload" href="./concert-scenes.js?v=882a8933">
+<link rel="modulepreload" href="./duets.js?v=76c9c45e">
+</head>
+<body>
+<div id="app" inert>
+  <header id="bar">
+    <div class="pillbar"><button id="home-button" type="button" title="Projects" aria-label="Projects"></button><nav id="menus" aria-label="Menu"></nav></div>
+    <div id="project-title"><div class="pillbar"><button id="project-name" type="button" title="Rename project"></button><span id="save-state" role="status"></span></div></div>
+    <div id="bar-end"></div>
+  </header>
+  <aside id="library" class="panel" aria-label="Library"></aside>
+  <main id="stage">
+    <div id="view"><div id="panes"><div id="pane"><canvas id="screen" tabindex="0" aria-label="The scene"></canvas></div></div><div id="viewbar" role="toolbar" aria-label="View and tools"></div><div id="busy" role="status" hidden></div></div>
+  </main>
+  <aside id="inspector" class="panel" aria-label="Properties"></aside>
+  <section id="timeline" class="panel" aria-label="Timeline"><div id="strip" role="group" aria-label="Scenes" hidden></div><div id="transport" role="toolbar" aria-label="Playback"></div></section>
+  <div class="splitter v" id="split-left" role="separator" aria-orientation="vertical" aria-label="Library width" tabindex="0"></div>
+  <div class="splitter v" id="split-right" role="separator" aria-orientation="vertical" aria-label="Properties width" tabindex="0"></div>
+  <div class="splitter h" id="split-timeline" role="separator" aria-orientation="horizontal" aria-label="Timeline height" tabindex="0"></div>
+  <nav id="phonebar" aria-label="Panels"></nav>
+</div>
+<div id="home"><p class="opening" role="status">Opening Studio…</p></div>
+<noscript>Umadle Studio needs JavaScript.</noscript>
+<script type="module">
+// (Safari resolves an address given to import() here from the page itself, not from <base>.)
+import(new URL("./studio/main.js?v=57619bfd", document.baseURI)).catch(e => { console.error(e); document.querySelector("#home .opening").textContent = "Studio didn't load. Check your connection, then reload the page."; });</script>
+</body>
+</html>

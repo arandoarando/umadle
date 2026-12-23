@@ -1,0 +1,76 @@
+# Normal visits serve static index.html directly (no PHP worker). Only share/invite links (?s= or ?friend=)
+# go through index.php so chat apps get their custom embed tags (see share.php).
+DirectoryIndex index.html index.php
+Options -Indexes
+AddType application/manifest+json .webmanifest
+AddType text/javascript .mjs
+AddType application/x-umac .umac
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{QUERY_STRING} (^|&)(s|friend)= [NC]
+  RewriteRule ^$ index.php [L,QSA]
+  # Daily rolls' short links (umadle.me/<8 letters or digits>, see share.php): anything real at
+  # that path wins.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^([0-9A-Za-z]{8})$ index.php?r=$1 [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Fix Apache mod_deflate ETag mismatch so conditional gzip GETs return 304 instead of full 200 bodies.
+  RequestHeader edit "If-None-Match" '^"((.*)-gzip)"$' '"$1", "$2"'
+
+  # HTML, service worker and unversioned scripts: revalidate on navigation so deploys reach everyone at once.
+  <FilesMatch "\.(html|webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "^sw\.js$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+
+  # JS & CSS: build.mjs stamps ?v=<sha256> on every local import/stylesheet; cache stamped URLs immutably.
+  # vendor/ libraries don't change between deploys, so cache them for 7 days.
+  <FilesMatch "\.(m?js|css)$">
+    <If "%{QUERY_STRING} =~ /(?:^|&)v=[0-9a-f]{8}(?:&|$)/">
+      Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+    <ElseIf "%{REQUEST_URI} =~ m#/vendor/#">
+      Header set Cache-Control "public, max-age=604800"
+    </ElseIf>
+    <Else>
+      Header set Cache-Control "no-cache"
+    </Else>
+  </FilesMatch>
+
+  # Public JSON data (manifests, indexes, split score buckets): brief browser cache avoids repeat-tab storms.
+  <FilesMatch "\.json$">
+    Header set Cache-Control "public, max-age=60, stale-while-revalidate=300"
+  </FilesMatch>
+
+  # Static media, 3D assets, fonts, icons and audio: cache for 7 days.
+  <FilesMatch "\.(glb|umac|mp3|ogg|webp|jpe?g|png|woff2|ico|svg)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+
+  <FilesMatch "\.mp4$">
+    Header set Cache-Control "public, max-age=86400"
+    Header set X-Robots-Tag "noindex"
+  </FilesMatch>
+</IfModule>
+
+# Compressed on the way out: models' geometry, UMAC animations, scripts, styles, pages and JSON data.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE model/gltf-binary application/x-umac text/html text/css text/javascript application/javascript application/json application/manifest+json image/svg+xml
+</IfModule>
+
+# share-videos links to ~/share-videos (deploy-ionos.sh): the embed videos only, not the renderer's
+# queue kept beside them, and no listing.
+RedirectMatch 404 ^/share-videos/(?![\w-]+\.mp4$)
+
+<FilesMatch "^(suggest-lib|client-ip)\.php$">
+  Require all denied
+</FilesMatch>

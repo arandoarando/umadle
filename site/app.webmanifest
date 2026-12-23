@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Umadle",
+  "short_name": "Umadle",
+  "description": "Roll a random 3D Uma Musume every day: outfit, dance and song.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff3f8",
+  "theme_color": "#e0559a",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icons/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/app-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

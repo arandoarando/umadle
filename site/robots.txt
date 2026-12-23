@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+# Server endpoints, not pages. (share.php stays open: chat embeds load its card images.)
+Disallow: /sync.php
+Disallow: /suggest.php
+Disallow: /suggestions-admin.php
+Disallow: /hit.php
+Disallow: /stats.php
+Disallow: /cleanup.php
+Disallow: /placer.html
+Disallow: /placer-save.php
+
+Sitemap: https://umadle.me/sitemap.xml

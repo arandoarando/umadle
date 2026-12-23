@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>uma3d thumbnails</title>
+<style>
+  body { margin: 16px; font: 14px system-ui, sans-serif; background: #fff; }
+  #out { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  #out img { background: #f3f3f3; border-radius: 8px; }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+<div id="status">Loading...</div>
+<div id="out"></div>
+<script type="module">
+// Dev-only page (not deployed) that renders the free mode picker's preview images, outlined as on
+// stage, and saves them through serve.py: thumbs/outfits/<model>.webp, each outfit full length,
+// and thumbs/faces/<chara id>.webp, a close-up of her face from her first outfit, and
+// thumbs/dances/<anim>.webp, each dance at its most distinctive moment (see danceThumbs). Open
+// it from the local server:
+//   ?only=8   renders just the first 8 of each, shown here and not saved, to check the framing
+//   ?force    redoes images that already exist (otherwise they're skipped)
+//   ?dances   renders only the mini dance previews (combine with ?dances&force to redo them)
+//   ?emotes   renders only the emote previews, thumbs/emotes/<id>.webp (see emoteThumbs)
+//   ?tall     the full-size models (tall/) instead, standing: thumbs/tall/<model>.webp, a close-up of the
+//             outfit (the pickers show it when Tall is on), and thumbs/outfits/<model>.webp, full length,
+//             for the ones with no mini; and any missing faces. Add &part=1/12 to do a twelfth of them,
+//             &full for only the full-length ones, or &pick=Gym Uniform,Winter Coat for just the names with one of those in
+import * as THREE from "three";
+import { GLTFLoader } from "./vendor/three/GLTFLoader.js";
+import { OUTLINE_WIDTH, TALL_OUTLINE_WIDTH, addOutline, disposeModel, loadUmac, prepareModel } from "./umac.js";
+
+const params = new URLSearchParams(location.search);
+const only = +params.get("only") || 0, force = params.has("force");
+const TALL = params.has("tall"), DIR = TALL ? "tall" : "models";
+const dancesOnly = !TALL && (params.has("dances") || params.has("emotes"));
+const emotesOnly = !TALL && params.has("emotes");
+const POSE = TALL ? "tall/emotes/standing-idle" : "anm_min_cir_type00_03_501", POSE_TIME = 0; // a relaxed standing pose
+const FRAME = TALL ? { above: 0.15, face: 0.1, half: 0.18 } : { above: 0.6, face: 0.17, half: 0.3 };
+const OUTFIT = { width: 300, height: 400 }, FACE = { width: 160, height: 160 };
+
+const status = document.getElementById("status"), out = document.getElementById("out");
+const MODELS = await fetch(`${DIR}/index.json`).then(r => r.json());
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true, stencil: true });
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(20, 1, 0.05, 20);
+const loader = new GLTFLoader();
+const pose = await loadUmac(`anims/${POSE}.umac`);
+
+async function snap(size, name) {
+  renderer.setSize(size.width, size.height, false);
+  camera.aspect = size.width / size.height;
+  camera.updateProjectionMatrix();
+  renderer.render(scene, camera);
+  const blob = await new Promise(r => renderer.domElement.toBlob(r, "image/webp", 0.86));
+  if (only) {
+    out.append(Object.assign(new Image(size.width / 2, size.height / 2), { src: URL.createObjectURL(blob), title: name }));
+  } else {
+    const res = await fetch(name.split("/").map(encodeURIComponent).join("/"), { method: "PUT", body: blob });
+    if (!res.ok) throw new Error(`saving ${name}: ${res.status}`);
+  }
+}
+const exists = path => !force && !only &&
+  fetch(path.split("/").map(encodeURIComponent).join("/"), { method: "HEAD" }).then(r => r.ok);
+
+// Poses a model and returns it with where its head is.
+async function posed(model) {
+  const root = addOutline(
+    prepareModel((await loader.loadAsync(`${DIR}/${encodeURIComponent(model)}.glb`)).scene),
+    TALL ? TALL_OUTLINE_WIDTH : OUTLINE_WIDTH
+  );
+  const mixer = new THREE.AnimationMixer(root);
+  mixer.clipAction(pose).play();
+  mixer.setTime(POSE_TIME);
+  for (const name of ["Eye_L_Ctrl", "Eye_R_Ctrl", "Mayu_L_Ctrl", "Mayu_R_Ctrl", "Mouth_Ctrl", "Cheek_Ctrl"])
+    root.children.findLast(o => o.name === name).position.x = 0; // the default face, eyes open
+  root.userData.updateFace();
+  root.updateMatrixWorld(true);
+  return { root, head: root.getObjectByName("Head").getWorldPosition(new THREE.Vector3()) };
+}
+
+// Each outfit framed head to toe, the same scale for all, straight on.
+async function outfitThumb(model) {
+  const { root, head } = await posed(model);
+  scene.add(root);
+  const top = head.y + FRAME.above, mid = top / 2; // room for ears and hair ornaments
+  camera.position.set(0, mid, (top / 2 + 0.06) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+  camera.lookAt(0, mid, 0);
+  await snap(OUTFIT, `thumbs/outfits/${model}.webp`);
+  scene.remove(root);
+  disposeModel(root);
+}
+
+// A full-size outfit close up, from her eyes to the top of her legs: it's the clothes that tell them apart.
+async function tallThumb(model) {
+  const { root, head } = await posed(model);
+  scene.add(root);
+  const far = half => half / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), k = head.y / 1.4;
+  const top = head.y + (+params.get("top") || 0.13) * k, bottom = head.y - (+params.get("bottom") || 0.62) * k, mid = (top + bottom) / 2;
+  camera.position.set(head.x * 0.5, mid, far((top - bottom) / 2));
+  camera.lookAt(head.x * 0.5, mid, 0);
+  if (!params.has("full")) await snap({ width: 288, height: 288 }, `thumbs/tall/${model}.webp`);
+  if (!minis.has(model)) {
+    const h = (head.y + 0.36) / 2;
+    camera.position.set(0, h, far(h + 0.06));
+    camera.lookAt(0, h, 0);
+    await snap(OUTFIT, `thumbs/outfits/${model}.webp`);
+  }
+  scene.remove(root);
+  disposeModel(root);
+}
+
+// The face, filling the square, from a little below eye level as in-game.
+async function faceThumb(chara, model) {
+  const { root, head } = await posed(model);
+  scene.add(root);
+  const center = head.clone().add(new THREE.Vector3(0, FRAME.face, 0)), half = FRAME.half;
+  camera.position.copy(center).add(new THREE.Vector3(0, 0, half / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))));
+  camera.lookAt(center);
+  await snap(FACE, `thumbs/faces/${chara}.webp`);
+  scene.remove(root);
+}
+
+const DANCE = { width: 320, height: 320 };
+const outfitName = model => model.slice(model.indexOf(" - ") + 3);
+const DANCE_OUTFIT_EXCLUSIONS = new Set([
+  // Wide or long skirts, robes and coats that conceal knee bends or arm positions.
+  "Well-wishing Sweetheart of Divine Speed",
+  "Honor of the Blue Flame",
+  "New Year's Sapphire Sun",
+  "Adamant Sovereign",
+  "Archer Under the Glowing Moon",
+  "Everlasting Hecate",
+  "Quercus Civilis",
+  "Agnes ♡ Jiangshi",
+  "Creeping Black",
+  "Entrancing Rose",
+  "Tach-nology",
+  "Suikan Beauty",
+  "Boho Flare",
+  "Platanus Witch",
+  "Realized Rune",
+  "Foiling Fiasco",
+  "Clear Bliss",
+  "Dazzling Kabuki Flower",
+  "Evergreen Identity",
+  "Wandering a Defined Path",
+  "Natural Brilliance",
+  "Jet Black Automaton",
+  "Brilliant Red Bijou",
+  "Flowing Blue",
+  "Onyx Line",
+  "Untouchable Eden",
+  "Vermilion Head",
+  "Pen Name Ink Dragon",
+  "GLITTER!",
+  "Twinbell Queen",
+  "La dama perfetta",
+  "Regina dei Fiori",
+  "Dreamland Memento",
+  "Snow-White Dreamscape",
+  "Sunlit Outsider",
+  "Lueur Angélique",
+]);
+
+// Match the default gallery in index.html: section order, then displayed name within each section.
+function danceGalleryOrder(dances, names, sources) {
+  const imports = ["fortnite", "pubg", "mixamo", "misc"];
+  const groups = Array.from({ length: imports.length + 1 }, () => []);
+  for (const [i, dance] of dances.entries()) {
+    const source = Math.max(0, imports.indexOf(sources[dance]));
+    groups[dance.startsWith("fn_") ? source + 1 : 0].push({ dance, name: names[dance] ?? `Dance ${i + 1}` });
+  }
+  const byName = new Intl.Collator("en", { numeric: true, sensitivity: "base" }).compare;
+  return groups.flatMap(group => group.sort((a, b) => byName(a.name, b.name)).map(({ dance }) => dance));
+}
+
+function danceThumbHash(dance, choice) {
+  let hash = 2166136261;
+  const key = `${dance}/${choice}`;
+  for (let i = 0; i < key.length; i++) hash = Math.imul(hash ^ key.charCodeAt(i), 16777619);
+  return hash >>> 0;
+}
+
+function danceOutfits(dances, models) {
+  const counts = new Map(), byChara = new Map(), usedNames = new Map(), assignments = new Map();
+  for (const model of models) {
+    const name = outfitName(model);
+    if (DANCE_OUTFIT_EXCLUSIONS.has(name)) continue;
+    const id = model.split(" ")[0];
+    if (!byChara.has(id)) byChara.set(id, []);
+    byChara.get(id).push(model);
+    counts.set(name, (counts.get(name) ?? 0) + 1);
+  }
+  const base = Math.floor(dances.length / byChara.size), extra = dances.length % byChara.size;
+  const roster = [...byChara].map(([id, models]) => ({
+    id, models, appearances: 0, signatures: models.filter(model => counts.get(outfitName(model)) === 1),
+  }));
+  // Give extra spots first to umas with another signature outfit to show. Pick what each uma wears
+  // up front so signature outfits and uniforms can appear throughout the gallery.
+  roster.sort((a, b) => (b.signatures.length > base) - (a.signatures.length > base)
+    || danceThumbHash("extra", a.id) - danceThumbHash("extra", b.id));
+  for (const [i, chara] of roster.entries()) {
+    const quota = base + (i < extra ? 1 : 0);
+    const outfits = chara.signatures.sort((a, b) => danceThumbHash("signature", a) - danceThumbHash("signature", b)).slice(0, quota);
+    for (const model of outfits) usedNames.set(outfitName(model), 1);
+    while (outfits.length < quota) {
+      const unused = chara.models.filter(model => !outfits.includes(model));
+      const available = unused.length ? unused : [...chara.models];
+      available.sort((a, b) => (usedNames.get(outfitName(a)) ?? 0) - (usedNames.get(outfitName(b)) ?? 0)
+        || danceThumbHash(`shared/${outfits.length}`, a) - danceThumbHash(`shared/${outfits.length}`, b));
+      const model = available[0], name = outfitName(model);
+      outfits.push(model);
+      usedNames.set(name, (usedNames.get(name) ?? 0) + 1);
+    }
+    chara.outfits = outfits;
+  }
+  let previous;
+  for (const dance of dances) {
+    const available = roster.filter(chara => chara.outfits.length);
+    const choices = available.length > 1 ? available.filter(chara => chara !== previous) : available;
+    const chosen = choices.sort((a, b) => a.appearances - b.appearances
+      || danceThumbHash(dance, a.id) - danceThumbHash(dance, b.id))[0];
+    chosen.outfits.sort((a, b) => danceThumbHash(dance, a) - danceThumbHash(dance, b));
+    assignments.set(dance, chosen.outfits.shift());
+    chosen.appearances++;
+    previous = chosen;
+  }
+  return assignments;
+}
+
+const bonePosition = (root, name) => root.getObjectByName(name).getWorldPosition(new THREE.Vector3());
+function frameDance(root) {
+  const hip = bonePosition(root, "Hip"), top = bonePosition(root, "Head").y + 0.6, mid = top / 2;
+  const halfFov = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  let distance = (top / 2 + 0.06) / halfFov;
+  // Keep the same center and framing unless posed hair, ears, clothes or limbs need more room.
+  const vertex = new THREE.Vector3(), limit = halfFov * 0.96;
+  root.traverseVisible(mesh => {
+    const positions = mesh.geometry?.attributes.position;
+    if (!mesh.isMesh || mesh.userData.outline || !positions) return;
+    for (let i = 0; i < positions.count; i++) {
+      mesh.getVertexPosition(i, vertex).applyMatrix4(mesh.matrixWorld);
+      const extent = Math.max(Math.abs(vertex.x - hip.x), Math.abs(vertex.y - mid));
+      distance = Math.max(distance, vertex.z + Math.max(camera.near + 0.01, extent / limit));
+    }
+  });
+  camera.position.set(hip.x, mid, distance);
+  camera.lookAt(hip.x, mid, 0);
+}
+
+// Sample every clip on the same reference rig so the frame choice compares like poses: her pose
+// (hands, feet and head relative to her hips, and how high her hips are) is sampled at 60 frames
+// through each loop (standing up, not mid-bow), then each dance in turn takes its frame furthest
+// from the frames the others have, a few rounds over, so no two previews look alike.
+const POSE_REFERENCE = "1032 Agnes Tachyon - Tracen Academy Uniform (Winter)";
+const POSE_BONES = ["Wrist_L", "Wrist_R", "Ankle_L", "Ankle_R", "Head", "Elbow_L", "Elbow_R"];
+async function danceThumbs(dances, renderDances, assignments) {
+  const reference = prepareModel((await loader.loadAsync(`models/${encodeURIComponent(POSE_REFERENCE)}.glb`)).scene);
+  const at = name => bonePosition(reference, name);
+  const clips = {}, samples = {};
+  for (const dance of dances) {
+    const clip = clips[dance] = await loadUmac(`anims/${dance}.umac`);
+    const mixer = new THREE.AnimationMixer(reference);
+    mixer.clipAction(clip).play();
+    samples[dance] = Array.from({ length: 60 }, (_, i) => {
+      const t = i / 60 * clip.duration;
+      mixer.setTime(t);
+      reference.updateMatrixWorld(true);
+      const hip = at("Hip");
+      const facing = new THREE.Vector3(0, 0, 1).applyQuaternion(reference.getObjectByName("Head").getWorldQuaternion(new THREE.Quaternion())).z;
+      return { t, pose: [...POSE_BONES.flatMap(b => at(b).sub(hip).toArray()), hip.y], upright: at("Head").y - hip.y, facing };
+    });
+    // Skip bows and spins, where her face is hidden (unless the whole dance faces away).
+    const tallest = Math.max(...samples[dance].map(s => s.upright));
+    const front = samples[dance].filter(s => s.upright >= 0.97 * tallest && s.facing > 0.5);
+    samples[dance] = front.length ? front : samples[dance].filter(s => s.upright >= 0.97 * tallest);
+    mixer.stopAllAction();
+    mixer.uncacheRoot(reference);
+  }
+  disposeModel(reference);
+  const dist = (a, b) => Math.hypot(...a.map((x, i) => x - b[i]));
+  const chosen = Object.fromEntries(dances.map(d => [d, samples[d][0]]));
+  for (let round = 0; round < 5; round++) {
+    for (const d of dances) {
+      const others = dances.filter(o => o !== d).map(o => chosen[o].pose);
+      chosen[d] = samples[d].reduce((best, s) => {
+        const score = Math.min(...others.map(o => dist(s.pose, o)));
+        return score > best.score ? { ...s, score } : best;
+      }, { score: -Infinity });
+    }
+  }
+  for (const dance of renderDances) {
+    if (await exists(`thumbs/dances/${dance}.webp`)) { skipped++; tick(); continue; }
+    const model = assignments.get(dance);
+    const root = addOutline(prepareModel((await loader.loadAsync(`models/${encodeURIComponent(model)}.glb`)).scene));
+    const mixer = new THREE.AnimationMixer(root);
+    mixer.clipAction(clips[dance]).play();
+    mixer.setTime(chosen[dance].t);
+    root.userData.updateFace();
+    root.updateMatrixWorld(true);
+    scene.add(root);
+    frameDance(root);
+    await snap(DANCE, `thumbs/dances/${dance}.webp`);
+    scene.remove(root);
+    mixer.stopAllAction();
+    mixer.uncacheRoot(root);
+    disposeModel(root);
+    done++;
+    tick();
+  }
+}
+
+// thumbs/emotes/<id>.webp (?emotes): each emote on a different uma in uniform, at the frame of its
+// action (the loop window, else the whole clip) furthest from standing idle, facing the camera.
+// Victory Pose shows Special Week's own.
+const EMOTE = { width: 200, height: 200 };
+async function emoteThumbs() {
+  const entries = await fetch("emotes.json").then(r => r.json());
+  const uniforms = MODELS.filter(m => m.endsWith("Tracen Academy Uniform (Winter)"));
+  const idle = await loadUmac("anims/emotes/standing-idle.umac");
+  const list = entries.slice(0, only || undefined);
+  for (const [i, entry] of list.entries()) {
+    const path = `thumbs/emotes/${entry.id}.webp`;
+    if (await exists(path)) { skipped++; tick(); continue; }
+    const own = entry.charas?.["1001"];
+    const model = own ? uniforms.find(m => m.startsWith("1001 ")) : uniforms[(i * 7 + 3) % uniforms.length];
+    const clip = await loadUmac(own?.file ?? entry.file);
+    const root = addOutline(prepareModel((await loader.loadAsync(`models/${encodeURIComponent(model)}.glb`)).scene));
+    const mixer = new THREE.AnimationMixer(root);
+    const at = name => bonePosition(root, name);
+    const sample = () => {
+      root.updateMatrixWorld(true);
+      const hip = at("Hip");
+      return POSE_BONES.flatMap(b => at(b).sub(hip).toArray()).concat(hip.y);
+    };
+    let action = mixer.clipAction(idle).play();
+    mixer.setTime(0);
+    const rest = sample();
+    action.stop();
+    action = mixer.clipAction(clip).play();
+    const [from, to] = entry.idle ? [0, clip.duration] : (own?.loop ?? entry.loop ?? [clip.duration * 0.3, clip.duration]);
+    let best = { score: -Infinity, t: from };
+    for (let k = 0; k <= 40; k++) {
+      const t = from + (to - from) * k / 40;
+      mixer.setTime(t);
+      const pose = sample();
+      const facing = new THREE.Vector3(0, 0, 1).applyQuaternion(root.getObjectByName("Head").getWorldQuaternion(new THREE.Quaternion())).z;
+      const score = Math.hypot(...pose.map((x, j) => x - rest[j])) - (facing < 0.4 ? 10 : 0);
+      if (score > best.score) best = { score, t };
+    }
+    mixer.setTime(best.t);
+    root.userData.updateFace();
+    root.updateMatrixWorld(true);
+    scene.add(root);
+    frameDance(root);
+    await snap(EMOTE, path);
+    scene.remove(root);
+    mixer.stopAllAction();
+    mixer.uncacheRoot(root);
+    disposeModel(root);
+    done++;
+    tick();
+  }
+}
+const firstOutfit = {};
+for (const m of MODELS) firstOutfit[m.split(" ")[0]] ??= m;
+const faces = dancesOnly ? [] : Object.entries(firstOutfit).slice(0, only || undefined);
+const minis = TALL ? new Set(await fetch("models/index.json").then(r => r.json())) : null;
+const [part, parts] = (params.get("part") ?? "1/1").split("/").map(Number), wanted = params.get("pick")?.split(",");
+const outfits = dancesOnly ? [] : MODELS.filter((m, i) => i % parts === part - 1 && (!wanted || wanted.some(w => m.includes(w)))).slice(0, only || undefined);
+const dances = TALL || emotesOnly ? [] : (await fetch("anims/index.json").then(r => r.json())).filter(a => a.endsWith("_loop"));
+const renderDances = dances.slice(0, only || undefined);
+let done = 0, skipped = 0;
+const total = faces.length + outfits.length + renderDances.length;
+const tick = () => status.textContent = `${done + skipped} / ${total} (${skipped} already there)`;
+if (renderDances.length) {
+  const [names, sources] = await Promise.all(["names", "sources"].map(file =>
+    fetch(`anims/${file}.json`).then(r => r.ok ? r.json() : {})));
+  const assignments = danceOutfits(danceGalleryOrder(dances, names, sources), MODELS);
+  await danceThumbs(dances, renderDances, assignments);
+}
+for (const [chara, model] of faces) {
+  if (await exists(`thumbs/faces/${chara}.webp`)) skipped++;
+  else { await faceThumb(chara, model); done++; }
+  tick();
+}
+for (const model of outfits) {
+  if (params.has("full") ? minis.has(model) : TALL ? await exists(`thumbs/tall/${model}.webp`) : await exists(`thumbs/outfits/${model}.webp`)) skipped++;
+  else { await (TALL ? tallThumb : outfitThumb)(model); done++; }
+  tick();
+}
+if (emotesOnly) await emoteThumbs();
+status.textContent += " - done";
+</script>
+</body>
+</html>

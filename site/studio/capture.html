@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Studio's motion tracker on its own, for Free mode to open over its stage (index.html openCapture). Addresses are
+     from the site's own folder, as in Studio itself. -->
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Umadle</title>
+<meta name="robots" content="noindex">
+<script>
+if (!/^(arando\.uk|localhost|127\.0\.0\.1)$/.test(location.hostname) || parent === self) location.replace("./"); // 
+// Free mode's own light or dark.
+try { document.documentElement.dataset.look = localStorage.getItem("uma-theme") === "dark" ? "dark" : "light"; } catch {}
+</script>
+<link rel="stylesheet" href="./studio/studio.css?v=d5ee29a1">
+<style>html, body { background: transparent; } #screen { position: fixed; inset: 0; width: 100%; height: 100%; visibility: hidden; }</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="screen"></canvas>
+<script type="module">import(new URL("./studio/capture-page.js?v=1128719b", document.baseURI));</script>
+</body>
+</html>

@@ -1,0 +1,2995 @@
+[
+  {
+    "id": "standing-idle",
+    "name": "Standing Idle",
+    "file": "anims/emotes/standing-idle.umac",
+    "tallFile": "anims/tall/emotes/standing-idle.umac",
+    "idle": true,
+    "duration": 2.0,
+    "tallDuration": 2.3333333333333335,
+    "source": "anm_min_eve_chr1108_00_idle01_loop",
+    "tallSource": "anm_eve_type00_homestand13_loop",
+    "expression": null
+  },
+  {
+    "id": "sitting-idle",
+    "name": "Sitting Idle",
+    "file": "anims/emotes/sitting-idle.umac",
+    "tallFile": "anims/tall/emotes/sitting-idle.umac",
+    "idle": true,
+    "duration": 1.3333333333333333,
+    "tallDuration": 2.0,
+    "source": "anm_min_eve_type00_chair01_loop",
+    "tallSource": "anm_eve_type00_sitdown01_loop",
+    "expression": null
+  },
+  {
+    "id": "walk",
+    "name": "Walk",
+    "file": "anims/emotes/walk.umac",
+    "tallFile": "anims/tall/emotes/walk.umac",
+    "idle": true,
+    "duration": 1.0,
+    "tallDuration": 1.2666666666666666,
+    "source": "anm_min_eve_type00_walk01_loop",
+    "tallSource": "anm_eve_type00_homewalk01_loop",
+    "expression": "Smile"
+  },
+  {
+    "id": "prim-walk",
+    "name": "Prim Walk",
+    "file": "anims/emotes/prim-walk.umac",
+    "tallFile": "anims/tall/emotes/prim-walk.umac",
+    "idle": true,
+    "duration": 1.0,
+    "tallDuration": 1.3333333333333333,
+    "source": "anm_min_eve_type00_walk02_loop",
+    "tallSource": "anm_eve_type00_homewalk06_loop",
+    "expression": "Smile"
+  },
+  {
+    "id": "clap",
+    "name": "Clap",
+    "file": "anims/emotes/clap.umac",
+    "tallFile": "anims/tall/emotes/clap.umac",
+    "idle": false,
+    "duration": 2.8666666666666667,
+    "tallDuration": 3.9,
+    "source": "anm_min_eve_type00_clap01_loop",
+    "tallSource": "anm_eve_type00_clap01_loop",
+    "expression": "Open Smile",
+    "loop": [
+      0.7666666666666667,
+      2.3666666666666667
+    ],
+    "tallLoop": [
+      1.8,
+      3.4
+    ]
+  },
+  {
+    "id": "nod",
+    "name": "Nod",
+    "file": "anims/emotes/nod.umac",
+    "tallFile": "anims/tall/emotes/nod.umac",
+    "idle": false,
+    "duration": 1.0,
+    "tallDuration": 1.0,
+    "source": "anm_eve_type00_yesb_plus",
+    "tallSource": "anm_eve_type00_yesb_plus",
+    "expression": "Neutral",
+    "loop": [
+      0.0,
+      1.0
+    ],
+    "tallLoop": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "id": "wave",
+    "name": "Wave",
+    "file": "anims/emotes/wave.umac",
+    "tallFile": "anims/tall/emotes/wave.umac",
+    "idle": false,
+    "duration": 1.9333333333333333,
+    "tallDuration": 1.9333333333333333,
+    "source": "anm_min_eve_type00_byebye01",
+    "tallSource": "anm_eve_type00_byebye01",
+    "expression": "Smile",
+    "loop": [
+      0.8,
+      1.3
+    ],
+    "tallLoop": [
+      0.8,
+      1.3
+    ]
+  },
+  {
+    "id": "cheer",
+    "name": "Cheer",
+    "file": "anims/emotes/cheer.umac",
+    "tallFile": "anims/tall/emotes/cheer.umac",
+    "idle": false,
+    "duration": 2.3,
+    "tallDuration": 4.1,
+    "source": "anm_min_eve_type00_yell01_loop",
+    "tallSource": "anm_eve_type00_yell01_loop",
+    "expression": "Hype",
+    "loop": [
+      0.8,
+      1.8
+    ],
+    "tallLoop": [
+      1.6,
+      3.6
+    ]
+  },
+  {
+    "id": "victory",
+    "name": "Victory Pose",
+    "fallback": "cheer",
+    "file": "anims/emotes/cheer.umac",
+    "tallFile": "anims/tall/emotes/cheer.umac",
+    "idle": false,
+    "duration": 2.3,
+    "tallDuration": 4.1,
+    "loop": [
+      0.8,
+      1.8
+    ],
+    "tallLoop": [
+      1.6,
+      3.6
+    ],
+    "source": "anm_min_eve_chr*_00_res01",
+    "tallSource": "anm_res_chr*_001",
+    "expression": null,
+    "charas": {
+      "1001": {
+        "file": "anims/emotes/victory/1001.umac",
+        "duration": 3.5,
+        "loop": [
+          1.3333333333333333,
+          3.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1001.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.566666666666667,
+          4.566666666666666
+        ]
+      },
+      "1002": {
+        "file": "anims/emotes/victory/1002.umac",
+        "duration": 3.5,
+        "loop": [
+          1.3333333333333333,
+          3.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1002.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.933333333333333,
+          4.966666666666667
+        ]
+      },
+      "1003": {
+        "file": "anims/emotes/victory/1003.umac",
+        "duration": 3.5,
+        "loop": [
+          1.3333333333333333,
+          3.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1003.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.066666666666667,
+          4.066666666666666
+        ]
+      },
+      "1004": {
+        "file": "anims/emotes/victory/1004.umac",
+        "duration": 4.5,
+        "loop": [
+          2.1666666666666665,
+          4.166666666666667
+        ],
+        "tallFile": "anims/tall/emotes/victory/1004.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1005": {
+        "file": "anims/emotes/victory/1005.umac",
+        "duration": 3.8,
+        "loop": [
+          1.6666666666666667,
+          3.3666666666666667
+        ],
+        "tallFile": "anims/tall/emotes/victory/1005.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.3333333333333335,
+          4.9
+        ]
+      },
+      "1006": {
+        "file": "anims/emotes/victory/1006.umac",
+        "duration": 4.5,
+        "loop": [
+          2.3333333333333335,
+          4.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1006.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.6333333333333333,
+          4.966666666666667
+        ]
+      },
+      "1007": {
+        "file": "anims/emotes/victory/1007.umac",
+        "duration": 3.3333333333333335,
+        "loop": [
+          0.8333333333333334,
+          2.8333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1007.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.3333333333333335,
+          4.333333333333333
+        ]
+      },
+      "1008": {
+        "file": "anims/emotes/victory/1008.umac",
+        "duration": 3.3333333333333335,
+        "loop": [
+          1.0,
+          2.8333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1008.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.3,
+          4.3
+        ]
+      },
+      "1009": {
+        "file": "anims/emotes/victory/1009.umac",
+        "duration": 3.9,
+        "loop": [
+          1.4,
+          3.4
+        ],
+        "tallFile": "anims/tall/emotes/victory/1009.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.7666666666666666,
+          4.766666666666667
+        ]
+      },
+      "1010": {
+        "file": "anims/emotes/victory/1010.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1010.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.3,
+          4.3
+        ]
+      },
+      "1011": {
+        "file": "anims/emotes/victory/1011.umac",
+        "duration": 3.566666666666667,
+        "loop": [
+          1.4,
+          3.066666666666667
+        ],
+        "tallFile": "anims/tall/emotes/victory/1011.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1012": {
+        "file": "anims/emotes/victory/1012.umac",
+        "duration": 3.5,
+        "loop": [
+          1.3333333333333333,
+          3.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1012.umac",
+        "tallDuration": 3.7333333333333334,
+        "tallLoop": [
+          2.1333333333333333,
+          3.1333333333333333
+        ]
+      },
+      "1013": {
+        "file": "anims/emotes/victory/1013.umac",
+        "duration": 3.6666666666666665,
+        "loop": [
+          1.5,
+          3.1666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1013.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1014": {
+        "file": "anims/emotes/victory/1014.umac",
+        "duration": 3.7,
+        "loop": [
+          1.4,
+          3.2
+        ],
+        "tallFile": "anims/tall/emotes/victory/1014.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.4,
+          4.4
+        ]
+      },
+      "1015": {
+        "file": "anims/emotes/victory/1015.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.3666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1015.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.533333333333333,
+          5.0
+        ]
+      },
+      "1016": {
+        "file": "anims/emotes/victory/1016.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1016.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1017": {
+        "file": "anims/emotes/victory/1017.umac",
+        "duration": 4.0,
+        "loop": [
+          1.5,
+          3.5
+        ],
+        "tallFile": "anims/tall/emotes/victory/1017.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.8,
+          4.8
+        ]
+      },
+      "1018": {
+        "file": "anims/emotes/victory/1018.umac",
+        "duration": 3.5,
+        "loop": [
+          1.3333333333333333,
+          3.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1018.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.466666666666667,
+          4.466666666666667
+        ]
+      },
+      "1019": {
+        "file": "anims/emotes/victory/1019.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1019.umac",
+        "tallDuration": 4.033333333333333,
+        "tallLoop": [
+          3.033333333333333,
+          4.033333333333333
+        ]
+      },
+      "1020": {
+        "file": "anims/emotes/victory/1020.umac",
+        "duration": 3.6666666666666665,
+        "loop": [
+          1.5,
+          3.1666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1020.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.466666666666667,
+          4.466666666666667
+        ]
+      },
+      "1021": {
+        "file": "anims/emotes/victory/1021.umac",
+        "duration": 3.6666666666666665,
+        "loop": [
+          1.5,
+          3.1666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1021.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.7,
+          4.866666666666666
+        ]
+      },
+      "1022": {
+        "file": "anims/emotes/victory/1022.umac",
+        "duration": 3.5,
+        "loop": [
+          1.5,
+          3.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1022.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.566666666666667,
+          4.566666666666666
+        ]
+      },
+      "1023": {
+        "file": "anims/emotes/victory/1023.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1023.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.1333333333333333,
+          4.833333333333333
+        ]
+      },
+      "1024": {
+        "file": "anims/emotes/victory/1024.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1024.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          2.6,
+          4.433333333333334
+        ]
+      },
+      "1025": {
+        "file": "anims/emotes/victory/1025.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1025.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.3666666666666667,
+          4.366666666666666
+        ]
+      },
+      "1026": {
+        "file": "anims/emotes/victory/1026.umac",
+        "duration": 4.0,
+        "loop": [
+          1.5,
+          3.5
+        ],
+        "tallFile": "anims/tall/emotes/victory/1026.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          2.966666666666667,
+          5.0
+        ]
+      },
+      "1027": {
+        "file": "anims/emotes/victory/1027.umac",
+        "duration": 4.0,
+        "loop": [
+          1.8333333333333333,
+          3.5
+        ],
+        "tallFile": "anims/tall/emotes/victory/1027.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.466666666666667,
+          4.466666666666667
+        ]
+      },
+      "1028": {
+        "file": "anims/emotes/victory/1028.umac",
+        "duration": 3.5,
+        "loop": [
+          1.6666666666666667,
+          3.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1028.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.3333333333333335,
+          4.333333333333333
+        ]
+      },
+      "1029": {
+        "file": "anims/emotes/victory/1029.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1029.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.566666666666667,
+          4.566666666666666
+        ]
+      },
+      "1030": {
+        "file": "anims/emotes/victory/1030.umac",
+        "duration": 3.5,
+        "loop": [
+          1.0,
+          3.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1030.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1031": {
+        "file": "anims/emotes/victory/1031.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1031.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1032": {
+        "file": "anims/emotes/victory/1032.umac",
+        "duration": 3.6333333333333333,
+        "loop": [
+          1.6666666666666667,
+          3.1333333333333333
+        ],
+        "tallFile": "anims/tall/emotes/victory/1032.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.066666666666667,
+          4.066666666666666
+        ]
+      },
+      "1033": {
+        "file": "anims/emotes/victory/1033.umac",
+        "duration": 3.5,
+        "loop": [
+          1.6666666666666667,
+          3.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1033.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.7666666666666666,
+          4.766666666666667
+        ]
+      },
+      "1034": {
+        "file": "anims/emotes/victory/1034.umac",
+        "duration": 3.5,
+        "loop": [
+          1.3333333333333333,
+          3.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1034.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1035": {
+        "file": "anims/emotes/victory/1035.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1035.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.066666666666667,
+          5.0
+        ]
+      },
+      "1036": {
+        "file": "anims/emotes/victory/1036.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1036.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.5,
+          4.5
+        ]
+      },
+      "1037": {
+        "file": "anims/emotes/victory/1037.umac",
+        "duration": 3.8,
+        "loop": [
+          1.6666666666666667,
+          3.3
+        ],
+        "tallFile": "anims/tall/emotes/victory/1037.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1038": {
+        "file": "anims/emotes/victory/1038.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1038.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1039": {
+        "file": "anims/emotes/victory/1039.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1039.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1040": {
+        "file": "anims/emotes/victory/1040.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.3333333333333333,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1040.umac",
+        "tallDuration": 4.6,
+        "tallLoop": [
+          3.1,
+          4.6
+        ]
+      },
+      "1041": {
+        "file": "anims/emotes/victory/1041.umac",
+        "duration": 2.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          2.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1041.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.933333333333333,
+          4.933333333333334
+        ]
+      },
+      "1042": {
+        "file": "anims/emotes/victory/1042.umac",
+        "duration": 4.5,
+        "loop": [
+          2.0,
+          4.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1042.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.4,
+          4.4
+        ]
+      },
+      "1043": {
+        "file": "anims/emotes/victory/1043.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1043.umac",
+        "tallDuration": 3.033333333333333,
+        "tallLoop": [
+          1.8333333333333333,
+          2.966666666666667
+        ]
+      },
+      "1044": {
+        "file": "anims/emotes/victory/1044.umac",
+        "duration": 4.0,
+        "loop": [
+          1.8333333333333333,
+          3.5
+        ],
+        "tallFile": "anims/tall/emotes/victory/1044.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          2.8666666666666667,
+          3.8666666666666667
+        ]
+      },
+      "1045": {
+        "file": "anims/emotes/victory/1045.umac",
+        "duration": 4.0,
+        "loop": [
+          1.5,
+          3.5
+        ],
+        "tallFile": "anims/tall/emotes/victory/1045.umac",
+        "tallDuration": 3.6,
+        "tallLoop": [
+          2.6,
+          3.6
+        ]
+      },
+      "1046": {
+        "file": "anims/emotes/victory/1046.umac",
+        "duration": 4.0,
+        "loop": [
+          1.8333333333333333,
+          3.5
+        ],
+        "tallFile": "anims/tall/emotes/victory/1046.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.8333333333333335,
+          4.833333333333333
+        ]
+      },
+      "1047": {
+        "file": "anims/emotes/victory/1047.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1047.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.7666666666666666,
+          4.766666666666667
+        ]
+      },
+      "1048": {
+        "file": "anims/emotes/victory/1048.umac",
+        "duration": 3.5,
+        "loop": [
+          1.6666666666666667,
+          3.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1048.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1049": {
+        "file": "anims/emotes/victory/1049.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1049.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1050": {
+        "file": "anims/emotes/victory/1050.umac",
+        "duration": 3.6666666666666665,
+        "loop": [
+          1.5,
+          3.1666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1050.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.5,
+          4.5
+        ]
+      },
+      "1051": {
+        "file": "anims/emotes/victory/1051.umac",
+        "duration": 4.0,
+        "loop": [
+          1.5,
+          3.5
+        ],
+        "tallFile": "anims/tall/emotes/victory/1051.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1052": {
+        "file": "anims/emotes/victory/1052.umac",
+        "duration": 3.5,
+        "loop": [
+          1.6666666666666667,
+          3.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1052.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.2,
+          4.2
+        ]
+      },
+      "1053": {
+        "file": "anims/emotes/victory/1053.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1053.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1054": {
+        "file": "anims/emotes/victory/1054.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1054.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.466666666666667,
+          4.466666666666667
+        ]
+      },
+      "1055": {
+        "file": "anims/emotes/victory/1055.umac",
+        "duration": 4.0,
+        "loop": [
+          1.8333333333333333,
+          3.5
+        ],
+        "tallFile": "anims/tall/emotes/victory/1055.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.8,
+          4.8
+        ]
+      },
+      "1056": {
+        "file": "anims/emotes/victory/1056.umac",
+        "duration": 3.5,
+        "loop": [
+          1.6666666666666667,
+          3.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1056.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.1666666666666665,
+          4.833333333333333
+        ]
+      },
+      "1057": {
+        "file": "anims/emotes/victory/1057.umac",
+        "duration": 4.5,
+        "loop": [
+          1.6666666666666667,
+          4.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1057.umac",
+        "tallDuration": 4.533333333333333,
+        "tallLoop": [
+          3.5,
+          4.5
+        ]
+      },
+      "1058": {
+        "file": "anims/emotes/victory/1058.umac",
+        "duration": 3.933333333333333,
+        "loop": [
+          1.7666666666666666,
+          3.1
+        ],
+        "tallFile": "anims/tall/emotes/victory/1058.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.7,
+          4.7
+        ]
+      },
+      "1059": {
+        "file": "anims/emotes/victory/1059.umac",
+        "duration": 3.5,
+        "loop": [
+          1.6666666666666667,
+          3.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1059.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.3666666666666667,
+          4.366666666666666
+        ]
+      },
+      "1060": {
+        "file": "anims/emotes/victory/1060.umac",
+        "duration": 3.6666666666666665,
+        "loop": [
+          1.5,
+          3.1666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1060.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.1,
+          4.566666666666666
+        ]
+      },
+      "1061": {
+        "file": "anims/emotes/victory/1061.umac",
+        "duration": 3.6666666666666665,
+        "loop": [
+          1.5,
+          3.1666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1061.umac",
+        "tallDuration": 4.333333333333333,
+        "tallLoop": [
+          2.6333333333333333,
+          3.6333333333333333
+        ]
+      },
+      "1062": {
+        "file": "anims/emotes/victory/1062.umac",
+        "duration": 3.6666666666666665,
+        "loop": [
+          1.5,
+          3.1666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1062.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1063": {
+        "file": "anims/emotes/victory/1063.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1063.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1064": {
+        "file": "anims/emotes/victory/1064.umac",
+        "duration": 4.1,
+        "loop": [
+          1.6,
+          3.6
+        ],
+        "tallFile": "anims/tall/emotes/victory/1064.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1065": {
+        "file": "anims/emotes/victory/1065.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1065.umac",
+        "tallDuration": 3.3,
+        "tallLoop": [
+          2.3,
+          3.3
+        ]
+      },
+      "1066": {
+        "file": "anims/emotes/victory/1066.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1066.umac",
+        "tallDuration": 2.466666666666667,
+        "tallLoop": [
+          1.4666666666666666,
+          2.466666666666667
+        ]
+      },
+      "1067": {
+        "file": "anims/emotes/victory/1067.umac",
+        "duration": 3.5,
+        "loop": [
+          1.6666666666666667,
+          3.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1067.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1068": {
+        "file": "anims/emotes/victory/1068.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1068.umac",
+        "tallDuration": 4.633333333333334,
+        "tallLoop": [
+          3.6333333333333333,
+          4.633333333333334
+        ]
+      },
+      "1069": {
+        "file": "anims/emotes/victory/1069.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1069.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.533333333333333,
+          4.533333333333333
+        ]
+      },
+      "1070": {
+        "file": "anims/emotes/victory/1070.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1070.umac",
+        "tallDuration": 2.933333333333333,
+        "tallLoop": [
+          1.8666666666666667,
+          2.8666666666666667
+        ]
+      },
+      "1071": {
+        "file": "anims/emotes/victory/1071.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1071.umac",
+        "tallDuration": 4.4,
+        "tallLoop": [
+          2.4,
+          3.533333333333333
+        ]
+      },
+      "1072": {
+        "file": "anims/emotes/victory/1072.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ]
+      },
+      "1073": {
+        "file": "anims/emotes/victory/1073.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1073.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.466666666666667,
+          4.666666666666667
+        ]
+      },
+      "1074": {
+        "file": "anims/emotes/victory/1074.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1074.umac",
+        "tallDuration": 3.966666666666667,
+        "tallLoop": [
+          2.4,
+          3.4
+        ]
+      },
+      "1075": {
+        "file": "anims/emotes/victory/1075.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1075.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.7333333333333334,
+          4.733333333333333
+        ]
+      },
+      "1076": {
+        "file": "anims/emotes/victory/1076.umac",
+        "duration": 3.6666666666666665,
+        "loop": [
+          1.5,
+          3.1666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1076.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.466666666666667,
+          4.466666666666667
+        ]
+      },
+      "1077": {
+        "file": "anims/emotes/victory/1077.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1077.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.5,
+          4.9
+        ]
+      },
+      "1078": {
+        "file": "anims/emotes/victory/1078.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1078.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1079": {
+        "file": "anims/emotes/victory/1079.umac",
+        "duration": 4.5,
+        "loop": [
+          2.0,
+          4.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1079.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1080": {
+        "file": "anims/emotes/victory/1080.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1080.umac",
+        "tallDuration": 3.1,
+        "tallLoop": [
+          2.1,
+          3.1
+        ]
+      },
+      "1081": {
+        "file": "anims/emotes/victory/1081.umac",
+        "duration": 4.5,
+        "loop": [
+          2.0,
+          4.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1081.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.6333333333333333,
+          4.633333333333334
+        ],
+        "tallProp": {
+          "model": "props/held/prop1266_01.glb",
+          "anim": "anims/tall/emotes/victory/1081_prop.umac",
+          "keys": [
+            [
+              0,
+              null
+            ],
+            [
+              1.4666666666666666,
+              "Hand_Attach_R"
+            ],
+            [
+              1.8333333333333333,
+              "Head"
+            ]
+          ]
+        }
+      },
+      "1082": {
+        "file": "anims/emotes/victory/1082.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1082.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.9,
+          5.0
+        ]
+      },
+      "1083": {
+        "file": "anims/emotes/victory/1083.umac",
+        "duration": 3.3333333333333335,
+        "loop": [
+          1.1666666666666667,
+          2.8333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1083.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.8666666666666667,
+          4.866666666666666
+        ]
+      },
+      "1084": {
+        "file": "anims/emotes/victory/1084.umac",
+        "duration": 4.066666666666666,
+        "loop": [
+          1.6,
+          3.566666666666667
+        ],
+        "tallFile": "anims/tall/emotes/victory/1084.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1085": {
+        "file": "anims/emotes/victory/1085.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1085.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1086": {
+        "file": "anims/emotes/victory/1086.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1086.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1087": {
+        "file": "anims/emotes/victory/1087.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1087.umac",
+        "tallDuration": 2.6333333333333333,
+        "tallLoop": [
+          1.6333333333333333,
+          2.6333333333333333
+        ]
+      },
+      "1088": {
+        "file": "anims/emotes/victory/1088.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1088.umac",
+        "tallDuration": 3.566666666666667,
+        "tallLoop": [
+          2.566666666666667,
+          3.566666666666667
+        ]
+      },
+      "1089": {
+        "file": "anims/emotes/victory/1089.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1089.umac",
+        "tallDuration": 4.133333333333334,
+        "tallLoop": [
+          3.1333333333333333,
+          4.133333333333334
+        ]
+      },
+      "1090": {
+        "file": "anims/emotes/victory/1090.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1090.umac",
+        "tallDuration": 3.466666666666667,
+        "tallLoop": [
+          2.466666666666667,
+          3.466666666666667
+        ]
+      },
+      "1091": {
+        "file": "anims/emotes/victory/1091.umac",
+        "duration": 4.066666666666666,
+        "loop": [
+          1.5666666666666667,
+          3.566666666666667
+        ],
+        "tallFile": "anims/tall/emotes/victory/1091.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.066666666666667,
+          4.833333333333333
+        ]
+      },
+      "1092": {
+        "file": "anims/emotes/victory/1092.umac",
+        "duration": 4.5,
+        "loop": [
+          1.6666666666666667,
+          4.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1092.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.5,
+          4.5
+        ]
+      },
+      "1093": {
+        "file": "anims/emotes/victory/1093.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1093.umac",
+        "tallDuration": 6.266666666666667,
+        "tallLoop": [
+          4.9,
+          5.933333333333334
+        ]
+      },
+      "1094": {
+        "file": "anims/emotes/victory/1094.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1094.umac",
+        "tallDuration": 2.7333333333333334,
+        "tallLoop": [
+          1.3,
+          2.3
+        ]
+      },
+      "1095": {
+        "file": "anims/emotes/victory/1095.umac",
+        "duration": 4.0,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1095.umac",
+        "tallDuration": 3.1666666666666665,
+        "tallLoop": [
+          2.1,
+          3.1
+        ]
+      },
+      "1096": {
+        "file": "anims/emotes/victory/1096.umac",
+        "duration": 4.266666666666667,
+        "loop": [
+          1.7666666666666666,
+          3.7666666666666666
+        ],
+        "tallFile": "anims/tall/emotes/victory/1096.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.1,
+          4.133333333333334
+        ],
+        "tallProp": {
+          "model": "props/held/toon_prop1092_00.glb",
+          "anim": "anims/tall/emotes/victory/1096_prop.umac",
+          "keys": [
+            [
+              0,
+              "Hand_Attach_R"
+            ]
+          ]
+        }
+      },
+      "1097": {
+        "file": "anims/emotes/victory/1097.umac",
+        "duration": 4.5,
+        "loop": [
+          2.0,
+          4.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1097.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1098": {
+        "file": "anims/emotes/victory/1098.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1098.umac",
+        "tallDuration": 2.7333333333333334,
+        "tallLoop": [
+          1.5666666666666667,
+          2.566666666666667
+        ]
+      },
+      "1099": {
+        "file": "anims/emotes/victory/1099.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1099.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.966666666666667,
+          5.0
+        ]
+      },
+      "1100": {
+        "file": "anims/emotes/victory/1100.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1100.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.933333333333333,
+          4.933333333333334
+        ]
+      },
+      "1102": {
+        "file": "anims/emotes/victory/1102.umac",
+        "duration": 3.6666666666666665,
+        "loop": [
+          1.1666666666666667,
+          3.1666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1102.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1103": {
+        "file": "anims/emotes/victory/1103.umac",
+        "duration": 4.233333333333333,
+        "loop": [
+          1.7333333333333334,
+          3.7333333333333334
+        ],
+        "tallFile": "anims/tall/emotes/victory/1103.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          2.9,
+          4.833333333333333
+        ]
+      },
+      "1104": {
+        "file": "anims/emotes/victory/1104.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1104.umac",
+        "tallDuration": 4.033333333333333,
+        "tallLoop": [
+          2.533333333333333,
+          3.533333333333333
+        ]
+      },
+      "1105": {
+        "file": "anims/emotes/victory/1105.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1105.umac",
+        "tallDuration": 4.666666666666667,
+        "tallLoop": [
+          3.2333333333333334,
+          4.466666666666667
+        ]
+      },
+      "1106": {
+        "file": "anims/emotes/victory/1106.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1106.umac",
+        "tallDuration": 2.8,
+        "tallLoop": [
+          1.0,
+          2.0
+        ]
+      },
+      "1107": {
+        "file": "anims/emotes/victory/1107.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1107.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1108": {
+        "file": "anims/emotes/victory/1108.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1108.umac",
+        "tallDuration": 3.066666666666667,
+        "tallLoop": [
+          2.066666666666667,
+          3.066666666666667
+        ]
+      },
+      "1109": {
+        "file": "anims/emotes/victory/1109.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1109.umac",
+        "tallDuration": 4.8,
+        "tallLoop": [
+          3.2666666666666666,
+          4.566666666666666
+        ]
+      },
+      "1110": {
+        "file": "anims/emotes/victory/1110.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1110.umac",
+        "tallDuration": 1.7,
+        "tallLoop": [
+          0.7,
+          1.7
+        ]
+      },
+      "1111": {
+        "file": "anims/emotes/victory/1111.umac",
+        "duration": 4.5,
+        "loop": [
+          2.0,
+          4.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1111.umac",
+        "tallDuration": 2.8666666666666667,
+        "tallLoop": [
+          1.2666666666666666,
+          2.2666666666666666
+        ]
+      },
+      "1112": {
+        "file": "anims/emotes/victory/1112.umac",
+        "duration": 4.033333333333333,
+        "loop": [
+          2.466666666666667,
+          3.533333333333333
+        ],
+        "tallFile": "anims/tall/emotes/victory/1112.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1113": {
+        "file": "anims/emotes/victory/1113.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1113.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1114": {
+        "file": "anims/emotes/victory/1114.umac",
+        "duration": 4.0,
+        "loop": [
+          1.8333333333333333,
+          3.5
+        ],
+        "tallFile": "anims/tall/emotes/victory/1114.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.7,
+          4.7
+        ]
+      },
+      "1115": {
+        "file": "anims/emotes/victory/1115.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          2.0,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1115.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.2666666666666666,
+          4.266666666666667
+        ]
+      },
+      "1116": {
+        "file": "anims/emotes/victory/1116.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1116.umac",
+        "tallDuration": 4.8,
+        "tallLoop": [
+          3.8,
+          4.8
+        ]
+      },
+      "1117": {
+        "file": "anims/emotes/victory/1117.umac",
+        "duration": 4.233333333333333,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1117.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.8333333333333335,
+          4.833333333333333
+        ]
+      },
+      "1118": {
+        "file": "anims/emotes/victory/1118.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1118.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          2.7666666666666666,
+          3.7666666666666666
+        ]
+      },
+      "1119": {
+        "file": "anims/emotes/victory/1119.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1119.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.5,
+          4.5
+        ]
+      },
+      "1120": {
+        "file": "anims/emotes/victory/1120.umac",
+        "duration": 3.8,
+        "loop": [
+          1.6333333333333333,
+          3.3
+        ],
+        "tallFile": "anims/tall/emotes/victory/1120.umac",
+        "tallDuration": 4.533333333333333,
+        "tallLoop": [
+          3.066666666666667,
+          4.066666666666666
+        ]
+      },
+      "1121": {
+        "file": "anims/emotes/victory/1121.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1121.umac",
+        "tallDuration": 3.2333333333333334,
+        "tallLoop": [
+          1.4333333333333333,
+          2.5
+        ]
+      },
+      "1124": {
+        "file": "anims/emotes/victory/1124.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1124.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ],
+        "tallProp": {
+          "model": "props/held/toon_prop1071_00.glb",
+          "anim": "anims/tall/emotes/victory/1124_prop.umac",
+          "keys": [
+            [
+              0,
+              "Mouth_Root"
+            ]
+          ]
+        }
+      },
+      "1127": {
+        "file": "anims/emotes/victory/1127.umac",
+        "duration": 4.0,
+        "loop": [
+          1.8333333333333333,
+          3.5
+        ],
+        "tallFile": "anims/tall/emotes/victory/1127.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.1666666666666665,
+          4.166666666666667
+        ]
+      },
+      "1129": {
+        "file": "anims/emotes/victory/1129.umac",
+        "duration": 4.033333333333333,
+        "loop": [
+          1.5333333333333334,
+          3.533333333333333
+        ],
+        "tallFile": "anims/tall/emotes/victory/1129.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1130": {
+        "file": "anims/emotes/victory/1130.umac",
+        "duration": 4.5,
+        "loop": [
+          2.0,
+          4.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1130.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.6,
+          4.6
+        ]
+      },
+      "1131": {
+        "file": "anims/emotes/victory/1131.umac",
+        "duration": 3.6666666666666665,
+        "loop": [
+          1.5,
+          3.1666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1131.umac",
+        "tallDuration": 3.966666666666667,
+        "tallLoop": [
+          2.8,
+          3.966666666666667
+        ]
+      },
+      "1132": {
+        "file": "anims/emotes/victory/1132.umac",
+        "duration": 4.333333333333333,
+        "loop": [
+          2.1666666666666665,
+          3.8333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1132.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1133": {
+        "file": "anims/emotes/victory/1133.umac",
+        "duration": 4.5,
+        "loop": [
+          2.0,
+          4.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1133.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1134": {
+        "file": "anims/emotes/victory/1134.umac",
+        "duration": 4.666666666666667,
+        "loop": [
+          2.1666666666666665,
+          4.166666666666667
+        ],
+        "tallFile": "anims/tall/emotes/victory/1134.umac",
+        "tallDuration": 4.3,
+        "tallLoop": [
+          2.933333333333333,
+          3.933333333333333
+        ]
+      },
+      "1135": {
+        "file": "anims/emotes/victory/1135.umac",
+        "duration": 4.5,
+        "loop": [
+          2.0,
+          4.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1135.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          1.7666666666666666,
+          2.7666666666666666
+        ]
+      },
+      "1136": {
+        "file": "anims/emotes/victory/1136.umac",
+        "duration": 4.5,
+        "loop": [
+          2.0,
+          4.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1136.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1137": {
+        "file": "anims/emotes/victory/1137.umac",
+        "duration": 4.166666666666667,
+        "loop": [
+          1.6666666666666667,
+          3.6666666666666665
+        ],
+        "tallFile": "anims/tall/emotes/victory/1137.umac",
+        "tallDuration": 2.4,
+        "tallLoop": [
+          1.4,
+          2.4
+        ]
+      },
+      "1138": {
+        "file": "anims/emotes/victory/1138.umac",
+        "duration": 4.5,
+        "loop": [
+          2.0,
+          4.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1138.umac",
+        "tallDuration": 3.433333333333333,
+        "tallLoop": [
+          2.2666666666666666,
+          3.3333333333333335
+        ]
+      },
+      "1140": {
+        "file": "anims/emotes/victory/1140.umac",
+        "duration": 4.6,
+        "loop": [
+          2.1,
+          4.1
+        ],
+        "tallFile": "anims/tall/emotes/victory/1140.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          3.1333333333333333,
+          4.133333333333334
+        ],
+        "tallProp": {
+          "model": "props/held/prop7002_00.glb",
+          "anim": "anims/tall/emotes/victory/1140_prop.umac",
+          "keys": [
+            [
+              0,
+              "Hand_Attach_L"
+            ]
+          ]
+        }
+      },
+      "1141": {
+        "file": "anims/emotes/victory/1141.umac",
+        "duration": 4.333333333333333,
+        "loop": [
+          1.8333333333333333,
+          3.8333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1141.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1143": {
+        "file": "anims/emotes/victory/1143.umac",
+        "duration": 4.5,
+        "loop": [
+          2.0,
+          4.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1143.umac",
+        "tallDuration": 3.2666666666666666,
+        "tallLoop": [
+          2.2666666666666666,
+          3.2666666666666666
+        ]
+      },
+      "1144": {
+        "file": "anims/emotes/victory/1144.umac",
+        "duration": 3.8333333333333335,
+        "loop": [
+          1.6666666666666667,
+          3.3333333333333335
+        ],
+        "tallFile": "anims/tall/emotes/victory/1144.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1145": {
+        "file": "anims/emotes/victory/1145.umac",
+        "duration": 4.5,
+        "loop": [
+          2.0,
+          4.0
+        ],
+        "tallFile": "anims/tall/emotes/victory/1145.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      },
+      "1149": {
+        "file": "anims/emotes/victory/1149.umac",
+        "duration": 3.9,
+        "loop": [
+          1.7333333333333334,
+          3.4
+        ],
+        "tallFile": "anims/tall/emotes/victory/1149.umac",
+        "tallDuration": 5.0,
+        "tallLoop": [
+          4.0,
+          5.0
+        ]
+      }
+    }
+  },
+  {
+    "id": "runner-up-1",
+    "name": "Runner-up (Excited)",
+    "file": "anims/emotes/runner-up-1.umac",
+    "tallFile": "anims/tall/emotes/runner-up-1.umac",
+    "idle": false,
+    "duration": 2.8333333333333335,
+    "tallDuration": 3.0,
+    "source": "anm_min_eve_type01_res02",
+    "tallSource": "anm_res_type01_02_05_001",
+    "expression": null,
+    "loop": [
+      1.1666666666666667,
+      2.5
+    ],
+    "tallLoop": [
+      1.6666666666666667,
+      3.0
+    ],
+    "result": true
+  },
+  {
+    "id": "runner-up-2",
+    "name": "Runner-up (Sheepish)",
+    "file": "anims/emotes/runner-up-2.umac",
+    "tallFile": "anims/tall/emotes/runner-up-2.umac",
+    "idle": false,
+    "duration": 2.8333333333333335,
+    "tallDuration": 3.0,
+    "source": "anm_min_eve_type02_res02",
+    "tallSource": "anm_res_type02_02_05_001",
+    "expression": null,
+    "loop": [
+      0.6666666666666666,
+      2.3333333333333335
+    ],
+    "tallLoop": [
+      2.0,
+      3.0
+    ],
+    "result": true
+  },
+  {
+    "id": "runner-up-3",
+    "name": "Runner-up (Fired Up)",
+    "file": "anims/emotes/runner-up-3.umac",
+    "tallFile": "anims/tall/emotes/runner-up-3.umac",
+    "idle": false,
+    "duration": 3.0,
+    "tallDuration": 3.0,
+    "source": "anm_min_eve_type03_res02",
+    "tallSource": "anm_res_type03_02_05_001",
+    "expression": null,
+    "loop": [
+      1.0,
+      2.6666666666666665
+    ],
+    "tallLoop": [
+      1.4666666666666666,
+      2.8
+    ],
+    "result": true
+  },
+  {
+    "id": "runner-up-4",
+    "name": "Runner-up (Flustered)",
+    "file": "anims/emotes/runner-up-4.umac",
+    "tallFile": "anims/tall/emotes/runner-up-4.umac",
+    "idle": false,
+    "duration": 2.8333333333333335,
+    "tallDuration": 3.0,
+    "source": "anm_min_eve_type04_res02",
+    "tallSource": "anm_res_type04_02_05_001",
+    "expression": null,
+    "loop": [
+      1.1666666666666667,
+      2.5
+    ],
+    "tallLoop": [
+      1.6666666666666667,
+      3.0
+    ],
+    "result": true
+  },
+  {
+    "id": "runner-up-5",
+    "name": "Runner-up (Composed)",
+    "file": "anims/emotes/runner-up-5.umac",
+    "tallFile": "anims/tall/emotes/runner-up-5.umac",
+    "idle": false,
+    "duration": 3.2666666666666666,
+    "tallDuration": 3.0,
+    "source": "anm_min_eve_type05_res02",
+    "tallSource": "anm_res_type05_02_05_001",
+    "expression": null,
+    "loop": [
+      1.1,
+      2.7666666666666666
+    ],
+    "tallLoop": [
+      1.8333333333333333,
+      2.8333333333333335
+    ],
+    "result": true
+  },
+  {
+    "id": "defeated-1",
+    "name": "Defeated (Out of Breath)",
+    "file": "anims/emotes/defeated-1.umac",
+    "tallFile": "anims/tall/emotes/defeated-1.umac",
+    "idle": false,
+    "duration": 3.066666666666667,
+    "tallDuration": 3.0,
+    "source": "anm_min_eve_type01_res03",
+    "tallSource": "anm_res_type01_06_00_001",
+    "expression": null,
+    "loop": [
+      1.0666666666666667,
+      2.7333333333333334
+    ],
+    "tallLoop": [
+      1.5,
+      2.966666666666667
+    ],
+    "result": true
+  },
+  {
+    "id": "defeated-2",
+    "name": "Defeated (Frustrated)",
+    "file": "anims/emotes/defeated-2.umac",
+    "tallFile": "anims/tall/emotes/defeated-2.umac",
+    "idle": false,
+    "duration": 3.1666666666666665,
+    "tallDuration": 3.0,
+    "source": "anm_min_eve_type02_res03",
+    "tallSource": "anm_res_type02_06_00_001",
+    "expression": null,
+    "loop": [
+      1.0,
+      2.6666666666666665
+    ],
+    "tallLoop": [
+      1.4333333333333333,
+      3.0
+    ],
+    "result": true
+  },
+  {
+    "id": "defeated-3",
+    "name": "Defeated (Disheartened)",
+    "file": "anims/emotes/defeated-3.umac",
+    "tallFile": "anims/tall/emotes/defeated-3.umac",
+    "idle": false,
+    "duration": 3.066666666666667,
+    "tallDuration": 3.0,
+    "source": "anm_min_eve_type03_res03",
+    "tallSource": "anm_res_type03_06_00_001",
+    "expression": null,
+    "loop": [
+      1.0,
+      2.6666666666666665
+    ],
+    "tallLoop": [
+      1.7,
+      2.7
+    ],
+    "result": true
+  },
+  {
+    "id": "defeated-4",
+    "name": "Defeated (Exhausted)",
+    "file": "anims/emotes/defeated-4.umac",
+    "tallFile": "anims/tall/emotes/defeated-4.umac",
+    "idle": false,
+    "duration": 3.066666666666667,
+    "tallDuration": 3.0,
+    "source": "anm_min_eve_type04_res03",
+    "tallSource": "anm_res_type04_06_00_001",
+    "expression": null,
+    "loop": [
+      1.0666666666666667,
+      2.7333333333333334
+    ],
+    "tallLoop": [
+      1.5,
+      2.966666666666667
+    ],
+    "result": true
+  },
+  {
+    "id": "defeated-5",
+    "name": "Defeated (Sulking)",
+    "file": "anims/emotes/defeated-5.umac",
+    "tallFile": "anims/tall/emotes/defeated-5.umac",
+    "idle": false,
+    "duration": 3.5,
+    "tallDuration": 3.0,
+    "source": "anm_min_eve_type05_res03",
+    "tallSource": "anm_res_type05_06_00_001",
+    "expression": null,
+    "loop": [
+      1.3333333333333333,
+      3.0
+    ],
+    "tallLoop": [
+      1.5,
+      3.0
+    ],
+    "result": true
+  },
+  {
+    "id": "bow",
+    "name": "Bow",
+    "file": "anims/emotes/bow.umac",
+    "tallFile": "anims/tall/emotes/bow.umac",
+    "idle": false,
+    "duration": 2.533333333333333,
+    "tallDuration": 3.5,
+    "source": "anm_min_eve_type00_bow02_loop",
+    "tallSource": "anm_eve_type00_bow02_loop",
+    "expression": "Closed-Eye Smile",
+    "loop": [
+      0.6666666666666666,
+      1.8666666666666667
+    ],
+    "tallLoop": [
+      1.1333333333333333,
+      2.3333333333333335
+    ]
+  },
+  {
+    "id": "fist-pump",
+    "name": "Fist Pump",
+    "file": "anims/emotes/fist-pump.umac",
+    "tallFile": "anims/tall/emotes/fist-pump.umac",
+    "idle": false,
+    "duration": 2.8333333333333335,
+    "tallDuration": 2.8333333333333335,
+    "source": "anm_min_eve_type00_gatts03_loop",
+    "tallSource": "anm_eve_type00_gatts03_loop",
+    "expression": "Fired Up",
+    "loop": [
+      0.6666666666666666,
+      2.3333333333333335
+    ],
+    "tallLoop": [
+      0.6666666666666666,
+      2.3333333333333335
+    ]
+  },
+  {
+    "id": "happy",
+    "name": "Happy",
+    "file": "anims/emotes/happy.umac",
+    "tallFile": "anims/tall/emotes/happy.umac",
+    "idle": false,
+    "duration": 4.033333333333333,
+    "tallDuration": 4.033333333333333,
+    "source": "anm_min_eve_type00_happy03_loop",
+    "tallSource": "anm_eve_type00_happy03_loop",
+    "expression": "Happy",
+    "loop": [
+      0.8666666666666667,
+      3.533333333333333
+    ],
+    "tallLoop": [
+      0.8666666666666667,
+      3.533333333333333
+    ]
+  },
+  {
+    "id": "laugh",
+    "name": "Laugh",
+    "file": "anims/emotes/laugh.umac",
+    "tallFile": "anims/tall/emotes/laugh.umac",
+    "idle": false,
+    "duration": 4.166666666666667,
+    "tallDuration": 4.166666666666667,
+    "source": "anm_min_eve_type00_laugh02_loop",
+    "tallSource": "anm_eve_type00_laugh02_loop",
+    "expression": "Beam",
+    "loop": [
+      1.5333333333333334,
+      3.6666666666666665
+    ],
+    "tallLoop": [
+      1.5333333333333334,
+      3.6666666666666665
+    ]
+  },
+  {
+    "id": "surprised",
+    "name": "Surprised",
+    "file": "anims/emotes/surprised.umac",
+    "tallFile": "anims/tall/emotes/surprised.umac",
+    "idle": false,
+    "duration": 2.1666666666666665,
+    "tallDuration": 2.466666666666667,
+    "source": "anm_min_eve_type00_surprise01_loop",
+    "tallSource": "anm_eve_type00_surprise01_loop",
+    "expression": "Shocked",
+    "loop": [
+      0.3333333333333333,
+      1.6666666666666667
+    ],
+    "tallLoop": [
+      0.7333333333333333,
+      2.066666666666667
+    ]
+  },
+  {
+    "id": "idea",
+    "name": "Lightbulb Moment",
+    "file": "anims/emotes/idea.umac",
+    "tallFile": "anims/tall/emotes/idea.umac",
+    "idle": false,
+    "duration": 2.966666666666667,
+    "tallDuration": 3.1666666666666665,
+    "source": "anm_min_eve_type00_idea01_loop",
+    "tallSource": "anm_eve_type00_idea01_loop",
+    "expression": "Starry-Eyed",
+    "loop": [
+      0.8,
+      2.466666666666667
+    ],
+    "tallLoop": [
+      1.0,
+      2.6666666666666665
+    ]
+  },
+  {
+    "id": "peace-sign",
+    "name": "Peace Sign",
+    "file": "anims/emotes/peace-sign.umac",
+    "tallFile": "anims/tall/emotes/peace-sign.umac",
+    "idle": false,
+    "duration": 3.0,
+    "tallDuration": 3.3333333333333335,
+    "source": "anm_min_eve_type00_peace02_loop",
+    "tallSource": "anm_eve_type00_peace02_loop",
+    "expression": "Wink",
+    "loop": [
+      0.6666666666666666,
+      2.3333333333333335
+    ],
+    "tallLoop": [
+      1.0,
+      2.6666666666666665
+    ]
+  },
+  {
+    "id": "arms-crossed",
+    "name": "Cross Arms",
+    "file": "anims/emotes/arms-crossed.umac",
+    "tallFile": "anims/tall/emotes/arms-crossed.umac",
+    "idle": false,
+    "duration": 3.6666666666666665,
+    "tallDuration": 3.6666666666666665,
+    "source": "anm_min_eve_type00_udekumi02_loop",
+    "tallSource": "anm_eve_type00_udekumi02_loop",
+    "expression": "Cool",
+    "loop": [
+      1.5,
+      3.1666666666666665
+    ],
+    "tallLoop": [
+      1.5,
+      3.1666666666666665
+    ]
+  },
+  {
+    "id": "bashful",
+    "name": "Bashful",
+    "file": "anims/emotes/bashful.umac",
+    "tallFile": "anims/tall/emotes/bashful.umac",
+    "idle": false,
+    "duration": 2.2333333333333334,
+    "tallDuration": 3.066666666666667,
+    "source": "anm_min_eve_type00_shy01_loop",
+    "tallSource": "anm_eve_type00_shy01_loop",
+    "expression": "Flustered",
+    "loop": [
+      0.4,
+      1.7333333333333334
+    ],
+    "tallLoop": [
+      1.3333333333333333,
+      2.6666666666666665
+    ]
+  },
+  {
+    "id": "hands-on-hips",
+    "name": "Hands on Hips",
+    "file": "anims/emotes/hands-on-hips.umac",
+    "tallFile": "anims/tall/emotes/hands-on-hips.umac",
+    "idle": false,
+    "duration": 2.9,
+    "tallDuration": 3.566666666666667,
+    "source": "anm_min_eve_type00_koshiate01_loop",
+    "tallSource": "anm_eve_type00_koshiate01_loop",
+    "expression": "Confident",
+    "loop": [
+      0.7333333333333333,
+      2.4
+    ],
+    "tallLoop": [
+      1.4,
+      3.066666666666667
+    ]
+  },
+  {
+    "id": "exasperated",
+    "name": "Exasperated",
+    "file": "anims/emotes/exasperated.umac",
+    "tallFile": "anims/tall/emotes/exasperated.umac",
+    "idle": false,
+    "duration": 2.6666666666666665,
+    "tallDuration": 2.8666666666666667,
+    "source": "anm_min_eve_type00_akire02_loop",
+    "tallSource": "anm_eve_type00_akire02_loop",
+    "expression": "Annoyed",
+    "loop": [
+      0.5,
+      2.1666666666666665
+    ],
+    "tallLoop": [
+      0.7,
+      2.3666666666666667
+    ]
+  },
+  {
+    "id": "tired",
+    "name": "Tired",
+    "file": "anims/emotes/tired.umac",
+    "tallFile": "anims/tall/emotes/tired.umac",
+    "idle": false,
+    "duration": 3.0,
+    "tallDuration": 3.1666666666666665,
+    "source": "anm_min_eve_type00_tired01_loop",
+    "tallSource": "anm_eve_type00_tired01_loop",
+    "expression": "Sleepy",
+    "loop": [
+      0.8333333333333334,
+      2.5
+    ],
+    "tallLoop": [
+      1.1666666666666667,
+      2.6666666666666665
+    ]
+  },
+  {
+    "id": "cheer-jump",
+    "name": "Cheer (Jumping)",
+    "folder": "Cheers",
+    "file": "anims/emotes/cheer-jump.umac",
+    "tallFile": "anims/tall/emotes/cheer-jump.umac",
+    "idle": false,
+    "duration": 4.0,
+    "tallDuration": 4.0,
+    "source": "anm_min_mde_type00_02_04_1098",
+    "tallSource": "anm_min_mde_type00_02_04_1098 (retargeted)",
+    "expression": null,
+    "loop": [
+      0.0,
+      4.0
+    ],
+    "tallLoop": [
+      0.0,
+      4.0
+    ],
+    "mode": true
+  },
+  {
+    "id": "cheer-wave",
+    "name": "Cheer (Waving)",
+    "folder": "Cheers",
+    "file": "anims/emotes/cheer-wave.umac",
+    "tallFile": "anims/tall/emotes/cheer-wave.umac",
+    "idle": false,
+    "duration": 4.0,
+    "tallDuration": 4.0,
+    "source": "anm_min_mde_type00_02_04_1099",
+    "tallSource": "anm_min_mde_type00_02_04_1099 (retargeted)",
+    "expression": null,
+    "loop": [
+      0.0,
+      4.0
+    ],
+    "tallLoop": [
+      0.0,
+      4.0
+    ],
+    "mode": true
+  },
+  {
+    "id": "cheer-excited",
+    "name": "Cheer (Excited)",
+    "folder": "Cheers",
+    "file": "anims/emotes/cheer-excited.umac",
+    "tallFile": "anims/tall/emotes/cheer-excited.umac",
+    "idle": false,
+    "duration": 8.0,
+    "tallDuration": 8.0,
+    "source": "anm_min_mde_type00_02_05_1006",
+    "tallSource": "anm_min_mde_type00_02_05_1006 (retargeted)",
+    "expression": null,
+    "loop": [
+      0.0,
+      8.0
+    ],
+    "tallLoop": [
+      0.0,
+      8.0
+    ],
+    "mode": true
+  },
+  {
+    "id": "cheer-fists",
+    "name": "Cheer (Fists)",
+    "folder": "Cheers",
+    "file": "anims/emotes/cheer-fists.umac",
+    "tallFile": "anims/tall/emotes/cheer-fists.umac",
+    "idle": false,
+    "duration": 4.0,
+    "tallDuration": 4.0,
+    "source": "anm_min_mde_type00_02_05_1046",
+    "tallSource": "anm_min_mde_type00_02_05_1046 (retargeted)",
+    "expression": null,
+    "loop": [
+      0.0,
+      4.0
+    ],
+    "tallLoop": [
+      0.0,
+      4.0
+    ],
+    "mode": true
+  },
+  {
+    "id": "party-spin",
+    "name": "Party Hype (Spin)",
+    "folder": "Cheers",
+    "file": "anims/emotes/party-spin.umac",
+    "tallFile": "anims/tall/emotes/party-spin.umac",
+    "idle": false,
+    "duration": 16.666666666666668,
+    "tallDuration": 16.666666666666668,
+    "source": "anm_min_mde_type00_03_01_1064",
+    "tallSource": "anm_min_mde_type00_03_01_1064 (retargeted)",
+    "expression": null,
+    "loop": [
+      0.0,
+      16.666666666666668
+    ],
+    "tallLoop": [
+      0.0,
+      16.666666666666668
+    ],
+    "mode": true
+  },
+  {
+    "id": "party-pump",
+    "name": "Party Hype (Pump)",
+    "folder": "Cheers",
+    "file": "anims/emotes/party-pump.umac",
+    "tallFile": "anims/tall/emotes/party-pump.umac",
+    "idle": false,
+    "duration": 16.666666666666668,
+    "tallDuration": 16.666666666666668,
+    "source": "anm_min_mde_type00_03_01_1065",
+    "tallSource": "anm_min_mde_type00_03_01_1065 (retargeted)",
+    "expression": null,
+    "loop": [
+      0.0,
+      16.666666666666668
+    ],
+    "tallLoop": [
+      0.0,
+      16.666666666666668
+    ],
+    "mode": true
+  },
+  {
+    "id": "party-point",
+    "name": "Party Hype (Point)",
+    "folder": "Cheers",
+    "file": "anims/emotes/party-point.umac",
+    "tallFile": "anims/tall/emotes/party-point.umac",
+    "idle": false,
+    "duration": 16.666666666666668,
+    "tallDuration": 16.666666666666668,
+    "source": "anm_min_mde_type00_03_01_1094",
+    "tallSource": "anm_min_mde_type00_03_01_1094 (retargeted)",
+    "expression": null,
+    "loop": [
+      0.0,
+      16.666666666666668
+    ],
+    "tallLoop": [
+      0.0,
+      16.666666666666668
+    ],
+    "mode": true
+  },
+  {
+    "id": "giggle",
+    "name": "Giggle",
+    "folder": "Moods",
+    "file": "anims/emotes/giggle.umac",
+    "tallFile": "anims/tall/emotes/giggle.umac",
+    "idle": false,
+    "duration": 16.666666666666668,
+    "tallDuration": 16.666666666666668,
+    "source": "anm_min_mde_type00_03_01_1092",
+    "tallSource": "anm_min_mde_type00_03_01_1092 (retargeted)",
+    "expression": null,
+    "loop": [
+      0.0,
+      16.666666666666668
+    ],
+    "tallLoop": [
+      0.0,
+      16.666666666666668
+    ],
+    "mode": true
+  },
+  {
+    "id": "chat-story",
+    "name": "Party Dance 1",
+    "folder": "Party Dances",
+    "file": "anims/emotes/chat-story.umac",
+    "tallFile": "anims/tall/emotes/chat-story.umac",
+    "idle": false,
+    "duration": 29.133333333333333,
+    "tallDuration": 29.133333333333333,
+    "source": "anm_min_mde_type00_04_04_1038",
+    "tallSource": "anm_min_mde_type00_04_04_1038 (retargeted)",
+    "expression": null,
+    "loop": [
+      0.0,
+      29.133333333333333
+    ],
+    "tallLoop": [
+      0.0,
+      29.133333333333333
+    ],
+    "mode": true
+  },
+  {
+    "id": "chat-calm",
+    "name": "Party Dance 2",
+    "folder": "Party Dances",
+    "file": "anims/emotes/chat-calm.umac",
+    "tallFile": "anims/tall/emotes/chat-calm.umac",
+    "idle": false,
+    "duration": 29.133333333333333,
+    "tallDuration": 29.133333333333333,
+    "source": "anm_min_mde_type00_04_04_1097",
+    "tallSource": "anm_min_mde_type00_04_04_1097 (retargeted)",
+    "expression": null,
+    "loop": [
+      0.0,
+      29.133333333333333
+    ],
+    "tallLoop": [
+      0.0,
+      29.133333333333333
+    ],
+    "mode": true
+  },
+  {
+    "id": "chat-animated",
+    "name": "Party Dance 3",
+    "folder": "Party Dances",
+    "file": "anims/emotes/chat-animated.umac",
+    "tallFile": "anims/tall/emotes/chat-animated.umac",
+    "idle": false,
+    "duration": 29.133333333333333,
+    "tallDuration": 29.133333333333333,
+    "source": "anm_min_mde_type00_04_04_1113",
+    "tallSource": "anm_min_mde_type00_04_04_1113 (retargeted)",
+    "expression": null,
+    "loop": [
+      0.0,
+      29.133333333333333
+    ],
+    "tallLoop": [
+      0.0,
+      29.133333333333333
+    ],
+    "mode": true
+  },
+  {
+    "id": "chat-cheerful",
+    "name": "Party Dance 4",
+    "folder": "Party Dances",
+    "file": "anims/emotes/chat-cheerful.umac",
+    "tallFile": "anims/tall/emotes/chat-cheerful.umac",
+    "idle": false,
+    "duration": 29.133333333333333,
+    "tallDuration": 29.133333333333333,
+    "source": "anm_min_mde_type00_04_04_1132",
+    "tallSource": "anm_min_mde_type00_04_04_1132 (retargeted)",
+    "expression": null,
+    "loop": [
+      0.0,
+      29.133333333333333
+    ],
+    "tallLoop": [
+      0.0,
+      29.133333333333333
+    ],
+    "mode": true
+  },
+  {
+    "id": "lobby-think",
+    "name": "Crouching",
+    "folder": "Lobby",
+    "file": "anims/emotes/lobby-think.umac",
+    "tallFile": "anims/tall/emotes/lobby-think.umac",
+    "idle": false,
+    "duration": 9.9,
+    "tallDuration": 9.9,
+    "source": "anm_min_set_type00_001_0101_s/_loop/_e",
+    "tallSource": "anm_min_set_type00_001_0101_s/_loop/_e (retargeted)",
+    "expression": null,
+    "loop": [
+      0.7,
+      9.2
+    ],
+    "tallLoop": [
+      0.7,
+      9.2
+    ],
+    "mode": true
+  },
+  {
+    "id": "lobby-explain",
+    "name": "Explaining",
+    "folder": "Lobby",
+    "file": "anims/emotes/lobby-explain.umac",
+    "tallFile": "anims/tall/emotes/lobby-explain.umac",
+    "idle": false,
+    "duration": 16.1,
+    "tallDuration": 16.1,
+    "source": "anm_min_set_type00_001_0201_s/_loop/_e",
+    "tallSource": "anm_min_set_type00_001_0201_s/_loop/_e (retargeted)",
+    "expression": null,
+    "loop": [
+      3.533333333333333,
+      13.533333333333333
+    ],
+    "tallLoop": [
+      3.533333333333333,
+      13.533333333333333
+    ],
+    "mode": true
+  },
+  {
+    "id": "lobby-eager",
+    "name": "Hands Clasped",
+    "folder": "Lobby",
+    "file": "anims/emotes/lobby-eager.umac",
+    "tallFile": "anims/tall/emotes/lobby-eager.umac",
+    "idle": false,
+    "duration": 9.9,
+    "tallDuration": 9.9,
+    "source": "anm_min_set_type00_001_0202_s/_loop/_e",
+    "tallSource": "anm_min_set_type00_001_0202_s/_loop/_e (retargeted)",
+    "expression": null,
+    "loop": [
+      0.7,
+      9.2
+    ],
+    "tallLoop": [
+      0.7,
+      9.2
+    ],
+    "mode": true
+  },
+  {
+    "id": "lobby-look",
+    "name": "Leaning In",
+    "folder": "Lobby",
+    "file": "anims/emotes/lobby-look.umac",
+    "tallFile": "anims/tall/emotes/lobby-look.umac",
+    "idle": false,
+    "duration": 4.4,
+    "tallDuration": 4.4,
+    "source": "anm_min_set_type00_001_0301_s/_loop/_e",
+    "tallSource": "anm_min_set_type00_001_0301_s/_loop/_e (retargeted)",
+    "expression": null,
+    "loop": [
+      0.5333333333333333,
+      3.8666666666666667
+    ],
+    "tallLoop": [
+      0.5333333333333333,
+      3.8666666666666667
+    ],
+    "mode": true
+  },
+  {
+    "id": "lobby-shy",
+    "name": "Shy",
+    "folder": "Lobby",
+    "file": "anims/emotes/lobby-shy.umac",
+    "tallFile": "anims/tall/emotes/lobby-shy.umac",
+    "idle": false,
+    "duration": 4.566666666666666,
+    "tallDuration": 4.566666666666666,
+    "source": "anm_min_set_type00_001_0302_s/_loop/_e",
+    "tallSource": "anm_min_set_type00_001_0302_s/_loop/_e (retargeted)",
+    "expression": null,
+    "loop": [
+      0.36666666666666664,
+      4.2
+    ],
+    "tallLoop": [
+      0.36666666666666664,
+      4.2
+    ],
+    "mode": true
+  },
+  {
+    "id": "lobby-hips",
+    "name": "Proud Pose",
+    "folder": "Lobby",
+    "file": "anims/emotes/lobby-hips.umac",
+    "tallFile": "anims/tall/emotes/lobby-hips.umac",
+    "idle": false,
+    "duration": 1.9,
+    "tallDuration": 1.9,
+    "source": "anm_min_set_type00_001_0401_s/_loop/_e",
+    "tallSource": "anm_min_set_type00_001_0401_s/_loop/_e (retargeted)",
+    "expression": null,
+    "loop": [
+      0.5,
+      1.3666666666666667
+    ],
+    "tallLoop": [
+      0.5,
+      1.3666666666666667
+    ],
+    "mode": true
+  },
+  {
+    "id": "lobby-shrug",
+    "name": "Shrug",
+    "folder": "Lobby",
+    "file": "anims/emotes/lobby-shrug.umac",
+    "tallFile": "anims/tall/emotes/lobby-shrug.umac",
+    "idle": false,
+    "duration": 3.9,
+    "tallDuration": 3.9,
+    "source": "anm_min_set_type00_001_0402_s/_loop/_e",
+    "tallSource": "anm_min_set_type00_001_0402_s/_loop/_e (retargeted)",
+    "expression": null,
+    "loop": [
+      0.43333333333333335,
+      3.1
+    ],
+    "tallLoop": [
+      0.43333333333333335,
+      3.1
+    ],
+    "mode": true
+  }
+]

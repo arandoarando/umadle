@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · Umadle</title>
+<meta name="description" content="What Umadle keeps about you, where it's kept, and how to remove it.">
+<link rel="canonical" href="https://umadle.me/privacy.html">
+<script>
+// Only umadle.me is for search engines: the test site and local copies ask not to be indexed.
+if (!/(^|\.)umadle\.me$/.test(location.hostname)) document.head.append(Object.assign(document.createElement("meta"), { name: "robots", content: "noindex" }));
+</script>
+<link rel="icon" href="icons/favicon-64.png" type="image/png" sizes="64x64">
+<script>
+// The site's theme, as last chosen there.
+document.documentElement.dataset.theme = "light";
+try { document.documentElement.dataset.theme = localStorage.getItem("uma-theme") ?? "light"; } catch {}
+</script>
+<style>
+  :root { --bg: #fff; --text: #333; --soft: #555; --label: #666; --track: #ddd; --strong: #b8336f; --tint: #fff0f6; color-scheme: light; }
+  :root[data-theme="dark"] { --bg: #1c1a21; --text: #e6e2ea; --soft: #cfc9d6; --label: #bdb6c6; --track: #4a4553; --strong: #ff8cc0;
+                             --tint: #2c2833; color-scheme: dark; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, sans-serif; }
+  main { box-sizing: border-box; max-width: 680px; margin: 0 auto; padding: 32px 16px 64px; }
+  .back { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--strong); text-decoration: none; }
+  .back:hover { text-decoration: underline; }
+  h1 { margin: 20px 0 4px; font-size: 28px; line-height: 1.2; color: #e0559a; }
+  .date { margin: 0 0 24px; font-size: 14px; color: var(--label); }
+  h2 { margin: 36px 0 8px; font-size: 18px; color: var(--strong); }
+  p, ul { margin: 0 0 12px; }
+  ul { padding-left: 22px; }
+  li + li { margin-top: 4px; }
+  a { color: var(--strong); }
+  code { font-size: 14px; padding: 1px 5px; border-radius: 5px; background: var(--tint); overflow-wrap: anywhere; }
+  .summary { padding: 14px 18px; border-radius: 14px; background: var(--tint); }
+  .summary p:last-child { margin: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 12px; font-size: 14px; }
+  th, td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--track); text-align: left; vertical-align: top; }
+  th { color: var(--label); font-weight: 600; }
+  td:first-child { white-space: nowrap; }
+  body { background: linear-gradient(var(--tint), transparent 340px), color-mix(in srgb,var(--bg) 95%,#af8cce); }
+  main { background: var(--bg); padding-inline: clamp(18px,4vw,34px); border-radius: 24px; }
+  .back { padding: 7px 14px; border-radius: 999px; background: var(--tint); }
+  h1 { color: var(--strong); }
+  h2 { padding-top: 18px; margin-top: 24px; border-top: 1px solid var(--track); }
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">← Back to Umadle</a>
+<h1>Privacy policy</h1>
+<p class="date">Last updated 23 December 2026<br>Updated to include what the visitor count covers.</p>
+
+<div class="summary">
+  <p>Umadle has no ads and no tracking cookies. Your rolls, stats and settings stay in your own browser. Signing in with Discord is optional: only if you do, your roll history, saved name, friends list and friend reactions are kept on our server so they sync across your devices. Otherwise the only things that reach the server are your daily roll and saved name (for today's rarest and most cursed rolls), which badges you've earned (for how rare each badge is), an anonymous daily visitor count, a short preview video for daily rolls you might share, any song or feature suggestions you choose to send, and the standard logs every web host keeps.</p>
+</div>
+
+<h2>Kept in your browser</h2>
+<p>Umadle saves these in your browser's local storage. They're not sent to us unless you sign in with Discord (below), and anyone using the same browser profile can see them.</p>
+<table>
+  <tr><th>What</th><th>Why</th></tr>
+  <tr><td>Today's roll</td><td>So refreshing the page shows the same uma, outfit, dance and song until the next reset.</td></tr>
+  <tr><td>Roll history</td><td>Every daily roll you've had, with its score, used for your streak and stats. It also holds a random ID for the history, which isn't linked to you.</td></tr>
+  <tr><td>Your name</td><td>Only if you type one into the account panel. It's added to links you share, and shown if your roll places on today's board (see below).</td></tr>
+  <tr><td>Settings</td><td>Theme, language (detected from your browser unless you pick one), reduced motion, volume, mute, stage options, favourites (umas, dances, songs and stages), seen reel fakeouts, optional daily reminder preferences, photo watermark and video download preferences, a temporary pending friend invite code while signing in, and a few remembered choices such as whether you've seen a hint or recap.</td></tr>
+</table>
+<p>If you turn on optional daily streak reminders, notifications are scheduled locally by your browser — no push server or device token is used. To support offline fallback, Umadle's service worker also caches its offline page and app icon in your browser.</p>
+<p>To clear your roll history and saved name (and sign out, if you're signed in), use <b>Delete history on this device</b> in the account panel. To remove today's roll and all settings as well, clear this site's data in your browser settings. If you clear site data, your history is gone unless you've downloaded a backup first or synced it with Discord.</p>
+<p>Backups (the download file or the copy code) are made by your browser and given to you. We never see them.</p>
+
+<h2>Links you share</h2>
+<p>A daily share link holds the roll (uma, outfit, dance and song) and, if you've saved a name, that name. A Free mode share link also holds your chosen stage, lighting and effects options, and any duet layout. Anyone who has the link can see what's in it. Chat apps such as Discord fetch the link to build its preview, and so does our server, to fill in the preview's title, picture and score. We don't store the link or your name. The preview picture shows only the outfit, and it's kept on the server so it loads quickly the next time.</p>
+<p>On umadle.me, when you roll a daily roll (or reopen today's roll), your browser queues that roll for a short preview video (the uma dancing to the song, up to 30 seconds) so it's ready if you share the link. A separate render server we run films queued rolls and uploads the video to umadle.me — it receives only the roll itself (uma, outfit, dance, song and colours), never your IP address, account or name. If that video isn't ready when you press Share, your browser films and uploads it instead. The video shows only the uma, outfit, dance and song, not your name, and anyone who has the link can watch it. Videos are kept until the space set aside for them fills up, when the oldest are removed and their links go back to the picture.</p>
+<p>To stop anyone queueing or uploading too many videos, the server keeps short logs of recent queue requests and uploads: the time of each, and a scrambled code made from your IP address and a secret random value (a hash), as for the visitor count below. Your IP address isn't stored. Entries more than 24 hours old are cleared out the next time anyone queues or uploads a video, and these logs are only used for rate limiting.</p>
+
+<h2>Today's rarest &amp; most cursed rolls</h2>
+<p>The Friends tab shows each day's top 3 rarest rolls (podium) and most cursed roll from everyone who's played — plus the past 7 days' summaries — with the name of whoever rolled them if they've saved one. Anyone can see them. To make it fair, on umadle.me the server picks your daily roll (uma, outfit, dance, song and colours) when you press Roll, so it knows the roll is real. Your browser then sends that roll and your saved name, if you have one, once it's scored, and again if you change your name. If you're signed in with Discord, your synced roll is used instead. If the server can't be reached, your browser picks the roll itself: you can still play it and it's kept in your history, but it isn't ranked.</p>
+<p>The server keeps each day's rolls, and the rolls it picked, for 14 days, then deletes them (and caches the past 7 days' summary once per UTC day). Each roll is kept with a scrambled code made from your history's random ID, so the same roll isn't counted twice. Rolls from people who aren't signed in also get a scrambled code made from their IP address and a secret random value (a hash), which only limits how many rolls one address can get and send in a day. Your IP address isn't stored. Only each day's top 3 rarest and most cursed rolls and their saved names are ever shown.</p>
+
+<h2>Badge rarity</h2>
+<p>Each badge shows how many players have unlocked it. Once you've played 7 daily rolls, your browser sends the server the list of badges you've earned and how many days you've played, and again whenever that changes. It's kept with a scrambled code made from your history's random ID (or with your synced history, if you're signed in with Discord), never with your name. Once a day the server counts how many of these lists have each badge, and only those totals are ever shown. A list that hasn't been sent again for 90 days is deleted, and <b>Delete synced copy</b> deletes a signed-in player's.</p>
+
+<h2>Friends</h2>
+<p>If you're signed in with Discord, you get a friend code. Anyone you give it (or its invite link) to can add you, and then you're friends both ways. An invite link's preview in chat apps shows your saved name, so whoever it's sent to can see who it's from. Friends see your saved name, today's roll and score, your current and best streak, how many days you've played, your all-time best score, your 7-day / monthly / all-time averages and totals, your badge and collection counts, and when you last rolled. They don't see your full day-by-day history or anything from Discord.</p>
+<p>Friends can also react to each other's daily roll with an emoji. You see which friend left each reaction on your roll, and other friends see the reaction counts on a friend's roll. Reactions are stored on our server for 14 days, then deleted. The server keeps your friend code and friends list with your synced history. <b>New code</b> stops your old code working, removing a friend removes you from their list too, and <b>Delete synced copy</b> removes you from every friend's list and clears your reactions.</p>
+
+<h2>Suggestions (songs &amp; features)</h2>
+<p>On umadle.me, the Suggestions panel lets you suggest a YouTube or Spotify song link, upvote songs other players have requested, or send a feature idea (a category, short title and optional description). Submitted songs — their title, artist or channel name, YouTube or Spotify link, and vote count — appear on the public requested-songs list so other players can vote on them, and recently added songs are listed there too. Other players never see who suggested or voted for a song. Feature requests are private to the developer and are never shown to other players.</p>
+<p>A bug report also carries technical details gathered automatically, so the problem can be found and fixed: the site's version and mode, a link that recreates the scene on screen, recent error messages and failed downloads, your browser, device and graphics card, screen size, frame rate and audio output details, a note of your last video export, and the site's display and sound settings. It doesn't include your saved name, roll history or account.</p>
+<p>When you paste or submit a song link, our server asks YouTube or Spotify's public oEmbed service for the track's title and author name and caches that metadata on the server. Your browser doesn't contact YouTube or Spotify unless you click a song link in the list.</p>
+<p>To give everyone one vote per song and enforce daily and per-minute rate limits (up to 5 feature requests and 20 song votes per UTC day), the server stores a scrambled code made with a secret value (a hash) rather than your name or IP address. If you're signed in with Discord, that code is made from your Discord user ID so your votes stay in step across devices. If you're not signed in, opening the Suggestions panel sets a small cookie, <code>uma_sg</code> (a random code lasting up to 400 days), which remembers your song votes and, together with a scrambled code made from your IP address (shortened to its <code>/64</code> prefix for IPv6), enforces the same limits. Your IP address isn't stored, and daily quota and per-minute rate-limit counters are cleared automatically once their day or minute has passed.</p>
+<p>Song suggestions, vote counts and feature requests are kept on our server so we can review and track them. They aren't linked to your saved name, and you can remove any song upvote yourself at any time. If you'd like a feature request you sent removed, email us.</p>
+
+<h2>Your own music in Free mode</h2>
+<p>Free mode can play an audio file from your device. The file is read and played by your browser alone: it's never uploaded, and its name and sound aren't put in share links, preview videos or anything else sent to us. An MP4 you save with it is made in your browser and saved straight to your device.</p>
+<p>You can also paste a YouTube link there. Only then does the page load YouTube's player, using its privacy-enhanced embed (<code>youtube-nocookie.com</code>), straight from Google: the video plays from YouTube, which sees your IP address and the video you watch as it would on its own site, and <a href="https://policies.google.com/privacy">Google's privacy policy</a> applies. Umadle doesn't send the link to its server, and the video isn't put in share links or preview videos, which use an Umadle song instead.</p>
+
+<h2>Visitor count</h2>
+<p>On umadle.me, your browser sends one request a day to count unique visitors. To tell visitors apart without cookies, the server combines your IP address and browser name with a secret random value and keeps only a short scrambled code made from them (a hash). Your IP address isn't stored, and the code can't be turned back into it. Codes are kept by day indefinitely so unique visitor counts work across time, and are only used to count visitors. They aren't linked to your rolls, your name or anything else. Because the same IP address and browser give the same code, the count could tell that one visitor came back on another day, but not who they are.</p>
+<p>We also count, at most once a day each, how many visitors open Free mode or a shared link, copy a share link, save a video or photo, stay for five minutes or use the installed app, which site they came from, whether they use a phone, tablet or computer, and their browser's language. These are kept as daily totals. To count each visitor once, the server remembers which of them your code did that day, and deletes that soon after the day ends.</p>
+
+<h2>Server logs &amp; backups</h2>
+<p>umadle.me is hosted by IONOS. Like any web host, their servers record standard request logs: IP address, time, the page or file requested, and your browser name. IONOS keeps these for a limited time for security and troubleshooting. We don't use them to identify visitors.</p>
+<p>For disaster recovery, we also take a nightly backup of the server's account data folder (excluding active sign-in sessions and app secrets) to a private backup server we control. Backups older than 30 days are automatically deleted (while keeping at least the newest 7 copies). When you delete your synced data, it is removed from the live server straight away and ages out of backups within 30 days.</p>
+
+<h2>Other services</h2>
+<p>The site loads nothing from other companies: no ads, analytics or fonts, and no embedded players unless you paste a YouTube link in Free mode (above). Its code, models and music all come from umadle.me itself. If you visit the test mirror on arando.uk, it fetches the public daily badge rarity totals from umadle.me. Clicking an optional outbound link (such as a song's page on Last.fm, YouTube or Spotify) or signing in with Discord takes you to that company's site, where their own privacy policy applies (including Discord's <a href="https://discord.com/privacy">privacy policy</a>).</p>
+
+<h2>Discord sign-in</h2>
+<p>Signing in with Discord is optional, and the site works the same without it. It's only there to keep your history in step across your devices and to use Friends.</p>
+<ul>
+  <li><b>What we get from Discord:</b> we ask only for the <i>identify</i> permission, which gives your Discord user ID, username, display name and avatar. We can't see your email, servers, friends or messages. We use the user ID to find your history, and your display name (or username, if you haven't set a display name) to show who's signed in. The access token Discord gives us is used once and revoked straight away.</li>
+  <li><b>What we store on our server:</b> a scrambled code made from your Discord user ID (so the same history is found on any device you sign in on), your roll history (the same entries kept in your browser: the day, the roll, any reroll tokens spent, and its score), the name you've saved on Umadle, your friend code and friends list, and when it last synced. Your Discord display name (or username fallback) is kept with each signed-in browser's session — and cached in your browser while signed in — so the account panel can show who's signed in, and is deleted when that browser signs out. We don't store your Discord avatar or any Discord tokens.</li>
+  <li><b>The sign-in cookies:</b> signing in sets <code>uma_session</code>, a random code that only means something to our server, so this browser stays signed in. It lasts up to 400 days or until you sign out. While you're on Discord's page, a second cookie, <code>uma_oauth</code>, checks that the sign-in you come back with is the one you started. It's removed as soon as you're back, or after 10 minutes.</li>
+  <li><b>What it's for &amp; how long it's kept:</b> keeping your history and name in step across your devices, today's board, badge rarity and friends (all above). It isn't sold, shared with advertisers, used for ads, or used to train AI. Your synced history is kept until you delete it with <b>Delete synced copy</b> or ask us to remove it.</li>
+  <li><b>Removing it:</b> <b>Delete synced copy</b> in the account panel removes your history, name, friend code, friends list, badge report, recent board entries and reactions from our server, and signs you out everywhere (any prior nightly backup copy rotates out within 30 days). <b>Sign out</b> just stops this browser syncing. You can also remove Umadle under <i>Authorized Apps</i> in Discord's settings at any time.</li>
+</ul>
+
+<h2>Children</h2>
+<p>Umadle isn't directed at children under 13 (or the minimum age required to use Discord where you live). We don't ask for real names, email addresses or ages: the name field is optional and only lives in your browser, links you choose to share, daily board highlights if your roll qualifies, your friends' lists and, if you sign in, your synced history. If you're a parent or guardian and think a child has synced data with us, email us and we'll remove it.</p>
+
+<h2>Your rights &amp; legal basis</h2>
+<p>Optional features you choose to use — Discord sign-in and sync, friends, reactions, share previews and suggestions — are provided at your request. Daily roll verification, rate limiting, anonymous visitor counts, server security logs and backups rely on our legitimate interest in running, protecting and keeping the site fair.</p>
+<p>You can export your history at any time using the backup download in the account panel, or delete your local or synced data yourself. You can also email us to ask what's held about you, correct it, object to processing, or have it deleted. If you live in the UK or EEA, you also have the right to raise a concern with your local data protection authority.</p>
+
+<h2>Changes</h2>
+<p>If what Umadle keeps changes, this page will be updated first, along with the date at the top.</p>
+
+<h2>Contact</h2>
+<p>Umadle is run as an independent hobby project by Arando. Questions about this policy, or requests to see or delete anything held about you: <a href="mailto:arandovevo@proton.me">arandovevo@proton.me</a></p>
+</main>
+<script>
+// "Back to Umadle" (and "Report a bug") go back to the mode this tab came from: Free mode or a
+// shared roll, not always Daily. Remembered for the tab, so hopping between these pages keeps it.
+try {
+  const home = new URL("./", location.href).pathname, ref = document.referrer && new URL(document.referrer);
+  if (ref && ref.origin === location.origin && (ref.pathname === home || ref.pathname === home + "index.html")) {
+    const q = new URLSearchParams(ref.search), keep = new URLSearchParams();
+    if (q.has("free")) keep.set("free", "");
+    else if (q.has("s")) keep.set("s", q.get("s"));
+    sessionStorage.setItem("uma-back", keep.toString().replace(/=(?=&|$)/g, ""));
+  }
+  const back = sessionStorage.getItem("uma-back");
+  if (back) for (const a of document.querySelectorAll('a[href="./"], a[href^="./?report="]')) {
+    const extra = a.getAttribute("href").slice(3);
+    a.href = "./?" + back + (extra ? "&" + extra : "");
+  }
+} catch {}
+</script>
+</body>
+</html>

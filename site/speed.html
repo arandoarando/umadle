@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dance speed limits</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; color: #222; font: 14px system-ui, sans-serif; overflow: hidden; }
+  body { display: grid; grid-template-columns: minmax(150px, 220px) 1fr minmax(240px, 340px); }
+  #list { overflow-y: auto; border-right: 1px solid #eee; padding: 10px 0; }
+  #filter { margin: 0 10px 8px; width: calc(100% - 20px); box-sizing: border-box; padding: 6px 8px; font: inherit; }
+  #list button { display: flex; gap: 6px; justify-content: space-between; width: 100%; padding: 7px 14px; border: 0; background: none;
+                 font: inherit; text-align: left; cursor: pointer; color: #444; }
+  #list button:hover { background: #f5f5f5; }
+  #list button.on { background: #eef3ff; color: #000; font-weight: 600; }
+  #list .mark { color: #2a9d5c; font-size: 12px; white-space: nowrap; }
+  #view { position: relative; min-width: 0; overflow: hidden; }
+  #view canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  #ui { position: absolute; z-index: 1; top: 10px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+  #ui select { max-width: 100%; }
+  #ui label { white-space: nowrap; }
+  #side { border-left: 1px solid #eee; padding: 16px; overflow-y: auto; }
+  h1 { font-size: 18px; margin: 0 0 4px; overflow-wrap: anywhere; }
+  .muted { color: #888; }
+  #song { margin: 14px 0; padding: 10px 12px; background: #f7f7f7; border-radius: 8px; line-height: 1.5; }
+  #song b { overflow-wrap: anywhere; }
+  #state { font-weight: 600; }
+  #state.synced { color: #2a9d5c; } #state.off { color: #c00; }
+  .slider { margin: 12px 0; }
+  .slider label { display: flex; justify-content: space-between; margin-bottom: 4px; }
+  .slider input { width: 100%; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .row button { padding: 7px 12px; font: inherit; cursor: pointer; }
+  #cover { line-height: 1.6; }
+  #status { color: #888; min-height: 1.4em; }
+  audio { width: 100%; margin-top: 6px; }
+  #mode { display: inline-flex; border: 1px solid #ccc; border-radius: 8px; overflow: hidden; background: #fff; }
+  #mode button { padding: 5px 10px; border: 0; border-left: 1px solid #ccc; background: none; font: inherit; cursor: pointer; }
+  #mode button:first-child { border-left: 0; }
+  #mode button.on { background: #3a6ff7; color: #fff; }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+<nav id="list"><input id="filter" placeholder="Search dances"></nav>
+<main id="view">
+  <div id="ui">
+    <select id="model"></select>
+    <label><input type="checkbox" id="tall"> tall (capped at 10%)</label>
+    <span id="mode"><button data-mode="song" class="on">With the song</button><button data-mode="slow">Slowest</button><button data-mode="normal">Own speed</button><button data-mode="fast">Fastest</button></span>
+    <span id="modeInfo" class="muted"></span>
+  </div>
+</main>
+<aside id="side">
+  <h1 id="title"></h1>
+  <div class="muted" id="info"></div>
+  <div id="song">
+    <div><b id="songName"></b></div>
+    <div class="muted" id="songInfo"></div>
+    <div id="state"></div>
+    <audio id="audio" controls></audio>
+    <div class="row">
+      <button id="next">Another song</button>
+      <button id="slowSong">One she slows for</button>
+      <button id="fastSong">One she speeds up for</button>
+    </div>
+  </div>
+  <div class="slider">
+    <label for="slower"><span>Most she slows down</span><b id="slowerOut"></b></label>
+    <input type="range" id="slower" min="0" max="40" step="1">
+  </div>
+  <div class="slider">
+    <label for="faster"><span>Most she speeds up</span><b id="fasterOut"></b></label>
+    <input type="range" id="faster" min="0" max="80" step="1">
+  </div>
+  <div class="row">
+    <button id="save">Save</button>
+    <button id="reset">Back to default (−20% / +50%)</button>
+  </div>
+  <div id="status"></div>
+  <div class="muted" id="cover"></div>
+</aside>
+<script type="module">
+// Dev-only page (not deployed) for setting, per dance, how far beat sync (site/beatsync.js) may slow
+// her down or speed her up to keep time with a song. Each dance plays to a random song, stretched as
+// the site would with the sliders' limits (unsaved changes too). Needs serve.py: Save goes to
+// tools/dance-sync-overrides.json ("slower"/"faster") and reruns tools/dance_sync.mjs.
+import * as THREE from "three";
+import { GLTFLoader } from "./vendor/three/GLTFLoader.js";
+import { OrbitControls } from "./vendor/three/OrbitControls.js";
+import { loadUmac, prepareModel } from "./umac.js";
+
+// Opened as a file, or without serve.py, nothing can load: say so instead of a blank page.
+if (location.protocol === "file:") {
+  document.body.innerHTML = `<p style="grid-column: 1 / -1; padding: 24px; font-size: 16px">Open this through serve.py: run <code>python serve.py</code> in the uma3d folder, then go to <a href="http://localhost:8767/${location.pathname.split("/").pop()}">localhost:8767/${location.pathname.split("/").pop()}</a>.</p>`;
+  throw new Error("needs serve.py");
+}
+const [MODELS, TALL_MODELS, NAMES, SYNC, ANIMS, TALL_ANIMS, TABLE, BEATS, MANIFEST] = await Promise.all(
+  ["models/index.json", "tall/index.json", "anims/names.json", "dance-sync.json", "anims/index.json", "anims/tall/index.json", "score-table.json", "beats.json", "manifest.json"]
+    .map(u => fetch(u, { cache: "no-store" }).then(r => r.json())));
+const TALL_ANIM_SET = new Set(TALL_ANIMS);
+const LOOPS = ANIMS.filter(a => a.endsWith("_loop"));
+const name = id => NAMES[id] ?? `Dance ${LOOPS.indexOf(id) + 1}`;
+const dances = SYNC.dances;
+const danceBpm = Object.fromEntries(TABLE.dances.filter(d => d.bpm).map(d => [d.name, d.bpm]));
+for (const [id, sync] of Object.entries(dances)) if (sync.previewBpm) danceBpm[id] ??= sync.previewBpm;
+// Only dances added in the last week (dance-changelog.json); ?all lists every dance.
+const NEW_SINCE = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+const NEW_DANCES = new Set(Object.entries(await fetch("dance-changelog.json", { cache: "no-store" }).then(r => r.json()).catch(() => ({})))
+  .filter(([day]) => day >= NEW_SINCE).flatMap(([, list]) => list));
+const showAll = new URLSearchParams(location.search).has("all");
+const allIds = Object.keys(dances).filter(id => danceBpm[id] && (showAll || NEW_DANCES.has(id))).sort((a, b) => name(a).localeCompare(name(b), "en", { numeric: true, sensitivity: "base" }));
+let ids = allIds;
+const onSite = new Set(MANIFEST.music);
+const songs = Object.keys(TABLE.songs).filter(s => onSite.has(s) && TABLE.songs[s].bpm && !TABLE.songs[s].bpmDoubt && BEATS.songs[s]);
+const mod = (a, n) => ((a % n) + n) % n;
+const DEFAULT = { slower: 0.20, faster: 0.50 };
+const MULTIPLES = [1, 0.5, 2, 0.25, 4]; // as beatsync.js: bounces per song beat
+
+// Same choice as beatsync.js's beatMatch, with these limits.
+function match(dance, song, lim) {
+  if (app.tall) lim = { slower: Math.min(lim.slower, 0.10), faster: Math.min(lim.faster, 0.10) };
+  const fits = MULTIPLES.map(k => [k, TABLE.songs[song].bpm * k / danceBpm[dance]]);
+  const reached = fits.find(([, r]) => r >= 1 - lim.slower && r <= 1 + lim.faster);
+  const [k, nearest] = reached ?? fits.reduce((a, b) => Math.abs(Math.log2(b[1])) < Math.abs(Math.log2(a[1])) ? b : a);
+  return { synced: !!reached, k, nearest, rate: reached ? nearest : 1 };
+}
+const limitsOf = id => ({ slower: dances[id].slower ?? DEFAULT.slower, faster: dances[id].faster ?? DEFAULT.faster });
+const custom = id => dances[id].slower !== undefined || dances[id].faster !== undefined;
+const pct = r => `${r >= 1 ? "+" : "−"}${Math.round(Math.abs(r - 1) * 100)}%`;
+
+// --- 3D view ---
+const view = document.getElementById("view");
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(devicePixelRatio);
+view.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#fff");
+scene.add(new THREE.GridHelper(2, 20, "#ddd", "#eee"));
+const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 100);
+const controls = new OrbitControls(camera, renderer.domElement);
+const modelSel = document.getElementById("model");
+for (const m of MODELS) modelSel.add(new Option(m, m));
+modelSel.value = MODELS[0];
+
+const app = { tall: false };
+let model, mixer, action, clip, cur = null, song = null, lim = { ...DEFAULT };
+const clips = {};
+function fillModels() {
+  const pool = app.tall ? TALL_MODELS : MODELS;
+  const prev = modelSel.value;
+  modelSel.replaceChildren(...pool.map(m => new Option(m, m)));
+  modelSel.value = pool.includes(prev) ? prev : pool[0];
+}
+async function show() {
+  const dir = app.tall ? "tall" : "models";
+  const gltf = await new GLTFLoader().loadAsync(`${dir}/${encodeURIComponent(modelSel.value)}.glb`);
+  if (model) scene.remove(model);
+  model = prepareModel(gltf.scene);
+  scene.add(model);
+  resize();
+  await play();
+}
+async function play() {
+  const id = cur, tall = app.tall;
+  const key = `${tall ? "tall/" : ""}${id}`;
+  clips[key] ??= await loadUmac(`anims/${key}.umac`);
+  if (id !== cur || tall !== app.tall || !model) return;
+  mixer?.stopAllAction();
+  mixer = new THREE.AnimationMixer(model);
+  clip = clips[key];
+  action = mixer.clipAction(clip).play();
+  action.paused = true; // the song's clock moves her, below
+}
+modelSel.onchange = show;
+
+// --- Song ---
+const audio = document.getElementById("audio");
+audio.volume = 0.1; // quiet to start; its own slider changes it
+function playSong(s) {
+  song = s;
+  audio.src = "music/" + encodeURIComponent(s);
+  audio.play().catch(() => { status.textContent = "click anywhere to let the song play"; });
+  renderSong();
+}
+// A random song, optionally only ones she'd stretch the given way for (synced at these limits or not).
+function randomSong(want) {
+  let pool = songs.filter(s => s !== song);
+  if (want) pool = pool.filter(s => { const m = match(cur, s, { slower: 0.4, faster: 0.8 }); return want === "slow" ? m.nearest < 0.98 : m.nearest > 1.02; });
+  if (!pool.length) pool = songs;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+document.getElementById("next").onclick = () => playSong(randomSong());
+document.getElementById("slowSong").onclick = () => playSong(randomSong("slow"));
+document.getElementById("fastSong").onclick = () => playSong(randomSong("fast"));
+addEventListener("pointerdown", () => { if (audio.paused && song) audio.play().catch(() => {}); }, { once: true });
+
+function renderSong() {
+  if (!song || !cur) return;
+  const s = TABLE.songs[song], m = match(cur, song, lim);
+  document.getElementById("songName").textContent = song.replace(/\.[^.]+$/, "");
+  document.getElementById("songInfo").textContent = `${Math.round(s.bpm)} BPM · dance ${Math.round(danceBpm[cur])} BPM · needs ${pct(m.nearest)}` +
+    (m.k !== 1 ? ` (${m.k < 1 ? `1 bounce per ${1 / m.k} beats` : `${m.k} bounces a beat`})` : "");
+  const st = document.getElementById("state");
+  st.textContent = m.synced ? `in time: she dances ${pct(m.rate)}` : "out of reach: her own speed, off the beat";
+  st.className = m.synced ? "synced" : "off";
+}
+
+// How many songs she keeps time with, these limits against the default.
+function renderCover() {
+  const count = l => songs.filter(s => match(cur, s, l).synced).length;
+  const now = count(lim), def = count(DEFAULT);
+  const slowed = songs.filter(s => { const m = match(cur, s, lim); return m.synced && m.rate < 1; }).length;
+  document.getElementById("cover").innerHTML =
+    `In time with <b>${now}</b> of ${songs.length} songs (${Math.round(100 * now / songs.length)}%)` +
+    (now !== def ? `, ${def} at the default` : "") + `<br>${slowed} of them slowed down, ${now - slowed} sped up or as is`;
+}
+
+// --- Sliders ---
+const slower = document.getElementById("slower"), faster = document.getElementById("faster");
+const status = document.getElementById("status");
+function renderLimits() {
+  slower.value = Math.round(lim.slower * 100);
+  faster.value = Math.round(lim.faster * 100);
+  document.getElementById("slowerOut").textContent = `−${slower.value}%`;
+  document.getElementById("fasterOut").textContent = `+${faster.value}%`;
+  const saved = limitsOf(cur), dirty = Math.abs(saved.slower - lim.slower) > 1e-6 || Math.abs(saved.faster - lim.faster) > 1e-6;
+  document.getElementById("save").disabled = !dirty;
+  document.getElementById("reset").disabled = !custom(cur) && !dirty;
+  status.textContent = dirty ? "not saved" : custom(cur) ? "saved" : "default";
+  renderSong();
+  renderCover();
+  renderMode();
+}
+slower.oninput = faster.oninput = () => { lim = { slower: slower.value / 100, faster: faster.value / 100 }; renderLimits(); };
+document.getElementById("tall").onchange = e => {
+  app.tall = e.target.checked;
+  ids = app.tall ? allIds.filter(id => TALL_ANIM_SET.has(id)) : allIds;
+  fillModels();
+  if (!ids.includes(cur)) pick(ids[0]);
+  else { renderList(); renderLimits(); }
+  show();
+};
+
+async function save(body) {
+  status.textContent = "saving…";
+  const r = await fetch("dance-speed.json", { method: "PUT", body: JSON.stringify({ dance: cur, ...body }) });
+  if (!r.ok) { status.textContent = `save failed (${r.status})`; return; }
+  dances[cur] = await r.json();
+  lim = limitsOf(cur);
+  renderLimits(); renderList();
+}
+document.getElementById("save").onclick = () => save(lim);
+document.getElementById("reset").onclick = () => save({ slower: null, faster: null });
+
+// --- Dance list ---
+const list = document.getElementById("list"), filter = document.getElementById("filter");
+function renderList() {
+  const top = list.scrollTop; // rebuilding the buttons would jump back to the top
+  for (const b of list.querySelectorAll("button")) b.remove();
+  const q = filter.value.trim().toLowerCase();
+  for (const id of ids) {
+    if (q && !name(id).toLowerCase().includes(q)) continue;
+    const b = document.createElement("button"), l = limitsOf(id);
+    b.className = id === cur ? "on" : "";
+    b.innerHTML = `<span></span><span class="mark"></span>`;
+    b.firstChild.textContent = name(id);
+    if (custom(id)) b.lastChild.textContent = `−${Math.round(l.slower * 100)} +${Math.round(l.faster * 100)}`;
+    b.onclick = () => pick(id);
+    list.appendChild(b);
+  }
+  list.scrollTop = top;
+}
+filter.oninput = () => { renderList(); list.scrollTop = 0; };
+function pick(id) {
+  cur = id;
+  lim = limitsOf(id);
+  const d = dances[id];
+  document.getElementById("title").textContent = name(id);
+  document.getElementById("info").textContent = `${Math.round(danceBpm[id])} BPM · ${d.n} beats a loop${d.previewBpm ? " · preview tempo" : ""}`;
+  renderList();
+  renderLimits();
+  play();
+  playSong(randomSong());
+}
+
+// --- Each frame: her place in the loop from the song's clock, as the site locks it ---
+// Synced: the big move (dance-sync.json's hit) on the song's first drop (else its first bar "1"),
+// k bounces per song beat. Out of reach: her own speed, from wherever she is.
+let free = 0, lastFrame = performance.now();
+// The speed she's shown at outside "with the song": her slowest, own or fastest with these limits.
+const mode = { value: "song" };
+for (const b of document.querySelectorAll("#mode button")) b.onclick = () => {
+  mode.value = b.dataset.mode;
+  for (const x of document.querySelectorAll("#mode button")) x.classList.toggle("on", x === b);
+  renderMode();
+};
+function previewRate() {
+  const l = app.tall ? { slower: Math.min(lim.slower, 0.10), faster: Math.min(lim.faster, 0.10) } : lim;
+  return mode.value === "slow" ? 1 - l.slower : mode.value === "fast" ? 1 + l.faster : 1;
+}
+function renderMode() {
+  const r = previewRate();
+  document.getElementById("modeInfo").textContent = mode.value === "song" ? "" : `${pct(r)} · ${Math.round(danceBpm[cur] * r)} BPM`;
+}
+function place() {
+  const d = dances[cur], b = BEATS.songs[song], m = match(cur, song, lim), period = clip.duration / d.n;
+  const dt = (performance.now() - lastFrame) / 1000;
+  if (mode.value !== "song") { // the sliders' limits (tall capped), whatever the song needs
+    free = mod(free + dt * previewRate(), clip.duration);
+    return free;
+  }
+  if (!m.synced || audio.paused) {
+    free = mod(free + (audio.paused ? 0 : dt), clip.duration);
+    return free;
+  }
+  const beatLen = audio.duration ? audio.duration / b.n : 60 / b.bpm; // as beats.py: the song's length over its beats
+  const beat = (audio.currentTime - b.o) / beatLen, anchor = b.x?.[0] ?? b.d ?? 0;
+  free = mod(d.low + (d.hit + (beat - anchor) * m.k) * period, clip.duration);
+  return free;
+}
+function resize() {
+  renderer.setSize(view.clientWidth, view.clientHeight);
+  camera.aspect = view.clientWidth / view.clientHeight;
+  camera.fov = app.tall ? 40 : 30;
+  const h = app.tall ? 1.6 : 1;
+  camera.position.set(0, 0.45 * h, 2.6 * (app.tall ? 1.15 : 1) * Math.max(1, 0.9 / camera.aspect));
+  controls.target.set(0, 0.4 * h, 0);
+  controls.update();
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(view);
+resize();
+renderer.setAnimationLoop(() => {
+  const now = performance.now(), dt = (now - lastFrame) / 1000;
+  const key = `${app.tall ? "tall/" : ""}${cur}`;
+  if (action && clip && song && clip === clips[key]) {
+    action.time = place();
+    mixer.update(0);
+  }
+  lastFrame = now;
+  model?.userData.updateFace?.();
+  model?.userData.updateCloth?.(dt);
+  renderer.render(scene, camera);
+});
+pick(ids[0]);
+show();
+</script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>uma3d preview</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; font: 14px system-ui, sans-serif; overflow: hidden; }
+  #ui { position: fixed; top: 10px; left: 10px; display: flex; gap: 8px; align-items: center; z-index: 1; }
+  #status { color: #888; }
+  canvas { display: block; }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+<div id="ui">
+  <select id="model"></select>
+  <select id="anim"><option value="">(rest pose)</option></select>
+  <label><input type="checkbox" id="bones"> bones</label>
+  <label><input type="checkbox" id="jukebox" checked> jukebox</label>
+  <select id="lamp">
+    <option value="0">unlit</option><option value="1">orange</option><option value="2">blue</option>
+    <option value="3">lime</option><option value="4">cyan</option><option value="5" selected>pink</option>
+  </select>
+  <span id="status"></span>
+</div>
+<script type="module">
+// Dev-only page for checking converted models and animations. Not deployed.
+import * as THREE from "three";
+import { GLTFLoader } from "./vendor/three/GLTFLoader.js";
+import { OrbitControls } from "./vendor/three/OrbitControls.js";
+import { loadUmac, prepareJukebox, prepareModel } from "./umac.js";
+
+const DIR = new URLSearchParams(location.search).get("dir") ?? "models"; // ?dir=tall for full-size models
+const ADIR = DIR === "tall" ? "anims/tall" : "anims";
+const [MODELS, ANIMS] = await Promise.all([DIR, ADIR].map(d => fetch(`${d}/index.json`).then(r => r.json())));
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, stencil: true });
+renderer.setPixelRatio(devicePixelRatio);
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#fff");
+const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 100);
+camera.position.set(0, 0.35, 2.2);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0.3, 0);
+controls.update();
+scene.add(new THREE.GridHelper(2, 20, "#ddd", "#eee"));
+
+const status = document.getElementById("status");
+const modelSel = document.getElementById("model");
+const animSel = document.getElementById("anim");
+for (const m of MODELS) modelSel.add(new Option(m, m));
+for (const a of ANIMS) animSel.add(new Option(a, a));
+const params = new URLSearchParams(location.search);
+modelSel.value = params.get("model") ?? MODELS[0];
+animSel.value = params.get("anim") ?? ANIMS[0];
+
+let current, mixer, helper;
+const clips = {};
+const clock = new THREE.Clock();
+
+async function load() {
+  status.textContent = "loading…";
+  if (current) scene.remove(current);
+  if (helper) scene.remove(helper);
+  const gltf = await new GLTFLoader().loadAsync(`${DIR}/${encodeURIComponent(modelSel.value)}.glb`);
+  current = prepareModel(gltf.scene);
+  scene.add(current);
+  helper = new THREE.SkeletonHelper(current);
+  helper.visible = document.getElementById("bones").checked;
+  scene.add(helper);
+  mixer = new THREE.AnimationMixer(current);
+  if (animSel.value) {
+    clips[animSel.value] ??= await loadUmac(`${ADIR}/${animSel.value}.umac`);
+    mixer.clipAction(clips[animSel.value]).play();
+  }
+  status.textContent = "";
+  window.preview = { scene, current, mixer, camera, renderer };
+}
+modelSel.onchange = animSel.onchange = () => load().catch(e => status.textContent = e.message);
+document.getElementById("bones").onchange = e => helper && (helper.visible = e.target.checked);
+load().catch(e => status.textContent = e.message);
+
+// The home screen's jukebox stands to the character's right; it pops in whenever it's shown.
+const jukeboxModel = (await new GLTFLoader().loadAsync("props/jukebox.glb")).scene;
+const setLamp = prepareJukebox(jukeboxModel, +document.getElementById("lamp").value);
+const jukebox = new THREE.Group().add(jukeboxModel); // the pop-in animates the model's own position
+jukebox.position.set(-0.75, 0, -0.15);
+scene.add(jukebox);
+const jukeboxMixer = new THREE.AnimationMixer(jukeboxModel);
+const popIn = jukeboxMixer.clipAction(await loadUmac("props/jukebox_in.umac"));
+popIn.setLoop(THREE.LoopOnce).clampWhenFinished = true;
+popIn.play();
+document.getElementById("lamp").onchange = e => setLamp(+e.target.value);
+document.getElementById("jukebox").onchange = e => {
+  jukebox.visible = e.target.checked;
+  if (jukebox.visible) popIn.reset().play();
+};
+
+function resize() {
+  renderer.setSize(innerWidth, innerHeight);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+}
+addEventListener("resize", resize);
+resize();
+renderer.setAnimationLoop(() => {
+  const dt = clock.getDelta();
+  mixer?.update(dt);
+  jukeboxMixer.update(dt);
+  current?.userData.updateFace?.();
+  if (!new URLSearchParams(location.search).has("nocloth")) current?.userData.updateCloth?.(dt); // ?nocloth to compare
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>

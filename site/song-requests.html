@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" class="songs-page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Song requests are closed · Umadle</title>
+<meta name="description" content="Why song requests on Umadle are paused, and what's next.">
+<link rel="canonical" href="https://umadle.me/song-requests.html">
+<script>
+// Only umadle.me is for search engines: the test site and local copies ask not to be indexed.
+if (!/(^|\.)umadle\.me$/.test(location.hostname)) document.head.append(Object.assign(document.createElement("meta"), { name: "robots", content: "noindex" }));
+</script>
+<link rel="icon" href="icons/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="./style.css?v=6e2fb627">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem("uma-theme") ?? "light"; } catch {}
+</script>
+<style>
+  .post p { margin: 0 0 1.1em; font-size: 16px; }
+  .post .post-date { color: var(--soft); font-size: 14px; margin: -4px 0 22px; }
+  .post .sign-off { margin-top: 1.6em; }
+</style>
+</head>
+<body>
+<header class="page-top">
+  <a href="./"><img src="icons/favicon-64.png" alt="">Back to Umadle</a>
+</header>
+<main class="post">
+  <h1>Song requests are closed for now</h1>
+  <p class="post-date"><time datetime="2026-12-04">4 December 2026</time></p>
+
+  <p>Hiya! With the recent addition of Local File and YouTube playback, I’ll be pausing song requests for the foreseeable future. The current backlog has just become too hard to keep up with. For every two songs I finished, another one was suggested. By the time I cleared a 500-song queue, it somehow grew to 1,500!</p>
+
+  <p>That said, feature requests for dances and other site improvements (as long as they're within scope) remain open. Seeing what everyone creates in free mode always brings a smile to my face, and I’d love to keep adding new dances, stages, and features to make it even more engaging.</p>
+
+  <p>Right now, dances and stages are pulled directly from games. I know this is a big limitation for anyone wanting fully choreographed routines from videos, but I’m actively exploring solutions.</p>
+
+  <p>Also, given the sudden wave of attention the site has gotten lately, I don't expect it to stay up forever. Because of this, I’m planning to release a downloadable version next week (though it will likely just include the umas and stages, without the music).</p>
+
+  <p>While feature requests are open for a bit longer, I will be closing them soon, shutting down the Twitter account, and going back to just making minor updates. I might open requests again down the road, but this site was originally only meant for me and a few close friends. I want my time and effort to reflect that again, rather than working on it non-stop.</p>
+
+  <p class="sign-off">Thank you to everyone who enjoys using the site, and I hope you continue having fun with it!</p>
+</main>
+<script>
+// "Back to Umadle" (and "Report a bug") go back to the mode this tab came from: Free mode or a
+// shared roll, not always Daily. Remembered for the tab, so hopping between these pages keeps it.
+try {
+  const home = new URL("./", location.href).pathname, ref = document.referrer && new URL(document.referrer);
+  if (ref && ref.origin === location.origin && (ref.pathname === home || ref.pathname === home + "index.html")) {
+    const q = new URLSearchParams(ref.search), keep = new URLSearchParams();
+    if (q.has("free")) keep.set("free", "");
+    else if (q.has("s")) keep.set("s", q.get("s"));
+    sessionStorage.setItem("uma-back", keep.toString().replace(/=(?=&|$)/g, ""));
+  }
+  const back = sessionStorage.getItem("uma-back");
+  if (back) for (const a of document.querySelectorAll('a[href="./"], a[href^="./?report="]')) {
+    const extra = a.getAttribute("href").slice(3);
+    a.href = "./?" + back + (extra ? "&" + extra : "");
+  }
+} catch {}
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+/* The guides (guide.js): bubbles over the dimmed page, with a gap round what each one's about. Umadle's pages and Studio both
+   use it, each with its own names for a few colours. */
+@property --arrow { syntax: "<length>"; inherits: true; initial-value: 20px; }
+/* (twice over: every other dialog is a solid panel) */
+:root #guide#guide { --guide-paper: var(--studio-paper, var(--paper)); --guide-edge: var(--studio-edge, var(--edge)); --guide-shadow: var(--studio-shadow, var(--shadow)); --guide-tint: var(--studio-tint, var(--tint));
+  --guide-pill: var(--accent-pill, linear-gradient(90deg, var(--pill-a), var(--pill-b))); position: fixed; inset: 0; width: 100%; height: 100%;
+  --ease: cubic-bezier(.3,.05,.15,1); --glide: left .55s var(--ease), top .55s var(--ease), width .55s var(--ease), height .55s var(--ease); max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0;
+  overflow: hidden; background: none; box-shadow: none; color: var(--text); font: 14px/1.45 system-ui, sans-serif; animation: fade-in .35s ease both; }
+:root #guide#guide::backdrop { background: none; backdrop-filter: none; }
+#guide .gap { position: absolute; padding: 0; border: 0; border-radius: 999px; background: none; outline: 2px solid #fff; outline-offset: 0;
+  box-shadow: 0 0 0 200vmax rgb(29 18 42 / 48%), 0 0 18px 4px rgba(224,85,154,.75); transition: var(--glide), border-radius .55s; }
+#guide .gap:not(:disabled) { cursor: pointer; }
+#guide .pick { position: absolute; padding: 0; border: 0; border-radius: 999px; background: none; cursor: pointer; } #guide .pick:focus-visible { outline: 3px solid var(--accent-soft); }
+#guide .gap:focus-visible { outline: 3px solid var(--accent-soft); }
+#guide.press .gap { animation: guide-press 1.5s ease-in-out infinite; }
+@keyframes guide-press { 50% { box-shadow: 0 0 0 200vmax rgb(29 18 42 / 48%), 0 0 30px 12px rgba(224,85,154,.95); } }
+#guide.middle .gap { outline-color: transparent; box-shadow: 0 0 0 200vmax rgb(29 18 42 / 48%), 0 0 0 0 transparent; }
+#guide .bubble { position: absolute; box-sizing: border-box; border-radius: 18px; background: var(--guide-paper); box-shadow: var(--guide-shadow), inset 0 0 0 1px var(--guide-edge);
+  transition: var(--glide), --arrow .55s var(--ease); }
+#guide .clip { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; } /* the words are their full size at once, the bubble a moment later */
+#guide .words { box-sizing: border-box; width: max-content; max-width: min(290px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; padding: 14px 14px 11px 16px; transition: opacity .3s .16s, transform .4s .12s var(--ease); }
+#guide .words.out { opacity: 0; transform: translateY(5px); transition: opacity .11s, transform .11s; }
+#guide .ring { position: absolute; box-sizing: border-box; border: 2px solid var(--accent); border-radius: 14px; box-shadow: 0 0 14px 3px rgba(224,85,154,.6); pointer-events: none; transition: var(--glide); }
+#guide .ring[hidden] { display: none; }
+#guide .bubble::after { content: ""; transition: opacity .2s; position: absolute; left: calc(var(--arrow, 50%) - 8px); top: -7px; width: 16px; height: 16px; border-radius: 4px 0 0 0; background: inherit; transform: rotate(45deg); }
+#guide .bubble.up::after { top: auto; bottom: -7px; border-radius: 0 0 4px 0; }
+#guide .bubble.left::after { left: auto; right: -7px; top: calc(var(--arrow, 50%) - 8px); border-radius: 0 4px 0 0; }
+#guide .bubble.right::after { left: -7px; top: calc(var(--arrow, 50%) - 8px); border-radius: 0 0 0 4px; }
+#guide.middle .words { max-width: min(340px, calc(100vw - 32px)); padding: 22px 22px 16px; }
+#guide.middle .bubble::after { display: none; }
+#guide h2 { margin: 0 0 6px; font: 700 22px/1.2 var(--display); color: var(--strong); }
+#guide p { margin: 0; color: var(--text); text-wrap: pretty; }
+#guide.middle p { font-size: 15px; }
+#guide .foot { position: sticky; bottom: -11px; padding-bottom: 11px; margin-bottom: -11px; background: var(--guide-paper); display: flex; align-items: center; gap: 4px; min-width: 190px; margin-top: 10px; }
+#guide .count { margin-right: auto; color: var(--label); font-size: 12px; font-variant-numeric: tabular-nums; }
+#guide .foot button { height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: var(--label); font: 600 13px/1 system-ui, sans-serif; cursor: pointer; }
+#guide .foot .next { color: #fff; background: var(--guide-pill); }
+#guide .foot [hidden], #guide h2[hidden] { display: none; }
+@media (hover: hover) { #guide .foot .skip:hover { color: var(--strong); background: var(--guide-tint); } #guide .foot .next:hover { filter: brightness(1.07); } }
+@media (pointer: coarse) { #guide .foot button { height: 38px; padding: 0 17px; } }
+#guide#guide.still, #guide.still :is(.gap, .ring, .bubble, .words) { animation: none; transition: none; }

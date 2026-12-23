@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" class="bugs tutorials">
+<head>
+<meta charset="utf-8">
+<!-- Addresses are from the site's own folder, as in Studio itself. -->
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video tutorials · Umadle Studio</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffedf4">
+<script>
+// Studio is only on the test site for now: anywhere else, back to Umadle.
+if (!/^(arando\.uk|localhost|127\.0\.0\.1)$/.test(location.hostname)) location.replace("./");
+// Studio's own look, as in its index.html.
+try {
+  const s = JSON.parse(localStorage.getItem("uma-studio-settings") ?? "{}") ?? {}, r = document.documentElement;
+  r.dataset.look = ["light", "dark", "midnight"].includes(s.theme) ? s.theme : localStorage.getItem("uma-theme") === "dark" ? "dark" : "light";
+  if (/^#[0-9a-f]{6}$/i.test(s.accent ?? "") && s.accent !== "#e0559a") { r.style.setProperty("--accent", s.accent); r.classList.add("own-accent"); }
+  if (s.scale > 0.5 && s.scale < 2) r.style.setProperty("--ui", s.scale);
+} catch {}
+</script>
+<link rel="icon" href="studio/art/icon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="icon" href="studio/art/icon-64.png?v=2" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="./studio/studio.css?v=d5ee29a1">
+</head>
+<body>
+<header class="home-top">
+  <div class="pillbar"><a class="icon-btn texted brand" href="studio/"><img src="studio/art/round-96.png?v=1" alt=""><span>Studio</span></a></div>
+  <div class="pillbar"><a class="icon-btn texted" href="studio/?report"><span>Report a bug</span></a></div>
+</header>
+<main class="home-wrap"><h1>Video tutorials</h1><div id="videos"></div></main>
+<noscript>This page needs JavaScript.</noscript>
+<script type="module">import(new URL("./studio/tutorials.js?v=3baa2735", document.baseURI));</script>
+</body>
+</html>

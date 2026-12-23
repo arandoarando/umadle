@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" class="songs-page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Song changelog · Umadle</title>
+<meta name="description" content="Search every song on Umadle, the daily Uma Musume roll, and see which songs were added each day.">
+<link rel="canonical" href="https://umadle.me/songs.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Umadle">
+<meta property="og:url" content="https://umadle.me/songs.html">
+<meta property="og:title" content="Song changelog · Umadle">
+<meta property="og:description" content="Search every song on Umadle, the daily Uma Musume roll, and see which songs were added each day.">
+<meta property="og:image" content="https://umadle.me/og-image.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+// Only umadle.me is for search engines: the test site and local copies ask not to be indexed.
+if (!/(^|\.)umadle\.me$/.test(location.hostname)) document.head.append(Object.assign(document.createElement("meta"), { name: "robots", content: "noindex" }));
+</script>
+<link rel="icon" href="icons/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="./style.css?v=6e2fb627">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem("uma-theme") ?? "light"; } catch {}
+</script>
+</head>
+<body>
+<header class="page-top">
+  <a href="./"><img src="icons/favicon-64.png" alt="">Back to Umadle</a>
+  <a href="./?report=bug">Report a bug</a>
+</header>
+<main>
+  <h1 id="update-date">Song changelog</h1>
+  <section class="song-search" aria-label="Song library">
+    <label for="song-search">Search the song library</label>
+    <input id="song-search" type="search" placeholder="Artist or song title" autocomplete="off" disabled>
+    <p id="search-status" role="status">Loading the song library…</p>
+    <ul id="search-results" translate="no" hidden></ul>
+  </section>
+  <section aria-labelledby="added-heading">
+    <h2 id="added-heading">Songs added</h2>
+    <p id="update-status" role="status">Loading the song changelog…</p>
+    <ul id="added-songs" translate="no" hidden></ul>
+  </section>
+</main>
+<script type="module">
+import { lang, LOCALE, t } from "./i18n.js?v=6fc0c3b1";
+import { catalogNames, catalogSongs, resolveSong } from "./song-filename.mjs?v=97dedcec";
+
+const heading = document.getElementById("update-date");
+const input = document.getElementById("song-search");
+const searchStatus = document.getElementById("search-status");
+const results = document.getElementById("search-results");
+const updateStatus = document.getElementById("update-status");
+const added = document.getElementById("added-songs");
+document.title = `${t("Song changelog")} · Umadle`;
+
+const byName = new Intl.Collator("en", { numeric: true, sensitivity: "base" }).compare;
+const title = name => name.replace(/\.[^.]+$/, "");
+const searchable = name => name.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
+
+function showSongs(list, songs) {
+  list.replaceChildren(...songs.map(song => {
+    const item = document.createElement("li");
+    item.textContent = song;
+    return item;
+  }));
+  list.hidden = songs.length === 0;
+}
+
+async function readJson(url) {
+  const response = await fetch(url, { cache: "no-cache" });
+  if (!response.ok) throw new Error(`Could not load ${url}`);
+  return response.json();
+}
+
+const library = readJson("./manifest.json");
+library.then(manifest => {
+  const names = catalogNames(manifest, title);
+  const songs = catalogSongs(manifest).map(song => ({ name: title(song), search: searchable(names(song)) }))
+    .sort((a, b) => byName(a.name, b.name));
+  function search() {
+    const query = searchable(input.value.trim());
+    const matches = query ? songs.filter(song => song.search.includes(query)).map(song => song.name) : [];
+    searchStatus.textContent = query ? (matches.length ? "Already in the game" : "No matching songs in the game.") : "";
+    showSongs(results, matches);
+  }
+  input.addEventListener("input", search);
+  input.disabled = false;
+  search();
+}).catch(() => { searchStatus.textContent = "Could not load the song library."; });
+
+const requested = new URLSearchParams(location.search).get("d");
+Promise.all([readJson("./song-changelog.json"), library.catch(() => null)]).then(([updates, manifest]) => {
+  const date = requested ?? Object.keys(updates).sort().at(-1);
+  if (!date || !Object.hasOwn(updates, date)) {
+    updateStatus.textContent = requested === null ? "No song updates recorded yet." : "No song update recorded for this date.";
+    return;
+  }
+  heading.textContent = new Intl.DateTimeFormat(LOCALE[lang], {
+    dateStyle: "long", timeZone: "UTC",
+  }).format(new Date(`${date}T00:00:00Z`));
+  const music = new Set(manifest?.music);
+  const names = updates[date].map(name => {
+    const current = resolveSong(name, music, manifest?.renamed);
+    return title(manifest?.duplicates?.[current] ?? (music.has(current) ? current : name));
+  });
+  showSongs(added, [...new Set(names)].sort(byName));
+  updateStatus.hidden = true;
+}).catch(() => { updateStatus.textContent = "Could not load the song changelog."; });
+</script>
+<script>
+// "Back to Umadle" (and "Report a bug") go back to the mode this tab came from: Free mode or a
+// shared roll, not always Daily. Remembered for the tab, so hopping between these pages keeps it.
+try {
+  const home = new URL("./", location.href).pathname, ref = document.referrer && new URL(document.referrer);
+  if (ref && ref.origin === location.origin && (ref.pathname === home || ref.pathname === home + "index.html")) {
+    const q = new URLSearchParams(ref.search), keep = new URLSearchParams();
+    if (q.has("free")) keep.set("free", "");
+    else if (q.has("s")) keep.set("s", q.get("s"));
+    sessionStorage.setItem("uma-back", keep.toString().replace(/=(?=&|$)/g, ""));
+  }
+  const back = sessionStorage.getItem("uma-back");
+  if (back) for (const a of document.querySelectorAll('a[href="./"], a[href^="./?report="]')) {
+    const extra = a.getAttribute("href").slice(3);
+    a.href = "./?" + back + (extra ? "&" + extra : "");
+  }
+} catch {}
+</script>
+</body>
+</html>
