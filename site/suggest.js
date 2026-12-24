@@ -1,5 +1,5 @@
 // Private song requests and bug reports. The API enforces duplicate checks and quotas.
-import { t } from "./i18n.js?v=1bdc538e";
+import { t } from "./i18n.js?v=975f2e2a";
 
 const API = "suggest.php";
 const FEATURE_LIMIT = 5;

@@ -44,14 +44,14 @@ export function setLang(code) {
 
 // The dictionary in use: Japanese here, the others from their own module (only fetched for that language).
 const MODULES = {
-  ja: () => import("./i18n-ja.js?v=41fd59f9"),
-  zh: () => import("./i18n-zh.js?v=ccdea479"),
-  es: () => import("./i18n-es.js?v=07711a8d"),
-  pt: () => import("./i18n-pt.js?v=9a583406"),
-  "pt-BR": () => import("./i18n-pt-BR.js?v=bec798a1"),
-  fr: () => import("./i18n-fr.js?v=c0dd8358"),
-  de: () => import("./i18n-de.js?v=63bc76ee"),
-  ru: () => import("./i18n-ru.js?v=dddabd95"),
+  ja: () => import("./i18n-ja.js?v=204db139"),
+  zh: () => import("./i18n-zh.js?v=5b1e083f"),
+  es: () => import("./i18n-es.js?v=15050276"),
+  pt: () => import("./i18n-pt.js?v=cd53cdcf"),
+  "pt-BR": () => import("./i18n-pt-BR.js?v=45852015"),
+  fr: () => import("./i18n-fr.js?v=e6a68603"),
+  de: () => import("./i18n-de.js?v=796886c3"),
+  ru: () => import("./i18n-ru.js?v=14d7837e"),
 };
 const other = lang !== "en" && MODULES[lang] ? await MODULES[lang]() : null;
 const DICT = other ? { words: other.WORDS, html: other.HTML, patterns: other.PATTERNS } : { words: {}, html: {}, patterns: [] };
